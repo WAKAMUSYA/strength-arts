@@ -21,6 +21,7 @@ export default function Footer() {
               <h4 className="text-gray-900 text-sm font-bold tracking-widest uppercase">Explore</h4>
               <ul className="space-y-3 text-sm font-light">
                 <li><Link href="/" className="hover:text-gray-900 transition-colors">ホーム</Link></li>
+                <li><Link href="/experience" className="hover:text-gray-900 transition-colors">身体で試す</Link></li>
                 <li><Link href="/about" className="hover:text-gray-900 transition-colors">SAについて</Link></li>
               </ul>
             </div>
@@ -32,6 +33,7 @@ export default function Footer() {
                 <li><Link href="/bodymake" className="hover:text-gray-900 transition-colors">トレーニング</Link></li>
                 <li><Link href="/special" className="hover:text-gray-900 transition-colors">スペシャル</Link></li>
                 <li><Link href="/lab" className="hover:text-gray-900 transition-colors">研究所一覧</Link></li>
+                <li><Link href="/academy" className="hover:text-gray-900 transition-colors">アカデミー</Link></li>
               </ul>
             </div>
 
@@ -39,6 +41,7 @@ export default function Footer() {
               <h4 className="text-gray-900 text-sm font-bold tracking-widest uppercase">Projects</h4>
               <ul className="space-y-3 text-sm font-light">
                 <li><Link href="/project" className="hover:text-gray-900 transition-colors">プロジェクト</Link></li>
+                <li><Link href="/project/sa-training" className="hover:text-gray-900 transition-colors">SA Training</Link></li>
               </ul>
             </div>
           </div>

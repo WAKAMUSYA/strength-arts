@@ -1,172 +1,33 @@
 import Link from 'next/link';
 
+const nextSteps = [
+  { label: 'RESEARCH', title: '動きを探究する', text: '身体操作やトレーニングを、実践と観察の両方から考える。', href: '/lab' },
+  { label: 'LIBRARY', title: '知識を広げる', text: '競技、トレーニング、身体について蓄積したコンテンツ。', href: '/athlete' },
+  { label: 'PRODUCTS', title: '実践を支える道具', text: '記録し、考え、共有するためのアプリ。', href: '/project' },
+];
+
 export default function Home() {
-  return (
-    <div className="flex flex-col min-h-screen bg-black text-white selection:bg-blue-900 selection:text-white">
-      {/* Hero Section */}
-      <section className="relative min-h-[70svh] md:min-h-[90vh] flex flex-col justify-center items-center px-4 md:px-6 overflow-hidden">
-        {/* Background Image */}
-        <div className="absolute inset-0 bg-[url('/dedlift.jpg')] bg-cover bg-center" />
-        <div className="absolute inset-0 bg-black/60" /> {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/50 to-black" /> {/* Gradient to blend with next section */}
-
-        <div className="relative z-10 flex flex-col items-center text-center space-y-8 md:space-y-10 max-w-5xl w-full mt-[-4rem]">
-          <h1 className="text-4xl md:text-8xl lg:text-9xl font-extrabold tracking-widest text-white">
-            STRENGTH <span className="text-red-600">ARTS</span>
-          </h1>
-          <div className="space-y-4 md:space-y-6">
-            <h2 className="text-lg md:text-3xl font-medium tracking-[0.2em] md:tracking-[0.3em] text-white">
-              知る、学ぶ、試す、深める
-            </h2>
-            <p className="text-xs md:text-lg font-light tracking-widest text-zinc-300 leading-loose">
-              トレーニング・身体操作・技術・競技力を<br className="md:hidden" />
-              科学と実践の両面から探究する
-            </p>
-          </div>
-        </div>
-
-        {/* SA About Button */}
-        <div className="absolute bottom-12 flex justify-center w-full z-10">
-          <Link
-            href="/about"
-            className="group flex items-center justify-center px-6 py-3 border border-red-600/50 bg-red-600/10 hover:bg-red-600 hover:border-red-600 text-white text-xs md:text-sm font-semibold tracking-widest transition-all duration-300 backdrop-blur-sm"
-          >
-            SAについて
-            <span className="ml-3 group-hover:translate-x-1 transition-transform duration-300">→</span>
-          </Link>
-        </div>
-      </section>
-
-      {/* Main Categories Section */}
-      <section className="py-8 md:py-24 px-4 md:px-6 bg-black relative">
-        <div className="max-w-5xl mx-auto">
-          <div className="grid grid-cols-2 gap-4 md:gap-12">
-
-            {/* Athlete Card */}
-            <Link
-              href="/athlete"
-              className="group block relative aspect-[4/5] md:aspect-auto md:h-[500px] bg-black overflow-hidden transition-transform duration-700 hover:-translate-y-2 border border-zinc-900 hover:border-red-900/60"
-            >
-              <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/30 to-black/90 z-10" />
-              <div className="absolute inset-0 bg-[url('/sports2.jpg')] bg-cover bg-center opacity-85 scale-105 group-hover:scale-100 transition-transform duration-1000 ease-out" />
-
-              <div className="relative z-20 h-full p-4 md:p-10 flex flex-col justify-end">
-                <h2 className="text-xl md:text-4xl font-bold tracking-widest mb-2 md:mb-6 uppercase text-white group-hover:text-red-100 transition-colors duration-500">競技別</h2>
-                <p className="text-zinc-400 text-[10px] md:text-base leading-relaxed md:leading-loose mb-4 md:mb-10 font-light">
-                  競技理解・トレーニング・<br className="md:hidden" />戦術・パフォーマンス。
-                </p>
-                <div className="flex items-center text-[10px] md:text-xs font-semibold tracking-[0.1em] md:tracking-[0.2em] text-zinc-500 group-hover:text-red-400 transition-colors duration-300">
-                  READ MORE <span className="ml-2 md:ml-3 group-hover:translate-x-2 transition-transform duration-300">→</span>
-                </div>
-              </div>
-            </Link>
-
-            {/* Bodymake Card */}
-            <Link
-              href="/bodymake"
-              className="group block relative aspect-[4/5] md:aspect-auto md:h-[500px] bg-black overflow-hidden transition-transform duration-700 hover:-translate-y-2 border border-zinc-900 hover:border-red-900/60"
-            >
-              <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/30 to-black/90 z-10" />
-              <div className="absolute inset-0 bg-[url('/bodymake.jpg')] bg-cover bg-center opacity-85 scale-105 group-hover:scale-100 transition-transform duration-1000 ease-out" />
-
-              <div className="relative z-20 h-full p-4 md:p-10 flex flex-col justify-end">
-                <h2 className="text-xl md:text-4xl font-bold tracking-widest mb-2 md:mb-6 uppercase text-white group-hover:text-red-100 transition-colors duration-500">トレーニング</h2>
-                <p className="text-zinc-400 text-[10px] md:text-base leading-relaxed md:leading-loose mb-4 md:mb-10 font-light">
-                  筋肥大・ダイエット・<br className="md:hidden" />方法・継続。
-                </p>
-                <div className="flex items-center text-[10px] md:text-xs font-semibold tracking-[0.1em] md:tracking-[0.2em] text-zinc-500 group-hover:text-red-400 transition-colors duration-300">
-                  READ MORE <span className="ml-2 md:ml-3 group-hover:translate-x-2 transition-transform duration-300">→</span>
-                </div>
-              </div>
-            </Link>
-
-          </div>
-
-          {/* Special Card */}
-          <Link
-            href="/special"
-            className="group block relative h-[120px] md:h-[300px] mt-4 md:mt-12 bg-black overflow-hidden transition-transform duration-700 hover:-translate-y-2 border border-zinc-900 hover:border-red-900/60"
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-black/80 z-10" />
-            <div className="absolute inset-0 bg-[url('/special.jpg')] bg-cover bg-center opacity-80 scale-105 group-hover:scale-100 transition-transform duration-1000 ease-out grayscale group-hover:grayscale-0" />
-
-            <div className="relative z-20 h-full p-4 md:p-10 flex flex-col justify-center">
-              <h2 className="text-2xl md:text-4xl font-bold tracking-widest mb-2 md:mb-4 uppercase text-white group-hover:text-red-100 transition-colors duration-500">SPECIAL</h2>
-              <p className="text-zinc-400 text-xs md:text-base leading-relaxed md:leading-loose mb-4 md:mb-6 font-light">
-                武道・哲学・身体操作。
-              </p>
-              <div className="flex items-center text-[10px] md:text-xs font-semibold tracking-[0.1em] md:tracking-[0.2em] text-zinc-500 group-hover:text-red-400 transition-colors duration-300">
-                READ MORE <span className="ml-2 md:ml-3 group-hover:translate-x-2 transition-transform duration-300">→</span>
-              </div>
-            </div>
-          </Link>
-
-
-        </div>
-      </section>
-
-      {/* Lab Directory Section */}
-      <section className="py-24 md:py-32 px-6 border-t border-zinc-900 bg-black/50">
-        <div className="max-w-5xl mx-auto">
-          <Link
-            href="/lab"
-            className="group block relative rounded-2xl overflow-hidden border border-zinc-900 bg-black p-12 md:p-20 text-center transition-all duration-500 hover:border-blue-900/50 hover:-translate-y-1 shadow-lg"
-          >
-            {/* Background Image and Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/70 to-black/90 z-10" />
-            <div className="absolute inset-0 bg-[url('/coach.jpg')] bg-cover bg-center opacity-60 scale-105 group-hover:scale-100 transition-transform duration-1000 ease-out grayscale group-hover:grayscale-0" />
-
-            {/* Blue subtle glow */}
-            <div className="absolute inset-0 z-10 opacity-0 group-hover:opacity-40 transition-opacity duration-700 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-600 via-transparent to-transparent pointer-events-none" />
-
-            <div className="relative z-20 space-y-10">
-              <h2 className="text-3xl md:text-4xl font-bold tracking-widest text-white uppercase group-hover:text-blue-50 transition-colors">
-                Lab Directory
-              </h2>
-              <div className="space-y-6 text-zinc-400 font-light leading-relaxed max-w-2xl mx-auto text-sm md:text-base">
-                <p>
-                  研究所一覧
-                </p>
-              </div>
-              <div className="pt-4 flex justify-center items-center text-xs font-semibold tracking-[0.2em] text-zinc-500 group-hover:text-blue-400 transition-colors duration-300">
-                VIEW LAB DIRECTORY <span className="ml-3 group-hover:translate-x-2 transition-transform duration-300">→</span>
-              </div>
-            </div>
-          </Link>
-        </div>
-      </section>
-
-      {/* Projects Section */}
-      <section className="py-24 md:py-32 px-6 border-t border-zinc-900 bg-black/50">
-        <div className="max-w-5xl mx-auto">
-          <Link
-            href="/project"
-            className="group block relative rounded-2xl overflow-hidden border border-zinc-900 bg-black p-12 md:p-20 text-center transition-all duration-500 hover:border-emerald-900/50 hover:-translate-y-1 shadow-lg"
-          >
-            {/* Background Image and Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/70 to-black/90 z-10" />
-            <div className="absolute inset-0 bg-[url('/project.png')] bg-cover bg-center opacity-60 scale-105 group-hover:scale-100 transition-transform duration-1000 ease-out grayscale group-hover:grayscale-0" />
-
-            {/* Emerald subtle glow */}
-            <div className="absolute inset-0 z-10 opacity-0 group-hover:opacity-40 transition-opacity duration-700 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-emerald-600 via-transparent to-transparent pointer-events-none" />
-
-            <div className="relative z-20 space-y-10">
-              <h2 className="text-3xl md:text-4xl font-bold tracking-widest text-white uppercase group-hover:text-emerald-50 transition-colors">
-                Projects
-              </h2>
-              <div className="space-y-6 text-zinc-400 font-light leading-relaxed max-w-2xl mx-auto text-sm md:text-base">
-                <p>
-                  アカデミー（資格対策）、個人の研究ブログ、<br />
-                  その他SAの枠に収まらない多様な制作物・アーカイブス。
-                </p>
-              </div>
-              <div className="pt-4 flex justify-center items-center text-xs font-semibold tracking-[0.2em] text-zinc-500 group-hover:text-emerald-400 transition-colors duration-300">
-                VIEW PROJECTS <span className="ml-3 group-hover:translate-x-2 transition-transform duration-300">→</span>
-              </div>
-            </div>
-          </Link>
-        </div>
-      </section>
-    </div>
-  );
+  return <main className="bg-[#111111] text-white">
+    <section className="relative flex min-h-[680px] items-center overflow-hidden px-5 py-24 sm:min-h-[760px]">
+      <div className="absolute inset-0 bg-[url('/athlete.jpg')] bg-cover bg-center opacity-35" aria-hidden="true" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#111111] via-[#111111]/85 to-[#111111]/35" aria-hidden="true" />
+      <div className="relative mx-auto w-full max-w-6xl">
+        <p className="text-xs font-bold tracking-[0.35em] text-red-400">STRENGTH ARTS / EXPLORE YOUR BODY</p>
+        <h1 className="mt-8 max-w-4xl text-5xl font-semibold leading-[1.28] tracking-tight sm:text-7xl">まだ知らない、<br /><span className="text-red-400">自分の身体へ。</span></h1>
+        <p className="mt-8 max-w-xl text-base leading-8 text-zinc-200 sm:text-lg">知ることも、学ぶことも大切。そこから一歩進んで、自分の身体で試してみませんか。Strength Artsは、身体の可能性と上達そのものを探究する場所です。</p>
+        <div className="mt-10 flex flex-wrap gap-4"><Link href="/experience/hand-raise" className="rounded-full bg-red-600 px-7 py-4 font-semibold transition hover:bg-red-500">最初の実験を試す ↗</Link><Link href="/experience" className="rounded-full border border-zinc-500 px-7 py-4 transition hover:border-white">体験を見てみる</Link></div>
+        <p className="mt-6 text-sm text-zinc-400">約2分。特別な道具はいりません。</p>
+      </div>
+    </section>
+    <section className="border-y border-zinc-800 bg-zinc-950 px-5 py-20 sm:py-28"><div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 md:items-center">
+      <div><p className="text-xs font-bold tracking-[0.3em] text-red-400">START WITH EXPERIENCE</p><h2 className="mt-5 text-3xl font-semibold leading-snug sm:text-5xl">身体に、<br />ひとつ問いを置く。</h2></div>
+      <div><p className="text-base leading-9 text-zinc-300">普段どおり右手を挙げる。少しだけ捉え方を変え、もう一度挙げる。それだけの実験から、身体の面白さに出会えるかもしれません。何も変わらなくても構いません。</p><Link href="/experience/hand-raise" className="mt-8 inline-block border-b border-red-400 pb-2 font-semibold text-red-400">Experiment 001：右手を挙げる →</Link></div>
+    </div></section>
+    <section className="mx-auto max-w-6xl px-5 py-20 sm:py-28"><p className="text-xs font-bold tracking-[0.3em] text-red-400">KEEP EXPLORING</p><h2 className="mt-5 text-3xl font-semibold sm:text-4xl">気になったことから、深める。</h2><p className="mt-5 max-w-2xl leading-8 text-zinc-400">答えを急がず、試したことを手がかりに。研究所や記事、実践の道具にもつながっていきます。</p>
+      <div className="mt-10 grid gap-5 md:grid-cols-3">{nextSteps.map(item => <Link key={item.label} href={item.href} className="rounded-2xl border border-zinc-800 bg-zinc-950 p-8 transition hover:border-red-500"><p className="text-xs font-bold tracking-[0.25em] text-red-400">{item.label}</p><h3 className="mt-4 text-2xl font-semibold">{item.title}</h3><p className="mt-4 leading-7 text-zinc-400">{item.text}</p><span className="mt-8 inline-block text-sm">見に行く →</span></Link>)}</div>
+      <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4 text-sm text-zinc-300"><Link href="/bodymake" className="hover:text-red-400">トレーニング →</Link><Link href="/special" className="hover:text-red-400">身体操作 →</Link><Link href="/academy" className="hover:text-red-400">アカデミー →</Link></div>
+    </section>
+    <section className="border-t border-zinc-800 bg-zinc-950 px-5 py-20 sm:py-28"><div className="mx-auto max-w-6xl"><p className="text-xs font-bold tracking-[0.3em] text-red-400">TOOLS FOR PRACTICE</p><h2 className="mt-5 text-3xl font-semibold sm:text-4xl">探究と実践を支える道具。</h2><p className="mt-5 max-w-2xl leading-8 text-zinc-400">SA Trainingなど、記録し、考え、共有するためのアプリを制作しています。</p><div className="mt-10 grid gap-4 sm:grid-cols-3">{[{ title: 'SA Training', href: '/project/sa-training', text: '日々のトレーニングを記録する。' }, { title: 'Handball Lab', href: '/project/handball-lab', text: 'ハンドボールのプレーを組み立てる。' }, { title: 'Trainer Path', href: '/project/trainer-path', text: '指導を学ぶ道筋をつくる。' }].map(item => <Link key={item.title} href={item.href} className="rounded-xl border border-zinc-800 bg-[#111111] p-7 transition hover:border-red-500"><h3 className="text-xl font-semibold">{item.title}</h3><p className="mt-3 text-sm leading-7 text-zinc-400">{item.text}</p><span className="mt-6 inline-block text-sm text-red-400">詳しく見る →</span></Link>)}</div></div></section>
+    <section className="mx-auto max-w-6xl px-5 py-20 sm:py-28"><p className="text-xs font-bold tracking-[0.3em] text-red-400">ABOUT / COACHING</p><h2 className="mt-5 text-3xl font-semibold">一緒に、身体を考える。</h2><p className="mt-5 max-w-2xl leading-8 text-zinc-400">知識を尊重しながら、自分の身体で試し、発見する。Strength Artsの考え方をご紹介します。指導活動の案内は準備中です。</p><Link href="/about" className="mt-7 inline-block text-red-400">Strength Artsについて →</Link></section>
+  </main>;
 }

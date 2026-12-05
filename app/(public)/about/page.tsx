@@ -56,6 +56,12 @@ export default function AboutPage() {
           <p>
             ストレングスアーツは、そんな場所を目指しています。
           </p>
+          <p>
+            運営する私たち自身も、探究の途中にいます。答えを決めつけず、自分の身体を観察して、小さな発見を重ねていきたいと考えています。
+          </p>
+          <Link href="/experience" className="inline-block border-b border-red-500 pb-1 text-base text-red-400 hover:text-red-300">
+            まず身体で試してみる →
+          </Link>
         </div>
       </section>
 

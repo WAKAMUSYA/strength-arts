@@ -6,8 +6,9 @@ import { createClient } from '@/utils/supabase/server'
 import NextTopLoader from 'nextjs-toploader'
 
 export const metadata: Metadata = {
-  title: 'STENGTH ARTS',
-  description: '科学、研究、身体トレーニング、感覚認識、そして哲学。複数の視点から「強さ」を探求し、発展させるプラットフォーム。',
+  title: 'STRENGTH ARTS',
+  description: '身体の可能性と上達を探究するStrength Arts。小さな身体実験から、自分の動きに目を向けてみましょう。',
+  openGraph: { title: 'STRENGTH ARTS', description: 'まだ知らない、自分の身体へ。身体の可能性と上達を探究する場所。', type: 'website' },
   applicationName: 'STRENGTH ARTS',
   appleWebApp: {
     capable: false,

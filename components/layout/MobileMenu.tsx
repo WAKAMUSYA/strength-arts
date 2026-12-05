@@ -1,83 +1,30 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Menu, X } from 'lucide-react';
 
-type Props = {
-  isLoggedIn: boolean;
-  signOutAction?: (formData: FormData) => void;
-};
+const links = [
+  { href: '/experience', label: '体験' },
+  { href: '/lab', label: '研究・知識' },
+  { href: '/project', label: 'プロダクト' },
+  { href: '/about', label: 'SAについて' },
+];
 
-export default function MobileMenu({ isLoggedIn, signOutAction }: Props) {
-  const [isOpen, setIsOpen] = useState(false);
+export default function MobileMenu({ isLoggedIn, signOutAction }: { isLoggedIn: boolean; signOutAction?: (formData: FormData) => void }) {
+  const [open, setOpen] = useState(false);
   const pathname = usePathname();
-
-  // ルートが変更されたらメニューを閉じる
-  useEffect(() => {
-    setIsOpen(false);
-  }, [pathname]);
-
-  // メニューが開いているときは背景のスクロールを無効化
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [isOpen]);
-
-  return (
-    <div className="md:hidden">
-      <button 
-        onClick={() => setIsOpen(!isOpen)}
-        className="p-2 text-gray-500 hover:text-gray-900 transition-colors"
-      >
-        {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-      </button>
-
-      {isOpen && (
-        <div className="fixed inset-0 top-16 z-40 bg-white border-t border-gray-100 flex flex-col pt-8 px-8 overflow-y-auto pb-24">
-          <nav className="flex flex-col space-y-6 text-xl font-bold text-gray-800">
-            <Link href="/about" className="hover:text-zinc-950 transition-colors">SAについて</Link>
-            <Link href="/athlete" className="hover:text-amber-600 transition-colors">競技別</Link>
-            <Link href="/bodymake" className="hover:text-blue-600 transition-colors">トレーニング</Link>
-            <Link href="/special" className="hover:text-indigo-600 transition-colors">スペシャル</Link>
-            <Link href={isLoggedIn ? "/dashboard/lab" : "/lab"} className="hover:text-purple-600 transition-colors">研究所一覧</Link>
-            <Link href="/project" className="hover:text-emerald-600 transition-colors">プロジェクト</Link>
-            
-            <div className="h-px bg-gray-200 w-full my-4"></div>
-            
-            {isLoggedIn ? (
-              <>
-                <Link href="/dashboard" className="text-gray-600 hover:text-gray-900">
-                  Dashboard
-                </Link>
-                {signOutAction && (
-                  <form action={signOutAction}>
-                    <button type="submit" className="text-left text-gray-500 hover:text-gray-900">
-                      ログアウト
-                    </button>
-                  </form>
-                )}
-              </>
-            ) : (
-              <div className="flex flex-col space-y-4">
-                <Link href="/login" className="text-gray-600 hover:text-gray-900">
-                  ログイン
-                </Link>
-                <Link href="/signup" className="text-gray-600 hover:text-gray-900">
-                  新規登録
-                </Link>
-              </div>
-            )}
-          </nav>
-        </div>
-      )}
-    </div>
-  );
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => { document.body.style.overflow = open ? 'hidden' : ''; return () => { document.body.style.overflow = ''; }; }, [open]);
+  return <div className="lg:hidden">
+    <button type="button" onClick={() => setOpen(value => !value)} aria-label={open ? 'メニューを閉じる' : 'メニューを開く'} aria-expanded={open} aria-controls="mobile-navigation" className="rounded p-2 text-white">{open ? <X /> : <Menu />}</button>
+    {open && <nav id="mobile-navigation" aria-label="モバイルナビゲーション" className="fixed inset-x-0 top-16 z-50 flex h-[calc(100dvh-4rem)] flex-col gap-6 overflow-y-auto border-t border-zinc-800 bg-[#111111] px-7 py-8 text-lg">
+      {links.map(link => <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}</Link>)}
+      <div className="h-px bg-zinc-800" />
+      <Link href="/athlete" onClick={() => setOpen(false)} className="text-zinc-300">競技別</Link><Link href="/bodymake" onClick={() => setOpen(false)} className="text-zinc-300">トレーニング</Link><Link href="/special" onClick={() => setOpen(false)} className="text-zinc-300">身体操作</Link><Link href="/academy" onClick={() => setOpen(false)} className="text-zinc-300">アカデミー</Link>
+      <div className="h-px bg-zinc-800" />
+      {isLoggedIn ? <><Link href="/dashboard" onClick={() => setOpen(false)}>Dashboard</Link>{signOutAction && <form action={signOutAction}><button type="submit">ログアウト</button></form>}</> : <><Link href="/login" onClick={() => setOpen(false)}>ログイン</Link><Link href="/signup" onClick={() => setOpen(false)}>新規登録</Link></>}
+    </nav>}
+  </div>;
 }
