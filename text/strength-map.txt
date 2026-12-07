@@ -2,7 +2,7 @@
 
 ## 強さを構成する地図
 
-Strength Artsでは、強さを一つの能力として扱わない。
+STRENGTH ARTSでは、強さを一つの能力として扱わない。
 
 筋力が高いこと。
 
@@ -22,7 +22,7 @@ Strength Artsでは、強さを一つの能力として扱わない。
 
 しかし、それぞれを別々に見るだけでは、競技の中で強さがどのように生まれるのかは見えにくい。
 
-そこでStrength Artsでは、強さを一つの地図として考える。
+そこでSTRENGTH ARTSでは、強さを一つの地図として考える。
 
 これを、
 
@@ -68,7 +68,7 @@ R
 
 トレーニングなら挙上重量。
 
-Strength Artsでは、最終的にここへ戻る。
+STRENGTH ARTSでは、最終的にここへ戻る。
 
 なぜなら、
 
@@ -106,7 +106,7 @@ N_{physical}
 
 などが含まれる。
 
-これはStrength Artsでも重要な研究対象である。
+これはSTRENGTH ARTSでも重要な研究対象である。
 
 特にアスリートにとって、
 
@@ -324,7 +324,7 @@ N_{decision}
 
 遅すぎてもいけない。
 
-Strength Artsでは、
+STRENGTH ARTSでは、
 
 [
 N_{timing}
@@ -370,7 +370,7 @@ N_{timing}
 
 空間。
 
-Strength Artsでは、
+STRENGTH ARTSでは、
 
 [
 N_{position}
@@ -420,7 +420,7 @@ N_{position}
 
 になる。
 
-Strength Artsでは、
+STRENGTH ARTSでは、
 
 [
 N_{relation}
@@ -454,7 +454,7 @@ N_{relation}
 
 環境。
 
-Strength Artsでは、制約を障害としてだけではなく、
+STRENGTH ARTSでは、制約を障害としてだけではなく、
 
 [
 C
@@ -512,7 +512,7 @@ N_{strategy}
 
 これらも競技結果に影響する。
 
-しかしStrength Artsでは、
+しかしSTRENGTH ARTSでは、
 
 「メンタルが弱い」
 
@@ -552,7 +552,7 @@ N_{psychology}
 
 集中。
 
-Strength Artsでは、
+STRENGTH ARTSでは、
 
 [
 N_{state}
@@ -590,7 +590,7 @@ N_{adapt}
 
 **状況に応じて動きを変えられること。**
 
-Strength Artsが最終的に育てたい能力の一つである。
+STRENGTH ARTSが最終的に育てたい能力の一つである。
 
 # Strength Mapは固定しない
 
@@ -697,7 +697,7 @@ Relation,
 
 各要素の**関係**によって結果が生まれる。
 
-Strength Artsが研究したいのは、能力の一覧だけではない。
+STRENGTH ARTSが研究したいのは、能力の一覧だけではない。
 
 **能力同士がどのように結びついて結果を生むか**
 
@@ -867,9 +867,9 @@ N\rightarrow N'
 
 である。
 
-# Strength Artsの研究領域
+# STRENGTH ARTSの研究領域
 
-この地図をもとに、Strength Artsは強さを研究していく。
+この地図をもとに、STRENGTH ARTSは強さを研究していく。
 
 ## Physical
 
@@ -979,9 +979,9 @@ N\rightarrow N'
 
 探索。
 
-# Strength Artsが目指すもの
+# STRENGTH ARTSが目指すもの
 
-Strength Artsは、
+STRENGTH ARTSは、
 
 「筋力を高める方法」
 
@@ -1023,7 +1023,7 @@ R
 
 必要なら、これまで存在に気づいていなかった変数を探す。
 
-だからStrength Artsにおける強さは、
+だからSTRENGTH ARTSにおける強さは、
 
 一つの答えではない。
 
@@ -1096,6 +1096,6 @@ N'\rightarrow N'+1
 
 を始める。
 
-Strength Artsは、強さの地図を完成させることを目指さない。
+STRENGTH ARTSは、強さの地図を完成させることを目指さない。
 
 **強さの地図を更新し続けられることを目指す。**

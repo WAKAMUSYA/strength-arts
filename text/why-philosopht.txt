@@ -1,4 +1,4 @@
-# Strength Arts
+# STRENGTH ARTS
 
 ## 強さを極めるということ
 
@@ -16,7 +16,7 @@
 
 では、「強くなる」とは何だろう。
 
-Strength Artsでは、強さを一つの完成された答えとして扱わない。
+STRENGTH ARTSでは、強さを一つの完成された答えとして扱わない。
 
 筋力を高めれば強くなる。
 技術を磨けば強くなる。
@@ -34,7 +34,7 @@ Strength Artsでは、強さを一つの完成された答えとして扱わな�
 
 を何度でも問い直す。
 
-それがStrength Artsの基本的な姿勢である。
+それがSTRENGTH ARTSの基本的な姿勢である。
 
 # N → N+1
 
@@ -90,7 +90,7 @@ N+1\rightarrow N+2
 
 これは、強くなるための基本である。
 
-Strength Artsは、この積み重ねを否定しない。
+STRENGTH ARTSは、この積み重ねを否定しない。
 
 むしろ大切にする。
 
@@ -192,7 +192,7 @@ N\rightarrow N+1
 
 # 二つの限界
 
-Strength Artsでは、壁に出会ったとき、少なくとも二つの可能性を考える。
+STRENGTH ARTSでは、壁に出会ったとき、少なくとも二つの可能性を考える。
 
 一つは、**能力の限界**。
 
@@ -296,7 +296,7 @@ N\rightarrow N+1
 
 # Nの中身が変わる
 
-ここで、Strength Artsにおける (N) をもう少し考えてみたい。
+ここで、STRENGTH ARTSにおける (N) をもう少し考えてみたい。
 
 最初は、
 
@@ -390,7 +390,7 @@ N\rightarrow N'
 
 こうした言葉は、説明を省略したまま伝わると、神秘的なものに見える。
 
-しかし、Strength Artsでは可能な限り、それを現代の言葉へ戻して考えてみたい。
+しかし、STRENGTH ARTSでは可能な限り、それを現代の言葉へ戻して考えてみたい。
 
 達人とは単純に、
 
@@ -666,7 +666,7 @@ N\rightarrow N+1
 
 競技には目的と制約がある。
 
-だから、Strength Artsではまず、
+だから、STRENGTH ARTSではまず、
 
 [
 \begin{cases}
@@ -741,7 +741,7 @@ N\rightarrow N+1
 
 というものが少しずつ見えてくる。
 
-だからStrength Artsでは、
+だからSTRENGTH ARTSでは、
 
 **前提を外すことより、まず前提を発見すること**
 
@@ -775,7 +775,7 @@ N+1
 
 と、その全体を一つの対象として見ることができる。
 
-Strength Artsでは、この構造を強さの探究に重ねて考える。
+STRENGTH ARTSでは、この構造を強さの探究に重ねて考える。
 
 もっと筋力を。
 
@@ -899,9 +899,9 @@ N'\rightarrow N'+1
 
 **螺旋である。**
 
-# Strength Arts
+# STRENGTH ARTS
 
-Strength Artsは、「正しい強さ」を一つに決めることを目的としない。
+STRENGTH ARTSは、「正しい強さ」を一つに決めることを目的としない。
 
 筋力は重要である。
 
@@ -994,4 +994,4 @@ N'\rightarrow N'+1
 強さを問い直す。
 そして、また極める。**
 
-Strength Artsとは、その終わりのない強さの探究である。
+STRENGTH ARTSとは、その終わりのない強さの探究である。

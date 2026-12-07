@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Strength Artsについて | STRENGTH ARTS',
-  description: '一流やプロを目指す選手が、自分の動きと感覚をつかむために。Strength Artsの考え方と活動を紹介します。',
+  title: 'STRENGTH ARTSについて | STRENGTH ARTS',
+  description: '一流やプロを目指す選手が、自分の動きと感覚をつかむために。STRENGTH ARTSの考え方と活動を紹介します。',
 };
 
 const activities = [
@@ -18,9 +18,9 @@ export default function AboutPage() {
       <div className="absolute inset-0 bg-[url('/sa-logo-maru.png')] bg-[length:440px] bg-no-repeat bg-[position:calc(100%+140px)_center] opacity-15 sm:bg-[length:600px]" aria-hidden="true" />
       <div className="relative mx-auto max-w-6xl">
         <p className="text-xs font-bold tracking-[0.3em] text-red-400">ABOUT STRENGTH ARTS</p>
-        <h1 className="mt-6 text-4xl font-semibold leading-tight sm:text-6xl">Strength Artsについて</h1>
+        <h1 className="mt-6 text-4xl font-semibold leading-tight sm:text-6xl">STRENGTH ARTSについて</h1>
         <p className="mt-8 max-w-3xl text-2xl font-medium leading-relaxed sm:text-4xl">一流を目指す人に、<br className="hidden sm:block" />感覚という手がかりを。</p>
-        <p className="mt-8 max-w-2xl text-base leading-8 text-zinc-300 sm:text-lg">Strength Artsは、一流やプロを目指す選手が、自分の身体で上達の手がかりをつかむための場所です。私たち自身も、その方法を探究し続けています。</p>
+        <p className="mt-8 max-w-2xl text-base leading-8 text-zinc-300 sm:text-lg">STRENGTH ARTSは、一流やプロを目指す選手が、自分の身体で上達の手がかりをつかむための場所です。私たち自身も、その方法を探究し続けています。</p>
       </div>
     </section>
 
@@ -29,7 +29,7 @@ export default function AboutPage() {
       <div className="space-y-7 text-base leading-9 text-zinc-300 sm:text-lg">
         <p>科学、伝承、感覚論、先人の知恵。形や言葉が違っても、同じ上達を目指すところには通じ合うものがあると考えています。どれも否定せず、手がかりとして受け取ります。</p>
         <p>一方で、身体について詳しく説明できることと、実際に打てる、投げられる、振れることは同じではありません。競技の瞬間に動くのは、選手本人の身体です。</p>
-        <p>そのとき本人は何を見て、どう感じているのか。Strength Artsは、そこから指導を考えます。</p>
+        <p>そのとき本人は何を見て、どう感じているのか。STRENGTH ARTSは、そこから指導を考えます。</p>
       </div>
     </section>
 
@@ -58,7 +58,7 @@ export default function AboutPage() {
       <div><p className="text-xs font-bold tracking-[0.3em] text-red-400">COACHING</p><h2 className="mt-5 text-3xl font-semibold leading-snug sm:text-4xl">本人が気づけるように、<br />あの手この手で。</h2></div>
       <div className="space-y-7 text-base leading-9 text-zinc-300 sm:text-lg">
         <p>高校生を指導する現場でも、一般論だけで一人の動きを決めません。言葉を変え、見方を変え、試し方を変える。本人が自分の身体で違いを感じられるように働きかけます。</p>
-        <p>Strength Artsにとって「感覚を授ける」とは、答えを覚えてもらうことではありません。選手自身が気づき、次の動きを選べるように指導することです。</p>
+        <p>STRENGTH ARTSにとって「感覚を授ける」とは、答えを覚えてもらうことではありません。選手自身が気づき、次の動きを選べるように指導することです。</p>
       </div>
     </section>
 
@@ -74,7 +74,7 @@ export default function AboutPage() {
 
     <section className="mx-auto max-w-6xl px-5 py-20 sm:py-28">
       <p className="text-xs font-bold tracking-[0.3em] text-red-400">WHAT WE DO</p>
-      <h2 className="mt-5 text-3xl font-semibold sm:text-4xl">Strength Artsの活動</h2>
+      <h2 className="mt-5 text-3xl font-semibold sm:text-4xl">STRENGTH ARTSの活動</h2>
       <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-7"><p className="text-xs font-bold tracking-[0.2em] text-red-400">COACHING</p><h3 className="mt-4 text-xl font-semibold">個と向き合う</h3><p className="mt-4 text-sm leading-7 text-zinc-400">理論をそのまま当てはめず、一人ひとりの感覚と目標から指導を組み立てる。</p></div>
         {activities.map(item => <Link key={item.label} href={item.href} className="group rounded-2xl border border-zinc-800 bg-zinc-950 p-7 transition hover:border-red-500"><p className="text-xs font-bold tracking-[0.2em] text-red-400">{item.label}</p><h3 className="mt-4 text-xl font-semibold">{item.title}</h3><p className="mt-4 text-sm leading-7 text-zinc-400">{item.description}</p><span className="mt-7 inline-block text-sm font-semibold group-hover:text-red-400">{item.link} →</span></Link>)}

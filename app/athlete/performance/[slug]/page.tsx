@@ -136,13 +136,13 @@ export default function PerformanceArticlePage({ params }: { params: { slug: str
           </div>
         </div>
 
-        {/* ⑤ Strength Artsの考察 (Insight) */}
+        {/* ⑤ STRENGTH ARTSの考察 (Insight) */}
         <div className="space-y-6">
           <div className="flex items-center gap-3 border-b border-zinc-900 pb-4">
             <div className="p-2 bg-purple-950/30 rounded-lg border border-purple-900/50">
               <Lightbulb className="w-5 h-5 text-purple-500" />
             </div>
-            <h2 className="text-xl md:text-2xl font-bold tracking-tight text-white">⑤ Strength Artsの考察</h2>
+            <h2 className="text-xl md:text-2xl font-bold tracking-tight text-white">⑤ STRENGTH ARTSの考察</h2>
           </div>
           <div className="p-8 rounded-2xl border border-purple-900/30 bg-gradient-to-br from-zinc-950 to-purple-950/10 shadow-lg space-y-6">
             <h3 className="text-lg font-bold text-purple-400 border-l-4 border-purple-500 pl-4">{article.insight.title}</h3>

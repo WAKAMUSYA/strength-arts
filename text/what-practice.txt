@@ -1,8 +1,8 @@
-# Strength Arts Practice
+# STRENGTH ARTS Practice
 
 ## 強さを現場でつくる
 
-Strength Artsには、強さについての思想がある。
+STRENGTH ARTSには、強さについての思想がある。
 
 そして、その思想を探究するためのMethodがある。
 
@@ -26,7 +26,7 @@ Strength Artsには、強さについての思想がある。
 
 **結果である。**
 
-Strength Artsの思想は、最後には必ず身体と競技へ戻らなければならない。
+STRENGTH ARTSの思想は、最後には必ず身体と競技へ戻らなければならない。
 
 そのための実践を、ここでは考える。
 
@@ -46,7 +46,7 @@ Strength Artsの思想は、最後には必ず身体と競技へ戻らなけれ�
 
 もちろん、これらの評価は必要である。
 
-しかしStrength Artsでは、評価する前に一つ確認する。
+しかしSTRENGTH ARTSでは、評価する前に一つ確認する。
 
 **その能力は、何のために必要なのか。**
 
@@ -72,7 +72,7 @@ Strength Artsの思想は、最後には必ず身体と競技へ戻らなけれ�
 
 ジャンプ力は、そのための一つの変数である。
 
-だからStrength Artsでは、
+だからSTRENGTH ARTSでは、
 
 [
 能力\rightarrow競技
@@ -126,7 +126,7 @@ R
 
 ResultのRである。
 
-Strength Artsの指導は、
+STRENGTH ARTSの指導は、
 
 [
 R=?
@@ -227,7 +227,7 @@ R
 
 同じ「抜けない」でも、必要なトレーニングはまったく違う。
 
-だからStrength Artsでは、
+だからSTRENGTH ARTSでは、
 
 [
 できない
@@ -304,7 +304,7 @@ N=
 
 ということである。
 
-Strength Artsの指導では、ここを探す。
+STRENGTH ARTSの指導では、ここを探す。
 
 # 5．最小の介入を試す
 
@@ -344,7 +344,7 @@ Before\rightarrow Intervention\rightarrow After
 
 スポーツ科学では、測定できるものが重要である。
 
-Strength Artsもそれを重視する。
+STRENGTH ARTSもそれを重視する。
 
 しかし、身体には外から測りにくい情報もある。
 
@@ -358,7 +358,7 @@ Strength Artsもそれを重視する。
 
 「いつもより地面を感じた」
 
-こうした感覚を、Strength Artsでは捨てない。
+こうした感覚を、STRENGTH ARTSでは捨てない。
 
 ただし、
 
@@ -470,7 +470,7 @@ Knowledge\rightarrow Hypothesis\rightarrow Practice
 
 **分からないまま試す。**
 
-Strength Artsでは、
+STRENGTH ARTSでは、
 
 「説明できない」
 
@@ -504,7 +504,7 @@ Strength Artsでは、
 
 と答えを与え続けると、選手は指導者のNの中で動くことになる。
 
-Strength Artsでは、必要に応じて**条件を与える。**
+STRENGTH ARTSでは、必要に応じて**条件を与える。**
 
 たとえば、
 
@@ -612,7 +612,7 @@ N'\rightarrow N'+1
 
 ここで初めて、新しいNが能力になる。
 
-だからStrength Artsは、
+だからSTRENGTH ARTSは、
 
 **発見と鍛錬を往復する。**
 
@@ -642,7 +642,7 @@ N'\rightarrow N'+1
 
 と段階を上げる。
 
-Strength Artsにおける「できる」は、
+STRENGTH ARTSにおける「できる」は、
 
 **必要な状況で再現できる**
 
@@ -680,7 +680,7 @@ Training\rightarrow Competition
 
 陸上ならタイムへ。
 
-Strength Artsでは、
+STRENGTH ARTSでは、
 
 **トレーニングの成功と競技の成功を区別する。**
 
@@ -782,11 +782,11 @@ R
 }
 ]
 
-この循環がStrength Arts Practiceの基本になる。
+この循環がSTRENGTH ARTS Practiceの基本になる。
 
 # 指導者は「Nを決める人」ではない
 
-Strength Artsにおける指導者は、選手に正しいNを教える人ではない。
+STRENGTH ARTSにおける指導者は、選手に正しいNを教える人ではない。
 
 なぜなら、私たち自身もNのすべてを知っているわけではないからである。
 
@@ -812,7 +812,7 @@ N_{athlete}
 
 競技には、その競技特有のNがある。
 
-Strength Artsは、それらを集める。
+STRENGTH ARTSは、それらを集める。
 
 比較する。
 
@@ -862,11 +862,11 @@ Strength Artsは、それらを集める。
 
 つまり、
 
-**自分自身でStrength Arts Methodを回せること。**
+**自分自身でSTRENGTH ARTS Methodを回せること。**
 
 それが最終的な指導目標の一つになる。
 
-# Strength Arts Practice
+# STRENGTH ARTS Practice
 
 私たちは、選手を型にはめるために指導しない。
 
@@ -938,7 +938,7 @@ N'\rightarrow N'+1
 
 また考える。
 
-Strength Artsの実践とは、
+STRENGTH ARTSの実践とは、
 
 **思想を身体へ落とし、身体から得た結果によって思想を更新し続けること**
 
@@ -950,4 +950,4 @@ Strength Artsの実践とは、
 
 **自分で強くなり続けられる選手を育てる。**
 
-それが、Strength Artsの指導である。
+それが、STRENGTH ARTSの指導である。

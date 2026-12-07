@@ -1,8 +1,8 @@
-# Strength Arts Method
+# STRENGTH ARTS Method
 
 ## 強さを探究する方法
 
-Strength Artsでは、強さを固定されたものとして考えない。
+STRENGTH ARTSでは、強さを固定されたものとして考えない。
 
 現在の強さを (N) とするなら、まず行うことは単純である。
 
@@ -32,7 +32,7 @@ N\rightarrow N'
 
 **「もっと強くなる」だけではなく、「自分が強さだと思っているものは十分なのか」を問い直す。**
 
-Strength Arts Methodとは、そのための方法である。
+STRENGTH ARTS Methodとは、そのための方法である。
 
 # 1．目的を固定する
 
@@ -108,7 +108,7 @@ Goal=\text{試合で有効打突を取る}
 
 しかし、柔道の試合に勝つという問題は解いていない。
 
-だからStrength Artsでは、目的と同時に**制約**を定義する。
+だからSTRENGTH ARTSでは、目的と同時に**制約**を定義する。
 
 [
 \begin{cases}
@@ -127,7 +127,7 @@ Constraint=\text{競技ルール、試合時間、階級}
 制約は守る。
 方法は固定しない。**
 
-これがStrength Arts Methodの基本原則になる。
+これがSTRENGTH ARTS Methodの基本原則になる。
 
 # 3．現在のNを書く
 
@@ -202,7 +202,7 @@ N\rightarrow N+1
 
 先人が何十年も積み上げてきた技術があるなら尊重する。
 
-Strength Artsは、
+STRENGTH ARTSは、
 
 **「既存の方法を疑うための思想」ではない。**
 
@@ -250,7 +250,7 @@ Strength Artsは、
 
 第三者が観察する。
 
-Strength Artsでは、
+STRENGTH ARTSでは、
 
 [
 仮説\rightarrow実践\rightarrow結果
@@ -316,7 +316,7 @@ N\rightarrow N+1
 
 # 7．Nから離れる
 
-ここからStrength Arts Methodの特徴的な部分に入る。
+ここからSTRENGTH ARTS Methodの特徴的な部分に入る。
 
 これまで、
 
@@ -364,7 +364,7 @@ N
 
 なぜなら、前提は本人にとって「当然」だからである。
 
-そこでStrength Artsでは、一度現在の解法を消す。
+そこでSTRENGTH ARTSでは、一度現在の解法を消す。
 
 そして、**結果側から考える。**
 
@@ -563,7 +563,7 @@ N'\rightarrow N'+1
 
 **N'が間違っていた可能性を認める。**
 
-Strength Artsでは、新しい考え方だから正しいとは考えない。
+STRENGTH ARTSでは、新しい考え方だから正しいとは考えない。
 
 神秘的だから正しいとも考えない。
 
@@ -595,7 +595,7 @@ Strength Artsでは、新しい考え方だから正しいとは考えない。
 
 「無心」
 
-Strength Artsでは、これらを否定しない。
+STRENGTH ARTSでは、これらを否定しない。
 
 しかし、そのまま信仰もしない。
 
@@ -639,7 +639,7 @@ Strength Artsでは、これらを否定しない。
 
 **検証可能な仮説へ戻す。**
 
-これもStrength Arts Methodの役割である。
+これもSTRENGTH ARTS Methodの役割である。
 
 # 指導者の役割
 
@@ -697,11 +697,11 @@ N\rightarrow N'
 
 と気づける状況を作る。
 
-それが、Strength Artsにおける指導の一つの理想である。
+それが、STRENGTH ARTSにおける指導の一つの理想である。
 
-# Strength Arts Method
+# STRENGTH ARTS Method
 
-Strength Arts Methodをまとめる。
+STRENGTH ARTS Methodをまとめる。
 
 ### 目的を固定する
 
@@ -769,7 +769,7 @@ N'+2
 
 壁が来れば、また問い直す。
 
-だからStrength Arts Methodには、完成形がない。
+だからSTRENGTH ARTS Methodには、完成形がない。
 
 [
 \boxed{
@@ -795,7 +795,7 @@ N'+1
 
 # 極めるために、疑う
 
-Strength Artsは、疑うことから始めない。
+STRENGTH ARTSは、疑うことから始めない。
 
 **まず極めようとする。**
 
@@ -819,7 +819,7 @@ Strength Artsは、疑うことから始めない。
 
 思想は、身体へ戻さなければならない。
 
-だからStrength Arts Methodは、
+だからSTRENGTH ARTS Methodは、
 
 **考えるための方法であると同時に、鍛えるための方法である。**
 

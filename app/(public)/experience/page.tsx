@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { experienceThemes } from '@/data/experiences';
 
-export const metadata: Metadata = { title: '身体で試す | Strength Arts', description: '自分の身体を観察する、小さな実験から始めましょう。' };
+export const metadata: Metadata = { title: '身体で試す | STRENGTH ARTS', description: '自分の身体を観察する、小さな実験から始めましょう。' };
 
 export default function ExperiencePage() {
   return <main className="min-h-screen bg-[#111111] text-white">
@@ -26,7 +26,7 @@ export default function ExperiencePage() {
     <section className="mx-auto max-w-5xl px-5 py-20">
       <p className="text-xs font-bold tracking-[0.3em] text-red-400">THEMES WE EXPLORE</p>
       <h2 className="mt-4 text-2xl font-semibold sm:text-3xl">探究していること</h2>
-      <p className="mt-4 max-w-2xl leading-7 text-zinc-400">完成した理論や科学的な分類ではなく、Strength Artsが問い続けているテーマです。現在公開中の実験は「認識」のひとつです。</p>
+      <p className="mt-4 max-w-2xl leading-7 text-zinc-400">完成した理論や科学的な分類ではなく、STRENGTH ARTSが問い続けているテーマです。現在公開中の実験は「認識」のひとつです。</p>
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{experienceThemes.map((theme) => <div key={theme.title} className="rounded-xl border border-zinc-800 p-6"><h3 className="text-xl font-semibold">{theme.title}</h3><p className="mt-3 text-sm leading-7 text-zinc-400">{theme.description}</p></div>)}</div>
     </section>
   </main>;
