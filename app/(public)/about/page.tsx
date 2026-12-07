@@ -7,9 +7,10 @@ export const metadata: Metadata = {
 };
 
 const activities = [
-  { label: 'EXPERIENCE', title: '身体で試す', description: '短い実験から、自分の動きや感じ方を観察する。', href: '/experience', link: '体験を見る' },
-  { label: 'RESEARCH & LIBRARY', title: 'すべてを手がかりに', description: '科学、伝承、感覚論、先人の知恵。形の違う考え方を受け取り、身体で確かめる。', href: '/lab', link: '研究所を見る' },
-  { label: 'PRODUCTS', title: '実践を支える', description: '記録や学習、競技のためのアプリや道具をつくる。', href: '/project', link: 'プロダクトを見る' },
+  { label: 'EXPERIENCE', title: '体験をつくる', description: '自分の身体で試し、違いに気づける小さな実験をつくる。', href: '/experience', link: '体験を見る' },
+  { label: 'RESEARCH & LIBRARY', title: '探究する', description: '科学も、伝承も、感覚論も、知恵も。すべてを手がかりに、身体と上達を探究する。', href: '/lab', link: '研究所を見る' },
+  { label: 'PRODUCTS', title: '道具をつくる', description: '記録や学習、競技の実践を支えるアプリや道具をつくる。', href: '/project', link: 'プロダクトを見る' },
+  { label: 'PUBLICATION', title: '公開する', description: 'プロになるのに、高いお金はいらない。知識や役に立つものを惜しみなく公開する。', href: '/free', link: '公開資料を見る' },
 ] as const;
 
 export default function AboutPage() {
@@ -75,9 +76,10 @@ export default function AboutPage() {
     <section className="mx-auto max-w-6xl px-5 py-20 sm:py-28">
       <p className="text-xs font-bold tracking-[0.3em] text-red-400">WHAT WE DO</p>
       <h2 className="mt-5 text-3xl font-semibold sm:text-4xl">STRENGTH ARTSの活動</h2>
-      <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+      <p className="mt-5 max-w-2xl text-base leading-8 text-zinc-400">個と向き合い、体験と道具をつくる。探究で得たものを、必要な人へ公開する。</p>
+      <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-7"><p className="text-xs font-bold tracking-[0.2em] text-red-400">COACHING</p><h3 className="mt-4 text-xl font-semibold">個と向き合う</h3><p className="mt-4 text-sm leading-7 text-zinc-400">理論をそのまま当てはめず、一人ひとりの感覚と目標から指導を組み立てる。</p></div>
-        {activities.map(item => <Link key={item.label} href={item.href} className="group rounded-2xl border border-zinc-800 bg-zinc-950 p-7 transition hover:border-red-500"><p className="text-xs font-bold tracking-[0.2em] text-red-400">{item.label}</p><h3 className="mt-4 text-xl font-semibold">{item.title}</h3><p className="mt-4 text-sm leading-7 text-zinc-400">{item.description}</p><span className="mt-7 inline-block text-sm font-semibold group-hover:text-red-400">{item.link} →</span></Link>)}
+        {activities.map(item => <Link key={item.label} href={item.href} className={`group rounded-2xl border border-zinc-800 bg-zinc-950 p-7 transition hover:border-red-500 ${item.label === 'PUBLICATION' ? 'md:col-span-2 lg:col-span-2' : ''}`}><p className="text-xs font-bold tracking-[0.2em] text-red-400">{item.label}</p><h3 className="mt-4 text-xl font-semibold">{item.title}</h3><p className="mt-4 text-sm leading-7 text-zinc-400">{item.description}</p><span className="mt-7 inline-block text-sm font-semibold group-hover:text-red-400">{item.link} →</span></Link>)}
       </div>
       <div className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-sm text-zinc-400"><Link href="/athlete" className="hover:text-white">競技別の記事 →</Link><Link href="/bodymake" className="hover:text-white">トレーニング →</Link><Link href="/special" className="hover:text-white">身体操作 →</Link><Link href="/academy" className="hover:text-white">アカデミー →</Link></div>
     </section>
