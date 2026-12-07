@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 const activities = [
   { label: 'EXPERIENCE', title: '身体で試す', description: '短い実験から、自分の動きや感じ方を観察する。', href: '/experience', link: '体験を見る' },
-  { label: 'RESEARCH & LIBRARY', title: '探究し、学ぶ', description: '身体操作、トレーニング、競技について、知識と実践の両面から考える。', href: '/lab', link: '研究所を見る' },
+  { label: 'RESEARCH & LIBRARY', title: 'すべてを手がかりに', description: '科学、伝承、感覚論、先人の知恵。形の違う考え方を受け取り、身体で確かめる。', href: '/lab', link: '研究所を見る' },
   { label: 'PRODUCTS', title: '実践を支える', description: '記録や学習、競技のためのアプリや道具をつくる。', href: '/project', link: 'プロダクトを見る' },
 ] as const;
 
@@ -27,7 +27,7 @@ export default function AboutPage() {
     <section className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:py-28 md:grid-cols-[1fr_1.2fr]">
       <div><p className="text-xs font-bold tracking-[0.3em] text-red-400">WHY SENSATION</p><h2 className="mt-5 text-3xl font-semibold leading-snug sm:text-4xl">詳しいことと、<br />できること。</h2></div>
       <div className="space-y-7 text-base leading-9 text-zinc-300 sm:text-lg">
-        <p>先人の知恵や科学の進歩は、上達を考えるための大切な手がかりです。</p>
+        <p>科学、伝承、感覚論、先人の知恵。形や言葉が違っても、同じ上達を目指すところには通じ合うものがあると考えています。どれも否定せず、手がかりとして受け取ります。</p>
         <p>一方で、身体について詳しく説明できることと、実際に打てる、投げられる、振れることは同じではありません。競技の瞬間に動くのは、選手本人の身体です。</p>
         <p>そのとき本人は何を見て、どう感じているのか。Strength Artsは、そこから指導を考えます。</p>
       </div>
@@ -57,7 +57,7 @@ export default function AboutPage() {
     <section className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:py-28 md:grid-cols-[1fr_1.2fr]">
       <div><p className="text-xs font-bold tracking-[0.3em] text-red-400">COACHING</p><h2 className="mt-5 text-3xl font-semibold leading-snug sm:text-4xl">本人が気づけるように、<br />あの手この手で。</h2></div>
       <div className="space-y-7 text-base leading-9 text-zinc-300 sm:text-lg">
-        <p>高校生を指導する現場でも、一つの説明だけで伝わるとは限りません。言葉を変え、見方を変え、試し方を変える。選手が自分の身体で違いを感じられるように働きかけます。</p>
+        <p>高校生を指導する現場でも、一般論だけで一人の動きを決めません。言葉を変え、見方を変え、試し方を変える。本人が自分の身体で違いを感じられるように働きかけます。</p>
         <p>Strength Artsにとって「感覚を授ける」とは、答えを覚えてもらうことではありません。選手自身が気づき、次の動きを選べるように指導することです。</p>
       </div>
     </section>
@@ -76,7 +76,7 @@ export default function AboutPage() {
       <p className="text-xs font-bold tracking-[0.3em] text-red-400">WHAT WE DO</p>
       <h2 className="mt-5 text-3xl font-semibold sm:text-4xl">Strength Artsの活動</h2>
       <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-7"><p className="text-xs font-bold tracking-[0.2em] text-red-400">COACHING</p><h3 className="mt-4 text-xl font-semibold">選手と向き合う</h3><p className="mt-4 text-sm leading-7 text-zinc-400">高校生への指導など、現場で選手が自分の感覚に気づけるように働きかける。</p></div>
+        <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-7"><p className="text-xs font-bold tracking-[0.2em] text-red-400">COACHING</p><h3 className="mt-4 text-xl font-semibold">個と向き合う</h3><p className="mt-4 text-sm leading-7 text-zinc-400">理論をそのまま当てはめず、一人ひとりの感覚と目標から指導を組み立てる。</p></div>
         {activities.map(item => <Link key={item.label} href={item.href} className="group rounded-2xl border border-zinc-800 bg-zinc-950 p-7 transition hover:border-red-500"><p className="text-xs font-bold tracking-[0.2em] text-red-400">{item.label}</p><h3 className="mt-4 text-xl font-semibold">{item.title}</h3><p className="mt-4 text-sm leading-7 text-zinc-400">{item.description}</p><span className="mt-7 inline-block text-sm font-semibold group-hover:text-red-400">{item.link} →</span></Link>)}
       </div>
       <div className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-sm text-zinc-400"><Link href="/athlete" className="hover:text-white">競技別の記事 →</Link><Link href="/bodymake" className="hover:text-white">トレーニング →</Link><Link href="/special" className="hover:text-white">身体操作 →</Link><Link href="/academy" className="hover:text-white">アカデミー →</Link></div>
