@@ -16,12 +16,12 @@ export default function Home() {
         <h1 className="mt-8 max-w-4xl text-5xl font-semibold leading-[1.28] tracking-tight sm:text-7xl">まだ知らない、<br /><span className="text-red-400">自分の身体へ。</span></h1>
         <p className="mt-8 max-w-xl text-base leading-8 text-zinc-200 sm:text-lg">知ることも、学ぶことも大切。そこから一歩進んで、自分の身体で試してみませんか。Strength Artsは、身体の可能性と上達そのものを探究する場所です。</p>
         <div className="mt-10 flex flex-wrap gap-4"><Link href="/experience/hand-raise" className="rounded-full bg-red-600 px-7 py-4 font-semibold transition hover:bg-red-500">最初の実験を試す ↗</Link><Link href="/experience" className="rounded-full border border-zinc-500 px-7 py-4 transition hover:border-white">体験を見てみる</Link></div>
-        <p className="mt-6 text-sm text-zinc-400">約2分。特別な道具はいりません。</p>
+        <p className="mt-6 text-sm text-zinc-400">数分で試せます。特別な道具はいりません。</p>
       </div>
     </section>
     <section className="border-y border-zinc-800 bg-zinc-950 px-5 py-20 sm:py-28"><div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 md:items-center">
       <div><p className="text-xs font-bold tracking-[0.3em] text-red-400">START WITH EXPERIENCE</p><h2 className="mt-5 text-3xl font-semibold leading-snug sm:text-5xl">身体に、<br />ひとつ問いを置く。</h2></div>
-      <div><p className="text-base leading-9 text-zinc-300">普段どおり右手を挙げる。少しだけ捉え方を変え、もう一度挙げる。それだけの実験から、身体の面白さに出会えるかもしれません。何も変わらなくても構いません。</p><Link href="/experience/hand-raise" className="mt-8 inline-block border-b border-red-400 pb-2 font-semibold text-red-400">Experiment 001：右手を挙げる →</Link></div>
+      <div><p className="text-base leading-9 text-zinc-300">普段どおり右手を挙げる。次は「足までが右手」だと考えて挙げる。肩の感覚はどうでしょうか。何も変わらなくても、それも観察のひとつです。</p><Link href="/experience/hand-raise" className="mt-8 inline-block border-b border-red-400 pb-2 font-semibold text-red-400">Experiment 001：右手を挙げる →</Link></div>
     </div></section>
     <section className="mx-auto max-w-6xl px-5 py-20 sm:py-28"><p className="text-xs font-bold tracking-[0.3em] text-red-400">KEEP EXPLORING</p><h2 className="mt-5 text-3xl font-semibold sm:text-4xl">気になったことから、深める。</h2><p className="mt-5 max-w-2xl leading-8 text-zinc-400">答えを急がず、試したことを手がかりに。研究所や記事、実践の道具にもつながっていきます。</p>
       <div className="mt-10 grid gap-5 md:grid-cols-3">{nextSteps.map(item => <Link key={item.label} href={item.href} className="rounded-2xl border border-zinc-800 bg-zinc-950 p-8 transition hover:border-red-500"><p className="text-xs font-bold tracking-[0.25em] text-red-400">{item.label}</p><h3 className="mt-4 text-2xl font-semibold">{item.title}</h3><p className="mt-4 leading-7 text-zinc-400">{item.text}</p><span className="mt-8 inline-block text-sm">見に行く →</span></Link>)}</div>

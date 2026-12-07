@@ -16,9 +16,9 @@ export default function ExperiencePage() {
       <div className="mx-auto max-w-5xl px-5">
         <p className="text-xs font-bold tracking-[0.3em] text-red-400">CURRENT EXPERIMENT</p>
         <Link href="/experience/hand-raise" className="group mt-6 block rounded-2xl border border-zinc-700 bg-zinc-900 p-8 transition hover:border-red-500 sm:p-10">
-          <span className="text-sm text-zinc-400">001 / 認識 / 約2分</span>
+          <span className="text-sm text-zinc-400">001 / 認識 / 数分</span>
           <h2 className="mt-4 text-3xl font-semibold">右手を挙げる</h2>
-          <p className="mt-4 text-zinc-300">身体の捉え方を変えて、いつもの動きをもう一度試します。</p>
+          <p className="mt-4 text-zinc-300">「足までが右手」と考えて、肩の感覚を比べてみます。道具を使う発展ステップもあります。</p>
           <span className="mt-8 inline-block text-sm font-semibold text-red-400 group-hover:text-red-300">体験する →</span>
         </Link>
       </div>
