@@ -1,165 +1,85 @@
-import type { Metadata } from 'next'
-import Link from 'next/link'
+import type { Metadata } from 'next';
+import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'ストレングスアーツについて - STRENGTH ARTS',
-  description: 'ストレングスアーツの思想・考え方',
-}
+  title: 'Strength Artsについて | STRENGTH ARTS',
+  description: '一流やプロを目指す選手が、自分の動きと感覚をつかむために。Strength Artsの考え方と活動を紹介します。',
+};
+
+const activities = [
+  { label: 'EXPERIENCE', title: '身体で試す', description: '短い実験から、自分の動きや感じ方を観察する。', href: '/experience', link: '体験を見る' },
+  { label: 'RESEARCH & LIBRARY', title: '探究し、学ぶ', description: '身体操作、トレーニング、競技について、知識と実践の両面から考える。', href: '/lab', link: '研究所を見る' },
+  { label: 'PRODUCTS', title: '実践を支える', description: '記録や学習、競技のためのアプリや道具をつくる。', href: '/project', link: 'プロダクトを見る' },
+] as const;
 
 export default function AboutPage() {
-  return (
-    <div className="flex flex-col min-h-screen bg-black text-white selection:bg-blue-900 selection:text-white pb-32">
-      {/* Header Section */}
-      <section className="relative py-32 md:py-48 px-6 flex flex-col items-center justify-center text-center overflow-hidden">
-        {/* SA Logo Watermark */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-[0.30] pointer-events-none select-none">
-          <img
-            src="/sa-logo-maru.png"
-            alt="STRENGTH ARTS Watermark"
-            className="w-[80vw] h-[80vw] max-w-[600px] max-h-[600px] object-contain mix-blend-screen"
-          />
+  return <main className="min-h-screen bg-[#111111] text-white">
+    <section className="relative overflow-hidden border-b border-zinc-800 px-5 py-28 sm:py-36">
+      <div className="absolute inset-0 bg-[url('/sa-logo-maru.png')] bg-[length:440px] bg-no-repeat bg-[position:calc(100%+140px)_center] opacity-15 sm:bg-[length:600px]" aria-hidden="true" />
+      <div className="relative mx-auto max-w-6xl">
+        <p className="text-xs font-bold tracking-[0.3em] text-red-400">ABOUT STRENGTH ARTS</p>
+        <h1 className="mt-6 text-4xl font-semibold leading-tight sm:text-6xl">Strength Artsについて</h1>
+        <p className="mt-8 max-w-3xl text-2xl font-medium leading-relaxed sm:text-4xl">一流を目指す人に、<br className="hidden sm:block" />感覚という手がかりを。</p>
+        <p className="mt-8 max-w-2xl text-base leading-8 text-zinc-300 sm:text-lg">Strength Artsは、一流やプロを目指す選手が、自分の身体で上達の手がかりをつかむための場所です。私たち自身も、その方法を探究し続けています。</p>
+      </div>
+    </section>
+
+    <section className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:py-28 md:grid-cols-[1fr_1.2fr]">
+      <div><p className="text-xs font-bold tracking-[0.3em] text-red-400">WHY SENSATION</p><h2 className="mt-5 text-3xl font-semibold leading-snug sm:text-4xl">詳しいことと、<br />できること。</h2></div>
+      <div className="space-y-7 text-base leading-9 text-zinc-300 sm:text-lg">
+        <p>先人の知恵や科学の進歩は、上達を考えるための大切な手がかりです。</p>
+        <p>一方で、身体について詳しく説明できることと、実際に打てる、投げられる、振れることは同じではありません。競技の瞬間に動くのは、選手本人の身体です。</p>
+        <p>そのとき本人は何を見て、どう感じているのか。Strength Artsは、そこから指導を考えます。</p>
+      </div>
+    </section>
+
+    <section className="border-y border-zinc-800 bg-zinc-950 px-5 py-20 sm:py-28">
+      <div className="mx-auto max-w-6xl">
+        <p className="text-xs font-bold tracking-[0.3em] text-red-400">WORDS FROM PLAYERS</p>
+        <h2 className="mt-5 max-w-3xl text-3xl font-semibold leading-snug sm:text-4xl">動きを語る言葉は、<br />身体の部位だけではない。</h2>
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          <figure className="rounded-2xl border border-zinc-800 bg-[#111111] p-8 sm:p-10">
+            <blockquote className="text-2xl font-medium leading-relaxed sm:text-3xl">「ボールを100の力で潰しにいく」</blockquote>
+            <figcaption className="mt-8 text-sm leading-7 text-zinc-400">大谷翔平選手の打撃についての言葉。<a href="https://number.bunshun.jp/articles/-/865048" target="_blank" rel="noopener noreferrer" className="ml-1 text-red-400 underline underline-offset-4 hover:text-red-300">Numberのインタビュー ↗</a></figcaption>
+          </figure>
+          <figure className="rounded-2xl border border-zinc-800 bg-[#111111] p-8 sm:p-10">
+            <blockquote className="text-2xl font-medium leading-relaxed sm:text-3xl">「感覚的なものだから、うまく表現できない」</blockquote>
+            <figcaption className="mt-8 text-sm leading-7 text-zinc-400">イチローさんが自身の打撃について語った言葉。<a href="https://number.bunshun.jp/premier/articles/18385" target="_blank" rel="noopener noreferrer" className="ml-1 text-red-400 underline underline-offset-4 hover:text-red-300">Numberのインタビュー ↗</a></figcaption>
+          </figure>
         </div>
-
-        <div className="relative z-10">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-widest uppercase mb-4">
-            About
-          </h1>
-          <p className="text-sm md:text-base tracking-[0.3em] text-zinc-400">
-            ストレングスアーツについて
-          </p>
+        <div className="mt-10 max-w-3xl space-y-5 text-base leading-8 text-zinc-300 sm:text-lg">
+          <p>大谷選手は同じインタビューで、スイングの軌道も具体的に語っています。それでも「潰しにいく」という言葉には、打席でボールをどう捉えるかが表れています。</p>
+          <p>腰を切り、重さを使い、肘をたたむ。一度のスイングには多くの動きが重なります。本人がそれらを一つずつ考えて振るとは限りません。私たちが近づきたいのは、動きの形とともに、その動きが生まれるときの感覚です。</p>
         </div>
-      </section>
+      </div>
+    </section>
 
-      {/* Main Philosophy Section */}
-      <section className="py-16 md:py-24 px-6 flex justify-center">
-        <div className="max-w-3xl space-y-12 text-base md:text-lg lg:text-xl font-light leading-loose md:leading-[2.5] text-zinc-300 tracking-wide">
-          <p>
-            強くなる方法は、一つではないと思っています。
-          </p>
-          <p>
-            同じフォームを真似しても、同じ結果になるとは限りません。<br />
-            身体の特徴、競技、経験、環境。人によって条件は違います。
-          </p>
-          <p>
-            だからストレングスアーツでは、「正しい形を教えること」よりも、<br />
-            「なぜそうなるのか」を理解することを大切にしています。
-          </p>
-          <p>
-            知識を集めるだけではなく、試してみる。<br />
-            試して終わりではなく、考えて深める。
-          </p>
-          <p>
-            専門ページ、研究所、コラムを通して、<br />
-            身体やパフォーマンスについて探究しながら、<br />
-            自分なりの答えを見つけていく。
-          </p>
-          <p>
-            ストレングスアーツは、そんな場所を目指しています。
-          </p>
-          <p>
-            運営する私たち自身も、探究の途中にいます。答えを決めつけず、自分の身体を観察して、小さな発見を重ねていきたいと考えています。
-          </p>
-          <Link href="/experience" className="inline-block border-b border-red-500 pb-1 text-base text-red-400 hover:text-red-300">
-            まず身体で試してみる →
-          </Link>
-        </div>
-      </section>
+    <section className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:py-28 md:grid-cols-[1fr_1.2fr]">
+      <div><p className="text-xs font-bold tracking-[0.3em] text-red-400">COACHING</p><h2 className="mt-5 text-3xl font-semibold leading-snug sm:text-4xl">本人が気づけるように、<br />あの手この手で。</h2></div>
+      <div className="space-y-7 text-base leading-9 text-zinc-300 sm:text-lg">
+        <p>高校生を指導する現場でも、一つの説明だけで伝わるとは限りません。言葉を変え、見方を変え、試し方を変える。選手が自分の身体で違いを感じられるように働きかけます。</p>
+        <p>Strength Artsにとって「感覚を授ける」とは、答えを覚えてもらうことではありません。選手自身が気づき、次の動きを選べるように指導することです。</p>
+      </div>
+    </section>
 
-      {/* 4 Cards Section */}
-      <section className="py-20 md:py-32 px-6">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-          {/* Card 1 */}
-          <div className="p-10 lg:p-12 border border-zinc-800 bg-zinc-900/50 hover:bg-zinc-900 transition-colors duration-500 flex flex-col items-center text-center group">
-            <h3 className="text-2xl md:text-3xl font-bold tracking-widest mb-6 text-white group-hover:text-red-400 transition-colors duration-300">知る</h3>
-            <p className="text-zinc-400 text-sm md:text-base leading-loose font-light">
-              最新の研究や<br />基礎知識に触れる
-            </p>
-          </div>
+    <section className="border-y border-zinc-800 bg-zinc-950 px-5 py-20 sm:py-28">
+      <div className="mx-auto max-w-3xl text-center">
+        <p className="text-xs font-bold tracking-[0.3em] text-red-400">TRY BEFORE YOU EXPLAIN</p>
+        <h2 className="mt-5 text-3xl font-semibold leading-snug sm:text-4xl">わからないまま、動いてみる。</h2>
+        <p className="mt-8 text-base leading-9 text-zinc-300 sm:text-lg">「足までが右手」と言われても、すぐには意味がわからないかもしれません。それでも、右手を挙げてみることはできます。理解しなければ動けないわけではありません。</p>
+        <p className="mt-5 text-base leading-9 text-zinc-300 sm:text-lg">わからないものを、わからないものとして扱う。試して、感じて、また考える。その繰り返しから、自分の動きが見えてきます。</p>
+        <Link href="/experience/hand-raise" className="mt-10 inline-flex rounded-full bg-red-600 px-7 py-4 font-semibold transition hover:bg-red-500">最初の身体実験を試す ↗</Link>
+      </div>
+    </section>
 
-          {/* Card 2 */}
-          <div className="p-10 lg:p-12 border border-zinc-800 bg-zinc-900/50 hover:bg-zinc-900 transition-colors duration-500 flex flex-col items-center text-center group">
-            <h3 className="text-2xl md:text-3xl font-bold tracking-widest mb-6 text-white group-hover:text-red-400 transition-colors duration-300">学ぶ</h3>
-            <p className="text-zinc-400 text-sm md:text-base leading-loose font-light">
-              先人たちの理論や<br />技術を体系的に吸収する
-            </p>
-          </div>
-
-          {/* Card 3 */}
-          <div className="p-10 lg:p-12 border border-zinc-800 bg-zinc-900/50 hover:bg-zinc-900 transition-colors duration-500 flex flex-col items-center text-center group">
-            <h3 className="text-2xl md:text-3xl font-bold tracking-widest mb-6 text-white group-hover:text-red-400 transition-colors duration-300">試す</h3>
-            <p className="text-zinc-400 text-sm md:text-base leading-loose font-light">
-              実践を通して<br />身体で確かめる
-            </p>
-          </div>
-
-          {/* Card 4 */}
-          <div className="p-10 lg:p-12 border border-zinc-800 bg-zinc-900/50 hover:bg-zinc-900 transition-colors duration-500 flex flex-col items-center text-center group">
-            <h3 className="text-2xl md:text-3xl font-bold tracking-widest mb-6 text-white group-hover:text-red-400 transition-colors duration-300">深める</h3>
-            <p className="text-zinc-400 text-sm md:text-base leading-loose font-light">
-              考察し、<br />自分なりの答えを作る
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 知識をひらく Section */}
-      <section className="py-20 md:py-32 px-6 bg-zinc-950/30 border-t border-zinc-900">
-        <div className="max-w-3xl mx-auto text-center space-y-16">
-          <h2 className="text-2xl md:text-3xl font-bold tracking-widest text-white">
-            知識をひらく
-          </h2>
-          <div className="space-y-12 text-base md:text-lg font-light leading-loose md:leading-[2.5] text-zinc-300 tracking-wide text-left md:text-center">
-            <p>
-              ストレングスアーツでは、<br />
-              すべての知識は、もっとひらかれていいと考えています。
-            </p>
-            <p>
-              知りたい。うまくなりたい。強くなりたい。
-            </p>
-            <p>
-              その気持ちがあるのに、環境やお金の問題で学べないのは、<br className="hidden md:block" />少し違うと思っています。
-            </p>
-            <p>
-              知ることができれば、変えられることもある。
-            </p>
-            <p>
-              だからストレングスアーツは、<br className="hidden md:block" />知識をできるだけ多くの人に届けたいと考えています。
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Links Section */}
-      <section className="py-20 px-6">
-        <div className="max-w-4xl mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-            <Link href="/athlete" className="group block p-8 border border-zinc-800 bg-zinc-900/50 hover:bg-zinc-900 hover:border-blue-900/60 transition-all duration-500 hover:-translate-y-1 text-center">
-              <h3 className="text-xl md:text-2xl font-bold tracking-widest text-white group-hover:text-blue-100 transition-colors uppercase">Athlete</h3>
-              <p className="text-zinc-500 text-sm mt-3 tracking-wider">競技別</p>
-            </Link>
-
-            <Link href="/bodymake" className="group block p-8 border border-zinc-800 bg-zinc-900/50 hover:bg-zinc-900 hover:border-blue-900/60 transition-all duration-500 hover:-translate-y-1 text-center">
-              <h3 className="text-xl md:text-2xl font-bold tracking-widest text-white group-hover:text-blue-100 transition-colors uppercase">Training</h3>
-              <p className="text-zinc-500 text-sm mt-3 tracking-wider">トレーニング</p>
-            </Link>
-
-            <Link href="/special" className="group block p-8 border border-zinc-800 bg-zinc-900/50 hover:bg-zinc-900 hover:border-blue-900/60 transition-all duration-500 hover:-translate-y-1 text-center">
-              <h3 className="text-xl md:text-2xl font-bold tracking-widest text-white group-hover:text-blue-100 transition-colors uppercase">Special</h3>
-              <p className="text-zinc-500 text-sm mt-3 tracking-wider">スペシャル</p>
-            </Link>
-
-            <Link href="/lab" className="group block p-8 border border-zinc-800 bg-zinc-900/50 hover:bg-zinc-900 hover:border-blue-900/60 transition-all duration-500 hover:-translate-y-1 text-center">
-              <h3 className="text-xl md:text-2xl font-bold tracking-widest text-white group-hover:text-blue-100 transition-colors uppercase">Lab</h3>
-              <p className="text-zinc-500 text-sm mt-3 tracking-wider">研究所一覧</p>
-            </Link>
-
-            <Link href="/project" className="group block p-8 border border-zinc-800 bg-zinc-900/50 hover:bg-zinc-900 hover:border-blue-900/60 transition-all duration-500 hover:-translate-y-1 text-center sm:col-span-2 lg:col-span-2">
-              <h3 className="text-xl md:text-2xl font-bold tracking-widest text-white group-hover:text-blue-100 transition-colors uppercase">Projects</h3>
-              <p className="text-zinc-500 text-sm mt-3 tracking-wider">プロジェクト・アーカイブ</p>
-            </Link>
-          </div>
-        </div>
-      </section>
-    </div>
-  )
+    <section className="mx-auto max-w-6xl px-5 py-20 sm:py-28">
+      <p className="text-xs font-bold tracking-[0.3em] text-red-400">WHAT WE DO</p>
+      <h2 className="mt-5 text-3xl font-semibold sm:text-4xl">Strength Artsの活動</h2>
+      <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-7"><p className="text-xs font-bold tracking-[0.2em] text-red-400">COACHING</p><h3 className="mt-4 text-xl font-semibold">選手と向き合う</h3><p className="mt-4 text-sm leading-7 text-zinc-400">高校生への指導など、現場で選手が自分の感覚に気づけるように働きかける。</p></div>
+        {activities.map(item => <Link key={item.label} href={item.href} className="group rounded-2xl border border-zinc-800 bg-zinc-950 p-7 transition hover:border-red-500"><p className="text-xs font-bold tracking-[0.2em] text-red-400">{item.label}</p><h3 className="mt-4 text-xl font-semibold">{item.title}</h3><p className="mt-4 text-sm leading-7 text-zinc-400">{item.description}</p><span className="mt-7 inline-block text-sm font-semibold group-hover:text-red-400">{item.link} →</span></Link>)}
+      </div>
+      <div className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-sm text-zinc-400"><Link href="/athlete" className="hover:text-white">競技別の記事 →</Link><Link href="/bodymake" className="hover:text-white">トレーニング →</Link><Link href="/special" className="hover:text-white">身体操作 →</Link><Link href="/academy" className="hover:text-white">アカデミー →</Link></div>
+    </section>
+  </main>;
 }
