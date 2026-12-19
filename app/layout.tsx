@@ -28,7 +28,7 @@ export default async function RootLayout({
   return (
     <html lang="ja">
       <body className="bg-slate-50 text-gray-900 min-h-screen flex flex-col">
-        <NextTopLoader color="#2563eb" showSpinner={false} />
+        <NextTopLoader color="#f87171" showSpinner={false} />
         <Navbar isLoggedIn={!!user} />
         <div className="flex-1">
           {children}

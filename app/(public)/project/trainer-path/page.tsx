@@ -30,20 +30,20 @@ const stages = [
 
 export default function TrainerPathProjectPage() {
   return (
-    <main className="min-h-screen bg-black text-white selection:bg-teal-900 selection:text-white pb-24">
-      <section className="max-w-5xl mx-auto px-6 pt-28 pb-20 border-b border-zinc-800">
-        <Link href="/project" className="inline-flex items-center text-xs text-zinc-400 hover:text-teal-300 transition-colors mb-12">
-          <ArrowLeft className="w-4 h-4 mr-2" />
-          Projectsへ戻る
+    <main className="min-h-screen bg-[#111111] text-white selection:bg-teal-900 selection:text-white">
+      <section className="site-section site-container border-b border-zinc-800">
+        <Link href="/project#mobile-apps" className="site-focus mb-7 inline-flex items-center rounded-sm text-sm text-zinc-300 transition-colors hover:text-teal-300">
+          <ArrowLeft className="w-4 h-4 mr-2" aria-hidden="true" />
+          アプリ一覧へ
         </Link>
 
         <div className="max-w-3xl space-y-6">
           <p className="text-xs font-mono text-teal-300 uppercase">iOS App Project</p>
-          <h1 className="text-4xl md:text-6xl font-black text-white">Trainer Path</h1>
+          <h1 className="site-title">Trainer Path</h1>
           <p className="text-lg md:text-xl text-zinc-200 leading-relaxed">
             資格のために学び、現場のために考える。
           </p>
-          <p className="text-sm md:text-base text-zinc-400 leading-loose max-w-2xl">
+          <p className="text-sm md:text-base text-zinc-300 leading-loose max-w-2xl">
             トレーナーを目指す人が、基礎知識からCPT・CSCSを見据えた学習、
             そして現場での判断まで、一つの流れで学べるiOSアプリです。
           </p>
@@ -51,22 +51,22 @@ export default function TrainerPathProjectPage() {
         </div>
       </section>
 
-      <section className="max-w-5xl mx-auto px-6 py-20">
+      <section className="site-section site-container">
         <div className="mb-10">
           <p className="text-xs font-mono text-teal-300 uppercase mb-3">Learning Path</p>
-          <h2 className="text-2xl md:text-3xl font-bold">学びの3段階</h2>
+          <h2 className="site-heading">学びの3段階</h2>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid gap-4 md:grid-cols-3">
           {stages.map((stage) => {
             const Icon = stage.icon
             return (
-              <div key={stage.number} className="border-t border-zinc-700 pt-6">
+              <div key={stage.number} className="site-panel p-6">
                 <div className="flex items-center justify-between mb-8">
                   <Icon className="w-6 h-6 text-teal-400" aria-hidden="true" />
-                  <span className="text-xs font-mono text-zinc-600">{stage.number}</span>
+                  <span className="text-xs font-mono text-zinc-300">{stage.number}</span>
                 </div>
                 <h3 className="text-xl font-bold mb-3">{stage.title}</h3>
-                <p className="text-sm text-zinc-400 leading-loose">{stage.text}</p>
+                <p className="text-sm text-zinc-300 leading-loose">{stage.text}</p>
               </div>
             )
           })}
@@ -74,13 +74,13 @@ export default function TrainerPathProjectPage() {
       </section>
 
       <section className="border-y border-zinc-800 bg-zinc-950">
-        <div className="max-w-5xl mx-auto px-6 py-16 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+        <div className="site-section site-container flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="max-w-2xl">
             <div className="flex items-center gap-2 text-teal-300 mb-3">
               <ShieldCheck className="w-5 h-5" aria-hidden="true" />
               <h2 className="text-xl font-bold text-white">オフラインで学べる</h2>
             </div>
-            <p className="text-sm text-zinc-400 leading-loose">
+            <p className="text-sm text-zinc-300 leading-loose">
               教材はアプリに同梱し、学習履歴は端末内に保存します。ログインは不要です。
             </p>
           </div>
@@ -90,7 +90,7 @@ export default function TrainerPathProjectPage() {
         </div>
       </section>
 
-      <section className="max-w-5xl mx-auto px-6 pt-12 text-sm text-zinc-500 space-y-3">
+      <section className="site-container space-y-3 py-12 text-sm leading-7 text-zinc-300">
         <p>本アプリは独立した教材であり、資格認定団体の公式アプリではありません。資格取得や実務能力を保証するものではありません。</p>
         <Link href="/project/trainer-path/support" className="inline-flex items-center text-teal-300 hover:text-teal-200">
           サポート・お問い合わせ <ArrowUpRight className="w-4 h-4 ml-2" />

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { createClient } from '@/utils/supabase/server';
 import { redirect } from 'next/navigation';
 import { BookOpen, Bookmark, CheckCircle2, FlaskConical, LayoutDashboard, Crown, Zap, ArrowRight, Settings } from 'lucide-react';
-import { createCheckoutSession, createPortalSession } from '@/app/actions/stripe';
+import { createPortalSession } from '@/app/actions/stripe';
 
 export default async function DashboardPage() {
   const supabase = createClient();
@@ -109,7 +109,7 @@ export default async function DashboardPage() {
               </div>
             ) : (
               <p>
-                現在は無料プランです。PROプランにアップグレードすると、すべてのプレミアム記事や実践的プログラム、横断ツールへのアクセスが可能になります。
+                現在は無料アカウントでご利用中です。月額PROプランの新規受付は終了しました。
               </p>
             )}
           </div>
@@ -128,11 +128,9 @@ export default async function DashboardPage() {
                 </div>
               )
             ) : (
-              <form action={createCheckoutSession}>
-                <button type="submit" className="w-full py-3.5 bg-blue-600 text-white rounded-xl text-center font-bold hover:bg-blue-500 transition-colors shadow-lg shadow-blue-600/20 flex items-center justify-center gap-2 group">
-                  <Zap className="w-4 h-4" /> PROにアップグレード <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </button>
-              </form>
+              <Link href="/free" className="w-full py-3.5 border border-slate-200 rounded-xl text-center font-bold text-slate-800 hover:bg-slate-50 transition-colors flex items-center justify-center gap-2">
+                無料資料を見る <ArrowRight className="w-4 h-4" />
+              </Link>
             )}
           </div>
         </div>

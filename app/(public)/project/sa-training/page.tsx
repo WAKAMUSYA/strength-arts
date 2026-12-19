@@ -1,135 +1,137 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowUpRight, Dumbbell, History, ImageIcon, NotebookText, ShieldCheck } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Dumbbell, FileDown, History, NotebookText } from 'lucide-react'
+import { saTraining } from '@/data/site-navigation'
 
 export const metadata: Metadata = {
-  title: 'SA Training - STRENGTH ARTS',
-  description: 'トレーニングノートをベースにした、日々の筋トレ記録アプリ。',
+  title: 'SA Training | iPhoneの筋トレ記録アプリ',
+  description: '前回の重量や回数を見ながら、今日のトレーニングを記録。SA Trainingは、開発者も日々使っている買い切りのiPhoneアプリです。',
+  openGraph: {
+    title: 'SA Training | iPhoneの筋トレ記録アプリ',
+    description: saTraining.description,
+  },
 }
 
 const features = [
   {
-    icon: NotebookText,
-    title: 'ノート感覚の記録',
-    text: '種目ごとに集中して、重量・回数・セットを素早く残せます。',
+    icon: Dumbbell,
+    title: 'その場で種目を選ぶ',
+    text: '鍛えたい部位と空いている器具から選択。オリジナル種目も追加できます。',
   },
   {
     icon: History,
-    title: '前回値を確認',
-    text: '種目を選ぶと、前回の重量や回数を見ながら今日の内容を決められます。',
+    title: '前回の重量と回数を確認',
+    text: '種目やマシンごとの履歴を見ながら、今日の負荷を決められます。',
   },
   {
-    icon: Dumbbell,
-    title: '自由な種目選択',
-    text: '部位、器具カテゴリ、自重種目から、その日の気分に合わせて選べます。',
+    icon: NotebookText,
+    title: 'セットごとに記録する',
+    text: '重量と回数を入力して、休憩時間も確認。保存したセッションは後から振り返れます。',
   },
   {
-    icon: ImageIcon,
-    title: '記録画像を作成',
-    text: 'トレーニング後に、背景画像つきの記録画像を作成して写真アプリに保存できます。',
+    icon: FileDown,
+    title: '記録を書き出す',
+    text: 'CSVに書き出して表計算ソフトで振り返ったり、記録画像にして共有したりできます。',
   },
+]
+
+const previews = [
+  { src: '/sa-training/screen-2.jpg', alt: '部位・器具別の種目選択画面と、種目ごとの前回記録', caption: '部位と器具から種目を選ぶ' },
+  { src: '/sa-training/screen-3.jpg', alt: '過去のトレーニングセッションと記録の書き出しメニュー', caption: 'セッションを振り返り、CSVで書き出す' },
 ]
 
 export default function SATrainingProjectPage() {
   return (
-    <main className="min-h-screen bg-black text-white selection:bg-red-900 selection:text-white pb-28">
-      <section className="relative overflow-hidden border-b border-zinc-900">
-        <div className="absolute inset-0 bg-[url('/strength.jpg')] bg-cover bg-center opacity-25" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/80 to-black" />
-
-        <div className="relative z-10 max-w-5xl mx-auto px-6 pt-28 pb-20 grid grid-cols-1 md:grid-cols-[1fr_320px] gap-12 items-center">
-          <div className="space-y-8">
-            <div className="inline-flex items-center gap-2 text-[10px] font-mono tracking-widest text-red-300 uppercase">
-              <Dumbbell className="w-3.5 h-3.5 text-red-500" />
-              iOS App Project
+    <main className="min-h-screen bg-[#111111] text-white">
+      <section className="relative overflow-hidden border-b border-zinc-800">
+        <div className="absolute inset-0 bg-[url('/strength.jpg')] bg-cover bg-center opacity-25" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#111111] via-[#111111]/95 to-[#111111]/65" aria-hidden="true" />
+        <div className="site-section site-container relative grid items-center gap-8 md:grid-cols-[1fr_260px] lg:grid-cols-[1fr_300px]">
+          <div>
+            <Link href="/project#mobile-apps" className="site-focus inline-flex items-center gap-2 rounded-sm text-sm text-zinc-300 transition-colors hover:text-red-300">
+              <ArrowLeft size={16} aria-hidden="true" /> アプリ一覧へ
+            </Link>
+            <div className="mt-8 flex items-center gap-4">
+              <Image src="/sa-training/icon.jpg" alt="" width={64} height={64} className="h-14 w-14 rounded-xl sm:h-16 sm:w-16" />
+              <div>
+                <p className="site-kicker">iPhone向け・買い切り</p>
+                <h1 className="site-title mt-1">{saTraining.label}</h1>
+              </div>
             </div>
-
-            <div className="space-y-5">
-              <h1 className="text-4xl md:text-6xl font-black tracking-tight uppercase">
-                SA Training
-              </h1>
-              <p className="text-sm md:text-lg text-zinc-300 leading-loose font-light max-w-2xl">
-                トレーニングノートの良さを残しながら、前回値の確認、ボリューム計算、セッション履歴、記録画像の作成を少しだけ楽にするためのアプリです。
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-3">
-              <a
-                href="https://apps.apple.com/jp/app/sa-training/id6809072425"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-red-600 text-white text-xs font-bold tracking-widest hover:bg-red-500 transition-colors"
-              >
-                App Storeで見る <ArrowUpRight className="w-4 h-4" />
-              </a>
-              <Link
-                href="/project/sa-training/privacy"
-                className="inline-flex items-center justify-center px-5 py-3 bg-white text-black text-xs font-bold tracking-widest hover:bg-zinc-200 transition-colors"
-              >
-                Privacy Policy
-              </Link>
-              <Link
-                href="/project/sa-training/support"
-                className="inline-flex items-center justify-center px-5 py-3 border border-zinc-700 text-white text-xs font-bold tracking-widest hover:border-red-600 hover:text-red-200 transition-colors"
-              >
-                Support
-              </Link>
-            </div>
+            <p className="mt-6 text-xl font-semibold leading-relaxed sm:text-3xl">前回の記録を見て、今日のセットを決める。</p>
+            <p className="mt-4 max-w-xl leading-8 text-zinc-200">{saTraining.description}</p>
+            <a href={saTraining.appStoreHref} className="site-button site-button-primary site-focus mt-7">
+              App Storeで購入する <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
           </div>
 
-          <div className="relative min-h-[320px] flex items-center justify-center">
-            <div className="absolute inset-0 bg-red-600/10 blur-3xl" />
-            <img
-              src="/sa-logo-sikaku.png"
-              alt="STRENGTH ARTS"
-              className="relative w-full max-w-[300px] object-contain"
-            />
-          </div>
+          <Image
+            src="/sa-training/screen-1.jpg"
+            alt="ジムでのトレーニング風景と、重量や回数をセットごとに記録するSA Trainingの画面"
+            width={554}
+            height={1200}
+            sizes="(min-width: 1024px) 260px, 220px"
+            priority
+            className="mx-auto h-auto w-[220px] rounded-2xl border border-zinc-700 lg:w-[260px]"
+          />
         </div>
       </section>
 
-      <section className="max-w-5xl mx-auto px-6 py-20 space-y-12">
-        <div className="space-y-3">
-          <h2 className="text-2xl md:text-3xl font-bold tracking-widest">
-            App Overview
-          </h2>
-          <p className="text-sm text-zinc-500 leading-relaxed">
-            自分や友人のトレーニングを、端末内で日付・セッション単位に記録します。
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {features.map((feature) => {
-            const Icon = feature.icon
-
-            return (
-              <div key={feature.title} className="border border-zinc-900 bg-zinc-950/70 p-7 rounded-2xl">
-                <div className="w-11 h-11 bg-zinc-900 rounded-xl border border-zinc-800 flex items-center justify-center mb-5">
-                  <Icon className="w-5 h-5 text-red-500" />
-                </div>
-                <h3 className="text-lg font-bold tracking-wide mb-3">{feature.title}</h3>
-                <p className="text-sm text-zinc-500 leading-relaxed font-light">{feature.text}</p>
-              </div>
-            )
-          })}
-        </div>
-
-        <div className="border border-zinc-900 bg-zinc-950/60 rounded-2xl p-7 md:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-          <div className="space-y-2">
-            <div className="flex items-center gap-2 text-red-300 text-xs font-bold tracking-widest uppercase">
-              <ShieldCheck className="w-4 h-4" />
-              Privacy First
+      <section className="site-section site-container">
+        <h2 className="site-heading">ジムで、こう使う。</h2>
+        <div className="mt-7 grid gap-4 sm:grid-cols-2">
+          {features.map(({ icon: Icon, title, text }) => (
+            <div key={title} className="site-panel p-6">
+              <Icon size={22} className="text-red-400" aria-hidden="true" />
+              <h3 className="mt-4 text-lg font-semibold">{title}</h3>
+              <p className="mt-2 text-sm leading-7 text-zinc-200">{text}</p>
             </div>
-            <p className="text-sm text-zinc-400 leading-relaxed">
-              記録データは端末内に保存され、ログインや外部サーバーへの送信は行いません。
+          ))}
+        </div>
+
+        <div className="mt-8 grid gap-6 sm:grid-cols-2">
+          {previews.map(({ src, alt, caption }) => (
+            <figure key={src} className="site-panel flex flex-col items-center gap-4 p-5 sm:p-6">
+              <Image src={src} alt={alt} width={554} height={1200} sizes="260px" className="h-auto w-full max-w-[260px] rounded-xl" />
+              <figcaption className="text-center text-sm leading-6 text-zinc-200">{caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section className="site-section border-y border-zinc-800 bg-zinc-950">
+        <div className="site-container grid gap-8 md:grid-cols-2">
+          <div>
+            <h2 className="site-heading">開発のきっかけ</h2>
+            <p className="mt-4 leading-8 text-zinc-200">
+              ジムで空いている器具を見て種目を決めるとき、前回の重量や、最後に鍛えた日がすぐ分かると助かる。開発者自身が普段の筋トレで感じた、その困りごとから作り始めました。
             </p>
           </div>
-          <Link
-            href="/project/sa-training/privacy"
-            className="inline-flex items-center justify-center text-xs font-bold tracking-[0.2em] text-zinc-500 hover:text-red-400 transition-colors uppercase"
-          >
-            View Privacy <ArrowUpRight className="w-3.5 h-3.5 ml-1" />
-          </Link>
+          <article className="site-panel p-6">
+            <p className="site-kicker">アップデート</p>
+            <h2 className="mt-3 text-xl font-semibold">2.0でマシン別の記録に対応</h2>
+            <p className="mt-3 text-sm leading-7 text-zinc-200">
+              同じ種目でも、メーカーなどの違いを記録してマシン別に前回の重量を確認できるようになりました。休憩タイマーも改善しています。
+            </p>
+            <a href={saTraining.appStoreHref} className="site-focus mt-3 inline-flex items-center gap-2 rounded-sm py-2 text-sm font-semibold text-red-300 hover:text-white">
+              App Storeで更新履歴を見る <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <section className="site-section site-container">
+        <h2 className="site-heading">SA Trainingを入手</h2>
+        <p className="mt-4 max-w-xl leading-8 text-zinc-200">
+          App Storeで買い切り。記録は端末内に保存され、利用にアカウント登録は不要です。
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a href={saTraining.appStoreHref} className="site-button site-button-primary site-focus">
+            App Storeで購入する <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+          <Link href="/project/sa-training/support" className="site-button site-button-outline site-focus">サポート</Link>
+          <Link href="/project/sa-training/privacy" className="site-button site-button-outline site-focus">プライバシーポリシー</Link>
         </div>
       </section>
     </main>

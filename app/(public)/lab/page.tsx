@@ -1,6 +1,6 @@
-import React from 'react'
+import type { Metadata } from 'next'
 import Link from 'next/link'
-import { FlaskConical, ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 
 const big3Labs = [
   { id: 'benchpress', title: 'ベンチプレス研究所', desc: 'フォーム、力学的支点、肩関節インピンジメント予防、プログラミング。', href: '/lab/benchpress' },
@@ -32,195 +32,51 @@ const specialLabs = [
   { id: 'special', title: '武道・哲学研究所', desc: '筋力を超えた「勁」と、精神修養としての身体操作を探究。', href: '/special' },
 ]
 
+const labGroups = [
+  { title: 'BIG3・リフティング系', labs: big3Labs },
+  { title: '部位別トレーニング', labs: bodyLabs },
+  { title: '競技別特化', labs: sportsLabs },
+  { title: '目的別', labs: goalLabs },
+  { title: 'スペシャル・特化型', labs: specialLabs },
+]
+
+export const metadata: Metadata = {
+  title: '研究所 | STRENGTH ARTS',
+  description: 'トレーニング、競技別のパフォーマンス、身体操作など、各分野に特化した研究所。',
+}
+
 export default function LabPage() {
   return (
-    <main className="min-h-screen bg-black text-white selection:bg-blue-900 selection:text-white pb-28">
-      
-      {/* 1. Hero Header with Background Image */}
-      <section className="relative pt-32 pb-24 text-center overflow-hidden">
-        {/* Background Image & Overlays */}
-        <div className="absolute inset-0 bg-[url('/coach.jpg')] bg-cover bg-center opacity-40" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/80 to-black" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-blue-900/20 via-transparent to-transparent" />
-
-        <div className="relative z-10 max-w-3xl mx-auto px-6 space-y-4">
-          <div className="inline-flex items-center gap-2 text-[10px] font-mono tracking-widest text-blue-300 uppercase">
-            <FlaskConical className="w-3.5 h-3.5 text-blue-500" /> SA Research Division
-          </div>
-          <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white">
-            研究所
-          </h1>
-          <p className="max-w-lg mx-auto text-xs md:text-sm text-zinc-400 leading-relaxed font-light tracking-widest">
-            各分野に特化した研究所一覧
+    <main className="bg-[#111111] text-white">
+      <section className="relative overflow-hidden border-b border-zinc-800 py-16 sm:py-24">
+        <div className="hero-background absolute inset-0 bg-[url('/coach.jpg')] bg-cover bg-center opacity-35" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#111111] via-[#111111]/90 to-[#111111]/40" aria-hidden="true" />
+        <div className="hero-copy site-container relative">
+          <h1 className="site-title">研究所</h1>
+          <p className="mt-5 max-w-xl text-base leading-8 text-zinc-200 sm:text-lg">
+            トレーニング、競技別のパフォーマンス、身体操作など、各分野に特化した研究所。
           </p>
         </div>
       </section>
 
-      {/* 2. Directory Lists */}
-      <section className="max-w-5xl mx-auto px-6 mt-12 space-y-16">
-
-        {/* --- Category A: BIG3 & リフティング --- */}
-        <div className="space-y-6">
-          <div className="flex items-center justify-between border-b border-zinc-900 pb-2.5">
-            <h2 className="text-sm font-bold tracking-wider text-zinc-300 uppercase">
-              BIG3・リフティング系
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {big3Labs.map((lab) => (
-              <Link
-                key={lab.id}
-                href={lab.href}
-                className="group relative block bg-zinc-950 hover:bg-zinc-900/40 border border-zinc-900 hover:border-zinc-700 rounded-xl p-5 transition-all duration-300 shadow-md"
-              >
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center">
-                    <h3 className="text-base md:text-lg font-bold text-white group-hover:text-blue-400 transition-colors duration-300">
-                      {lab.title}
-                    </h3>
-                    <ArrowRight className="w-4 h-4 text-zinc-600 group-hover:text-blue-400 group-hover:translate-x-1 transition-all" />
-                  </div>
-                  <p className="text-xs text-zinc-500 leading-relaxed font-light">
-                    {lab.desc}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-
-        {/* --- Category B: 部位別 --- */}
-        <div className="space-y-6">
-          <div className="flex items-center justify-between border-b border-zinc-900 pb-2.5">
-            <h2 className="text-sm font-bold tracking-wider text-zinc-300 uppercase">
-              部位別トレーニング
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {bodyLabs.map((lab) => (
-              <Link
-                key={lab.id}
-                href={lab.href}
-                className="group relative block bg-zinc-950 hover:bg-zinc-900/40 border border-zinc-900 hover:border-zinc-700 rounded-xl p-5 transition-all duration-300 shadow-md"
-              >
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center">
-                    <h3 className="text-base font-bold text-white group-hover:text-blue-400 transition-colors duration-300">
-                      {lab.title}
-                    </h3>
-                    <ArrowRight className="w-4 h-4 text-zinc-600 group-hover:text-blue-400 group-hover:translate-x-1 transition-all" />
-                  </div>
-                  <p className="text-xs text-zinc-500 leading-relaxed font-light">
-                    {lab.desc}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-
-        {/* --- Category C: アスリート・スポーツ系 --- */}
-        <div className="space-y-6">
-          <div className="flex items-center justify-between border-b border-zinc-900 pb-2.5">
-            <h2 className="text-sm font-bold tracking-wider text-zinc-300 uppercase">
-              競技別特化
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {sportsLabs.map((lab) => (
-              <Link
-                key={lab.id}
-                href={lab.href}
-                className="group relative block bg-zinc-950 hover:bg-zinc-900/40 border border-zinc-900 hover:border-emerald-900/50 rounded-xl p-5 transition-all duration-300 shadow-md"
-              >
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center">
-                    <h3 className="text-base font-bold text-white group-hover:text-emerald-400 transition-colors duration-300">
-                      {lab.title}
-                    </h3>
-                    <ArrowRight className="w-4 h-4 text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all" />
-                  </div>
-                  <p className="text-xs text-zinc-500 leading-relaxed font-light">
-                    {lab.desc}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-
-        {/* --- Category D: 目的別 --- */}
-        <div className="space-y-6">
-          <div className="flex items-center justify-between border-b border-zinc-900 pb-2.5">
-            <h2 className="text-sm font-bold tracking-wider text-zinc-300 uppercase">
-              目的別
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {goalLabs.map((lab) => (
-              <Link
-                key={lab.id}
-                href={lab.href}
-                className="group relative block bg-zinc-950 hover:bg-zinc-900/40 border border-zinc-900 hover:border-blue-900/50 rounded-xl p-5 transition-all duration-300 shadow-md"
-              >
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center">
-                    <h3 className="text-base font-bold text-white group-hover:text-blue-400 transition-colors duration-300">
-                      {lab.title}
-                    </h3>
-                    <ArrowRight className="w-4 h-4 text-zinc-600 group-hover:text-blue-400 group-hover:translate-x-1 transition-all" />
-                  </div>
-                  <p className="text-xs text-zinc-500 leading-relaxed font-light">
-                    {lab.desc}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-
-        {/* --- Category E: スペシャル・特化型 --- */}
-        <div className="space-y-6">
-          <div className="flex items-center justify-between border-b border-zinc-900 pb-2.5">
-            <h2 className="text-sm font-bold tracking-wider text-zinc-300 uppercase">
-              スペシャル・特化型
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {specialLabs.map((lab) => (
-              <Link
-                key={lab.id}
-                href={lab.href}
-                className="group relative block bg-zinc-950 hover:bg-zinc-900/40 border border-zinc-900 hover:border-indigo-900/50 rounded-xl p-5 transition-all duration-300 shadow-md"
-              >
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center">
-                    <h3 className="text-base font-bold text-white group-hover:text-indigo-400 transition-colors duration-300">
-                      {lab.title}
-                    </h3>
-                    <ArrowRight className="w-4 h-4 text-zinc-600 group-hover:text-indigo-400 group-hover:translate-x-1 transition-all" />
-                  </div>
-                  <p className="text-xs text-zinc-500 leading-relaxed font-light">
-                    {lab.desc}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-
-      </section>
-
-      {/* 3. Bottom Return Button */}
-      <section className="max-w-5xl mx-auto px-6 mt-20 text-center">
-        <Link 
-          href="/" 
-          className="inline-flex items-center justify-center text-xs text-zinc-500 hover:text-zinc-350 transition-colors font-medium border-b border-zinc-900 hover:border-zinc-800 pb-1"
-        >
-          トップページへ戻る
-        </Link>
-      </section>
-
+      <div className="site-section site-container space-y-12 sm:space-y-16">
+        {labGroups.map(({ title, labs }) => (
+          <section key={title}>
+            <h2 className="site-heading">{title}</h2>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {labs.map(({ id, title, desc, href }) => (
+                <Link key={id} href={href} className="site-panel site-focus group block p-6 transition-colors hover:border-red-400/60">
+                  <h3 className="flex justify-between gap-3 text-lg font-semibold">
+                    {title}
+                    <ArrowRight size={18} className="mt-1 shrink-0 text-red-400 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" aria-hidden="true" />
+                  </h3>
+                  <p className="mt-3 text-sm leading-7 text-zinc-200">{desc}</p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
     </main>
   )
 }

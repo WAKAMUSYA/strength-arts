@@ -1,33 +1,112 @@
+import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { resourceLinks, saTraining } from '@/data/site-navigation';
 
 const nextSteps = [
-  { label: 'RESEARCH', title: '動きを探究する', text: '身体操作やトレーニングを、実践と観察の両方から考える。', href: '/lab' },
-  { label: 'LIBRARY', title: '知識を広げる', text: '競技、トレーニング、身体について蓄積したコンテンツ。', href: '/athlete' },
-  { label: 'PRODUCTS', title: '実践を支える道具', text: '記録し、考え、共有するためのアプリ。', href: '/project' },
+  { label: '研究', title: '動きを探究する', text: '身体操作やトレーニングを、実践と観察の両方から考える。', href: '/lab' },
+  { label: '記事', title: '知識を広げる', text: '競技、トレーニング、身体について蓄積したコンテンツ。', href: '/athlete' },
+  { label: 'プロダクト', title: '実践を支える道具', text: '記録し、考え、共有するためのアプリ。', href: '/project' },
 ];
 
 export default function Home() {
-  return <main className="bg-[#111111] text-white">
-    <section className="relative flex min-h-[680px] items-center overflow-hidden px-5 py-24 sm:min-h-[760px]">
-      <div className="absolute inset-0 bg-[url('/athlete.jpg')] bg-cover bg-center opacity-35" aria-hidden="true" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#111111] via-[#111111]/85 to-[#111111]/35" aria-hidden="true" />
-      <div className="relative mx-auto w-full max-w-6xl">
-        <p className="text-xs font-bold tracking-[0.35em] text-red-400">STRENGTH ARTS / EXPLORE YOUR BODY</p>
-        <h1 className="mt-8 max-w-4xl text-5xl font-semibold leading-[1.28] tracking-tight sm:text-7xl">まだ知らない、<br /><span className="text-red-400">自分の身体へ。</span></h1>
-        <p className="mt-8 max-w-xl text-base leading-8 text-zinc-200 sm:text-lg">知ることも、学ぶことも大切。そこから一歩進んで、自分の身体で試してみませんか。STRENGTH ARTSは、身体の可能性と上達そのものを探究する場所です。</p>
-        <div className="mt-10 flex flex-wrap gap-4"><Link href="/experience/hand-raise" className="rounded-full bg-red-600 px-7 py-4 font-semibold transition hover:bg-red-500">最初の実験を試す ↗</Link><Link href="/experience" className="rounded-full border border-zinc-500 px-7 py-4 transition hover:border-white">体験を見てみる</Link></div>
-        <p className="mt-6 text-sm text-zinc-400">数分で試せます。特別な道具はいりません。</p>
-      </div>
-    </section>
-    <section className="border-y border-zinc-800 bg-zinc-950 px-5 py-20 sm:py-28"><div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 md:items-center">
-      <div><p className="text-xs font-bold tracking-[0.3em] text-red-400">START WITH EXPERIENCE</p><h2 className="mt-5 text-3xl font-semibold leading-snug sm:text-5xl">身体に、<br />ひとつ問いを置く。</h2></div>
-      <div><p className="text-base leading-9 text-zinc-300">普段どおり右手を挙げる。次は「足までが右手」だと考えて挙げる。肩の感覚はどうでしょうか。</p><Link href="/experience/hand-raise" className="mt-8 inline-block border-b border-red-400 pb-2 font-semibold text-red-400">Experiment 001：右手を挙げる →</Link></div>
-    </div></section>
-    <section className="mx-auto max-w-6xl px-5 py-20 sm:py-28"><p className="text-xs font-bold tracking-[0.3em] text-red-400">KEEP EXPLORING</p><h2 className="mt-5 text-3xl font-semibold sm:text-4xl">気になったことから、深める。</h2><p className="mt-5 max-w-2xl leading-8 text-zinc-400">答えを急がず、試したことを手がかりに。研究所や記事、実践の道具にもつながっていきます。</p>
-      <div className="mt-10 grid gap-5 md:grid-cols-3">{nextSteps.map(item => <Link key={item.label} href={item.href} className="rounded-2xl border border-zinc-800 bg-zinc-950 p-8 transition hover:border-red-500"><p className="text-xs font-bold tracking-[0.25em] text-red-400">{item.label}</p><h3 className="mt-4 text-2xl font-semibold">{item.title}</h3><p className="mt-4 leading-7 text-zinc-400">{item.text}</p><span className="mt-8 inline-block text-sm">見に行く →</span></Link>)}</div>
-      <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4 text-sm text-zinc-300"><Link href="/bodymake" className="hover:text-red-400">トレーニング →</Link><Link href="/special" className="hover:text-red-400">身体操作 →</Link><Link href="/academy" className="hover:text-red-400">アカデミー →</Link></div>
-    </section>
-    <section className="border-t border-zinc-800 bg-zinc-950 px-5 py-20 sm:py-28"><div className="mx-auto max-w-6xl"><p className="text-xs font-bold tracking-[0.3em] text-red-400">TOOLS FOR PRACTICE</p><h2 className="mt-5 text-3xl font-semibold sm:text-4xl">探究と実践を支える道具。</h2><p className="mt-5 max-w-2xl leading-8 text-zinc-400">SA Trainingなど、記録し、考え、共有するためのアプリを制作しています。</p><div className="mt-10 grid gap-4 sm:grid-cols-3">{[{ title: 'SA Training', href: '/project/sa-training', text: '日々のトレーニングを記録する。' }, { title: 'Handball Lab', href: '/project/handball-lab', text: 'ハンドボールのプレーを組み立てる。' }, { title: 'Trainer Path', href: '/project/trainer-path', text: '指導を学ぶ道筋をつくる。' }].map(item => <Link key={item.title} href={item.href} className="rounded-xl border border-zinc-800 bg-[#111111] p-7 transition hover:border-red-500"><h3 className="text-xl font-semibold">{item.title}</h3><p className="mt-3 text-sm leading-7 text-zinc-400">{item.text}</p><span className="mt-6 inline-block text-sm text-red-400">詳しく見る →</span></Link>)}</div></div></section>
-    <section className="mx-auto max-w-6xl px-5 py-20 sm:py-28"><p className="text-xs font-bold tracking-[0.3em] text-red-400">ABOUT / COACHING</p><h2 className="mt-5 text-3xl font-semibold">一緒に、身体を考える。</h2><p className="mt-5 max-w-2xl leading-8 text-zinc-400">知識を尊重しながら、自分の身体で試し、発見する。STRENGTH ARTSの考え方をご紹介します。指導活動の案内は準備中です。</p><Link href="/about" className="mt-7 inline-block text-red-400">STRENGTH ARTSについて →</Link></section>
-  </main>;
+  return (
+    <main className="bg-[#111111] text-white">
+      <section className="relative flex overflow-hidden border-b border-zinc-800 py-20 sm:min-h-[640px] sm:items-center sm:py-28">
+        <div className="hero-background absolute inset-0 bg-[url('/athlete.jpg')] bg-cover bg-[position:65%_center] opacity-50" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#111111] via-[#111111]/85 to-[#111111]/35" aria-hidden="true" />
+
+        <div className="hero-copy site-container relative">
+          <h1 className="max-w-4xl text-[clamp(2.25rem,8vw,4.5rem)] font-semibold leading-[1.3] tracking-tight">
+            まだ知らない、<br />
+            <span className="text-red-400">自分の身体へ。</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-base leading-8 text-zinc-200 sm:text-lg">
+            知ることも、学ぶことも大切。そこから一歩進んで、自分の身体で試してみませんか。STRENGTH ARTSは、身体の可能性と上達そのものを探究する場所です。
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href={saTraining.href} className="site-button site-button-primary site-focus">
+              SA Trainingを見る <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <Link href="/experience" className="site-button site-button-outline site-focus">
+              体験を見てみる
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="featured-app" className="site-section border-b border-zinc-800 bg-zinc-950">
+        <div className="site-container">
+          <div className="scroll-enter site-panel grid gap-7 p-6 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-8 sm:p-10">
+            <Image src="/sa-training/icon.jpg" alt="" width={128} height={128} className="w-20 rounded-2xl sm:w-32" />
+            <div>
+              <p className="site-kicker">iPhone向け・買い切り</p>
+              <h2 id="featured-app" className="site-heading mt-3">{saTraining.label}</h2>
+              <p className="mt-3 max-w-2xl leading-8 text-zinc-200">{saTraining.description}</p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link href={saTraining.href} className="site-button site-button-primary site-focus">
+                  アプリの詳細 <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+                <a href={saTraining.appStoreHref} className="site-button site-button-outline site-focus">
+                  App Storeで見る <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="site-section border-b border-zinc-800 bg-zinc-950">
+        <div className="site-container grid gap-6 md:grid-cols-2 md:items-center">
+          <div className="scroll-enter">
+            <p className="site-kicker">身体実験</p>
+            <h2 className="site-heading mt-3">身体に、ひとつ問いを置く。</h2>
+          </div>
+          <div className="scroll-enter">
+            <p className="text-base leading-8 text-zinc-300">
+              普段どおり右手を挙げる。次は「足までが右手」だと考えて挙げる。肩の感覚はどうでしょうか。
+            </p>
+            <Link href="/experience/hand-raise" className="site-focus mt-4 inline-flex items-center gap-2 rounded-sm py-2 font-semibold text-red-400 hover:text-red-300">
+              実験 001　右手を挙げる <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="site-section site-container">
+        <h2 className="site-heading">気になったことから、深める。</h2>
+        <p className="mt-4 max-w-2xl leading-8 text-zinc-300">
+          答えを急がず、試したことを手がかりに。研究所や記事、実践の道具にもつながっていきます。
+        </p>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {nextSteps.map(({ label, title, text, href }) => (
+            <Link key={href} href={href} className="scroll-enter site-panel site-focus group flex flex-col p-6 transition-colors hover:border-red-400/60">
+              <p className="site-kicker">{label}</p>
+              <h3 className="mt-3 text-xl font-semibold">{title}</h3>
+              <p className="mb-5 mt-3 leading-7 text-zinc-300">{text}</p>
+              <ArrowRight className="mt-auto text-red-400 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" size={20} aria-hidden="true" />
+            </Link>
+          ))}
+        </div>
+        <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-1 text-sm text-zinc-300">
+          {resourceLinks.filter(({ href }) => href !== '/athlete').map(({ href, label }) => (
+            <li key={href}>
+              <Link href={href} className="site-focus inline-block rounded-sm py-2 hover:text-red-300">{label}</Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="site-section site-container border-t border-zinc-800">
+        <p className="site-kicker">SAについて</p>
+        <h2 className="site-heading mt-3">一緒に、身体を考える。</h2>
+        <p className="mt-4 max-w-2xl leading-8 text-zinc-300">
+          知識を尊重しながら、自分の身体で試し、発見する。STRENGTH ARTSの考え方をご紹介します。指導活動の案内は準備中です。
+        </p>
+        <Link href="/about" className="site-button site-button-outline site-focus mt-6">
+          STRENGTH ARTSについて <ArrowRight size={16} aria-hidden="true" />
+        </Link>
+      </section>
+    </main>
+  );
 }

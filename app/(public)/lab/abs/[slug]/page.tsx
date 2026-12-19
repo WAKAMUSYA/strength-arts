@@ -130,12 +130,12 @@ export default async function AbsArticleDetail({ params }: { params: { slug: str
             </div>
             <div className="space-y-2">
               <h2 className="text-xl font-bold text-white">
-                PROプラン限定コンテンツ
+                SA会員向けコンテンツ
               </h2>
               <p className="text-sm text-zinc-400 max-w-md mx-auto leading-relaxed">
                 {!user 
-                  ? 'この実践プログラムを読むには、PROプランへのアップグレードが必要です。まずはログインまたは無料メンバー登録を行ってください。'
-                  : 'この実践プログラムを読むには、月額500円のPROプランへのアップグレードが必要です。'}
+                  ? '閲覧権限をお持ちの方はログインしてください。月額PROプランの新規受付は終了しました。'
+                  : 'この実践プログラムには閲覧権限が必要です。月額PROプランの新規受付は終了しました。'}
               </p>
             </div>
             <div className="pt-4 flex items-center justify-center gap-4">
@@ -144,14 +144,14 @@ export default async function AbsArticleDetail({ params }: { params: { slug: str
                   href="/login" 
                   className="px-6 py-3 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold transition-all shadow-[0_0_15px_rgba(37,99,235,0.4)]"
                 >
-                  ログイン / 登録する
+                  ログインする
                 </Link>
               ) : (
                 <Link 
-                  href="/dashboard" 
+                  href="/free"
                   className="px-6 py-3 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold transition-all shadow-[0_0_15px_rgba(37,99,235,0.4)]"
                 >
-                  ダッシュボードからアップグレード
+                  無料資料を見る
                 </Link>
               )}
             </div>

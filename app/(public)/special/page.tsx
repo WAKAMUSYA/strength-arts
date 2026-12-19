@@ -54,7 +54,7 @@ export default function SpecialLab() {
               <span className="inline-flex items-center gap-1.5 text-[9px] font-extrabold text-indigo-500 bg-indigo-950/40 border border-indigo-900/40 px-3 py-1 rounded-full uppercase tracking-widest">
                 <Zap className="w-3.5 h-3.5 text-indigo-500" /> Strength Philosophy
               </span>
-              <span className="text-[10px] text-zinc-400 font-mono">CODE: SP-LAB-01</span>
+              <span className="text-[10px] text-zinc-300 font-mono">CODE: SP-LAB-01</span>
             </div>
 
             <h1 className="text-4xl md:text-6xl font-black tracking-tight text-white leading-tight">
@@ -119,22 +119,22 @@ export default function SpecialLab() {
                   </div>
 
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between text-[9px] font-mono text-zinc-500">
+                    <div className="flex items-center justify-between text-[9px] font-mono text-zinc-300">
                       <span className="uppercase tracking-widest text-indigo-500 font-semibold">{art.category}</span>
                       <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {art.readTime}</span>
                     </div>
                     <h3 className="text-sm md:text-base font-bold text-white group-hover:text-indigo-400 transition-colors leading-snug">
                       {art.title}
                     </h3>
-                    <p className="text-xs text-zinc-400 leading-relaxed font-light line-clamp-3">
+                    <p className="text-xs text-zinc-300 leading-relaxed font-light line-clamp-3">
                       {art.desc}
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-6 pt-3 border-t border-zinc-900 flex items-center justify-between text-[10px] font-mono text-zinc-500">
-                  <span className="bg-zinc-900 text-zinc-400 border border-zinc-850 px-2.5 py-0.5 rounded text-[8px] uppercase tracking-wider font-semibold">LEVEL: {art.level}</span>
-                  <span className="text-zinc-400 group-hover:text-indigo-400 group-hover:translate-x-1 transition-all flex items-center gap-1 font-bold">
+                <div className="mt-6 pt-3 border-t border-zinc-900 flex items-center justify-between text-[10px] font-mono text-zinc-300">
+                  <span className="bg-zinc-900 text-zinc-300 border border-zinc-850 px-2.5 py-0.5 rounded text-[8px] uppercase tracking-wider font-semibold">LEVEL: {art.level}</span>
+                  <span className="text-zinc-300 group-hover:text-indigo-400 group-hover:translate-x-1 transition-all flex items-center gap-1 font-bold">
                     探究する <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
@@ -180,22 +180,22 @@ export default function SpecialLab() {
                   </div>
 
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between text-[9px] font-mono text-zinc-500">
+                    <div className="flex items-center justify-between text-[9px] font-mono text-zinc-300">
                       <span className="uppercase tracking-widest text-indigo-500 font-semibold">{art.category}</span>
                       <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {art.readTime}</span>
                     </div>
                     <h3 className="text-sm md:text-base font-bold text-white group-hover:text-indigo-400 transition-colors leading-snug">
                       {art.title}
                     </h3>
-                    <p className="text-xs text-zinc-400 leading-relaxed font-light line-clamp-3">
+                    <p className="text-xs text-zinc-300 leading-relaxed font-light line-clamp-3">
                       {art.desc}
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-6 pt-3 border-t border-zinc-900 flex items-center justify-between text-[10px] font-mono text-zinc-500">
-                  <span className="bg-zinc-900 text-zinc-400 border border-zinc-850 px-2.5 py-0.5 rounded text-[8px] uppercase tracking-wider font-semibold">LEVEL: {art.level}</span>
-                  <span className="text-zinc-400 group-hover:text-indigo-400 group-hover:translate-x-1 transition-all flex items-center gap-1 font-bold">
+                <div className="mt-6 pt-3 border-t border-zinc-900 flex items-center justify-between text-[10px] font-mono text-zinc-300">
+                  <span className="bg-zinc-900 text-zinc-300 border border-zinc-850 px-2.5 py-0.5 rounded text-[8px] uppercase tracking-wider font-semibold">LEVEL: {art.level}</span>
+                  <span className="text-zinc-300 group-hover:text-indigo-400 group-hover:translate-x-1 transition-all flex items-center gap-1 font-bold">
                     探究する <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
@@ -241,22 +241,22 @@ export default function SpecialLab() {
                   </div>
 
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between text-[9px] font-mono text-zinc-500">
+                    <div className="flex items-center justify-between text-[9px] font-mono text-zinc-300">
                       <span className="uppercase tracking-widest text-indigo-500 font-semibold">{art.category}</span>
                       <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {art.readTime}</span>
                     </div>
                     <h3 className="text-sm md:text-base font-bold text-white group-hover:text-indigo-400 transition-colors leading-snug">
                       {art.title}
                     </h3>
-                    <p className="text-xs text-zinc-400 leading-relaxed font-light line-clamp-3">
+                    <p className="text-xs text-zinc-300 leading-relaxed font-light line-clamp-3">
                       {art.desc}
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-6 pt-3 border-t border-zinc-900 flex items-center justify-between text-[10px] font-mono text-zinc-500">
-                  <span className="bg-zinc-900 text-zinc-400 border border-zinc-850 px-2.5 py-0.5 rounded text-[8px] uppercase tracking-wider font-semibold">LEVEL: {art.level}</span>
-                  <span className="text-zinc-400 group-hover:text-indigo-400 group-hover:translate-x-1 transition-all flex items-center gap-1 font-bold">
+                <div className="mt-6 pt-3 border-t border-zinc-900 flex items-center justify-between text-[10px] font-mono text-zinc-300">
+                  <span className="bg-zinc-900 text-zinc-300 border border-zinc-850 px-2.5 py-0.5 rounded text-[8px] uppercase tracking-wider font-semibold">LEVEL: {art.level}</span>
+                  <span className="text-zinc-300 group-hover:text-indigo-400 group-hover:translate-x-1 transition-all flex items-center gap-1 font-bold">
                     行法を見る <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
@@ -335,7 +335,7 @@ export default function SpecialLab() {
                     {lab.title}
                   </h3>
                 </div>
-                <p className="text-[10px] text-zinc-500 leading-relaxed font-light mt-1">
+                <p className="text-[10px] text-zinc-300 leading-relaxed font-light mt-1">
                   {lab.label}
                 </p>
               </Link>

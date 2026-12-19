@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { signup, signInWithGoogle } from '../login/actions'
-import { CheckCircle2, Shield, ChevronRight, Zap, Star } from 'lucide-react'
+import { Shield, ChevronRight } from 'lucide-react'
 
 export default function SignupPage({
   searchParams,
@@ -16,94 +16,14 @@ export default function SignupPage({
 
       <div className="w-full max-w-6xl grid lg:grid-cols-12 gap-12 lg:gap-8 items-start relative z-10">
         
-        {/* Left column: Plan Details */}
-        <div className="lg:col-span-7 space-y-8">
-          <div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black mb-6 tracking-tight leading-tight text-white">
-              強くなるための<br/>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-emerald-400 to-emerald-300">
-                最初の一歩。
-              </span>
-            </h1>
-            <p className="text-zinc-400 text-base md:text-lg max-w-xl leading-relaxed font-light">
-              まずは無料のアカウントを作成し、STRENGTH ARTS の基礎コンテンツに触れてください。
-              いつでもPROプランへアップグレード可能です。
-            </p>
-          </div>
-
-          <div className="grid sm:grid-cols-2 gap-6 mt-8">
-            {/* Free Plan Card */}
-            <div className="bg-zinc-900/40 border border-zinc-800/80 rounded-3xl p-6 md:p-8 backdrop-blur-xl relative overflow-hidden group hover:border-zinc-700 transition-colors">
-              <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-              <div className="relative z-10">
-                <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-xl font-bold text-white tracking-wider">FREE</h2>
-                  <span className="px-3 py-1 bg-zinc-800 text-zinc-300 text-xs font-bold rounded-full border border-zinc-700">¥0 / 月</span>
-                </div>
-                <p className="text-zinc-400 text-sm mb-6 pb-6 border-b border-zinc-800/50">
-                  基礎学習と機能体験のための無料プラン
-                </p>
-                <ul className="space-y-4">
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
-                    <div>
-                      <span className="text-zinc-200 text-sm font-medium">一部の基礎コラムの閲覧</span>
-                      <p className="text-xs text-zinc-500 mt-1">トレーニングの基礎知識が学べます</p>
-                    </div>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
-                    <div>
-                      <span className="text-zinc-200 text-sm font-medium">無料PDF教材のダウンロード</span>
-                      <p className="text-xs text-zinc-500 mt-1">筋肥大や腰痛などの限定PDFを取得可能</p>
-                    </div>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            {/* PRO Plan Card */}
-            <div className="bg-gradient-to-b from-blue-950/40 to-zinc-900/40 border border-blue-900/50 rounded-3xl p-6 md:p-8 backdrop-blur-xl relative overflow-hidden group hover:border-blue-700/50 transition-colors shadow-[0_0_40px_-15px_rgba(37,99,235,0.2)]">
-              <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-blue-500 to-transparent opacity-50" />
-              <div className="absolute -top-12 -right-12 w-32 h-32 bg-blue-600/20 blur-3xl rounded-full" />
-              
-              <div className="relative z-10">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center gap-2">
-                    <Zap className="w-5 h-5 text-blue-400" />
-                    <h2 className="text-xl font-bold text-white tracking-wider">PRO</h2>
-                  </div>
-                  <span className="px-3 py-1 bg-blue-600/20 text-blue-300 text-xs font-bold rounded-full border border-blue-500/30">アップグレード可能</span>
-                </div>
-                <p className="text-zinc-400 text-sm mb-6 pb-6 border-b border-zinc-800/50">
-                  限界突破のための完全アクセスプラン
-                </p>
-                <ul className="space-y-4">
-                  <li className="flex items-start gap-3">
-                    <Star className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
-                    <div>
-                      <span className="text-white text-sm font-bold">SA提供ツールの横断アクセス</span>
-                      <p className="text-xs text-zinc-400 mt-1">SAの他のサイトや専用ツールをシームレスに利用可能</p>
-                    </div>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <Star className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
-                    <div>
-                      <span className="text-white text-sm font-bold">全プレミアム記事の読み放題</span>
-                      <p className="text-xs text-zinc-400 mt-1">解剖学・バイオメカニクスに基づく深い洞察</p>
-                    </div>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <Star className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
-                    <div>
-                      <span className="text-white text-sm font-bold">学習進捗・お気に入り保存</span>
-                      <p className="text-xs text-zinc-400 mt-1">既読管理とブックマークで効率的なインプット</p>
-                    </div>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
+        <div className="lg:col-span-7 space-y-6">
+          <h1 className="site-title text-white">STRENGTH ARTSに登録</h1>
+          <p className="max-w-xl text-base leading-8 text-zinc-200">
+            無料アカウントを作ると、気になったコラムを保存したり、学んだ内容の履歴を確認したりできます。
+          </p>
+          <p className="text-sm leading-7 text-zinc-300">
+            公開中のPDFは、<Link href="/free" className="site-focus rounded-sm text-red-300 underline underline-offset-4">無料資料のページ</Link>から利用できます。
+          </p>
         </div>
 
         {/* Right column: Signup Form */}

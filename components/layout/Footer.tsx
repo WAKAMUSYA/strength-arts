@@ -1,55 +1,46 @@
 import Link from 'next/link';
+import { mainLinks, mobileApps, resourceLinks } from '@/data/site-navigation';
+import SiteWordmark from './SiteWordmark';
+
+const groups = [
+  { title: 'サイト案内', links: mainLinks },
+  { title: 'コンテンツ', links: resourceLinks },
+  { title: 'スマホアプリ', links: mobileApps, fullWidthOnMobile: true },
+];
 
 export default function Footer() {
   return (
-    <footer className="bg-white text-gray-600 py-12 md:py-16 border-t border-gray-200">
-      <div className="max-w-5xl mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8">
-          {/* Logo / Brand */}
-          <div className="md:col-span-1">
-            <Link href="/" className="inline-block text-xl font-bold tracking-tighter text-gray-900 mb-4">
-              STRENGTH <span className="text-[#800020]">ARTS</span>
-            </Link>
-            <p className="text-sm font-light leading-relaxed">
+    <footer className="border-t border-zinc-800 bg-zinc-950 text-zinc-300">
+      <div className="site-container">
+        <div className="grid gap-10 py-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_2fr]">
+          <div>
+            <SiteWordmark />
+            <p className="mt-3 max-w-xs text-sm leading-7">
               身体を、もっと上手く使う。
             </p>
           </div>
 
-          {/* Links */}
-          <div className="md:col-span-3 grid grid-cols-2 sm:grid-cols-3 gap-8">
-            <div className="space-y-4">
-              <h4 className="text-gray-900 text-sm font-bold tracking-widest uppercase">Explore</h4>
-              <ul className="space-y-3 text-sm font-light">
-                <li><Link href="/" className="hover:text-gray-900 transition-colors">ホーム</Link></li>
-                <li><Link href="/experience" className="hover:text-gray-900 transition-colors">身体で試す</Link></li>
-                <li><Link href="/about" className="hover:text-gray-900 transition-colors">SAについて</Link></li>
-              </ul>
-            </div>
-
-            <div className="space-y-4">
-              <h4 className="text-gray-900 text-sm font-bold tracking-widest uppercase">Contents</h4>
-              <ul className="space-y-3 text-sm font-light">
-                <li><Link href="/athlete" className="hover:text-gray-900 transition-colors">競技別</Link></li>
-                <li><Link href="/bodymake" className="hover:text-gray-900 transition-colors">トレーニング</Link></li>
-                <li><Link href="/special" className="hover:text-gray-900 transition-colors">スペシャル</Link></li>
-                <li><Link href="/lab" className="hover:text-gray-900 transition-colors">研究所一覧</Link></li>
-                <li><Link href="/academy" className="hover:text-gray-900 transition-colors">アカデミー</Link></li>
-              </ul>
-            </div>
-
-            <div className="space-y-4">
-              <h4 className="text-gray-900 text-sm font-bold tracking-widest uppercase">Projects</h4>
-              <ul className="space-y-3 text-sm font-light">
-                <li><Link href="/project" className="hover:text-gray-900 transition-colors">プロジェクト</Link></li>
-                <li><Link href="/project/sa-training" className="hover:text-gray-900 transition-colors">SA Training</Link></li>
-              </ul>
-            </div>
-          </div>
+          <nav aria-label="フッターナビゲーション" className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
+            {groups.map(({ title, links, fullWidthOnMobile }) => (
+              <div key={title} className={fullWidthOnMobile ? 'col-span-2 border-t border-zinc-800 pt-5 sm:col-span-1 sm:border-0 sm:pt-0' : undefined}>
+                <h2 className="mb-3 text-sm font-semibold text-white">{title}</h2>
+                <ul className={fullWidthOnMobile ? 'flex flex-wrap gap-x-5 text-sm sm:block sm:space-y-1' : 'space-y-1 text-sm'}>
+                  {links.map(({ href, label }) => (
+                    <li key={href}>
+                      <Link href={href} className="site-focus inline-block rounded-sm py-1.5 leading-6 transition-colors hover:text-red-300">
+                        {label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
         </div>
 
-        <div className="mt-16 pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-xs font-light tracking-widest text-gray-500">
-            &copy; {new Date().getFullYear()} STRENGTH ARTS. All rights reserved.
+        <div className="border-t border-zinc-800 py-5">
+          <p className="text-xs leading-6 text-zinc-300">
+            &copy; {new Date().getFullYear()} STRENGTH ARTS
           </p>
         </div>
       </div>
