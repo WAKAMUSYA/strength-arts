@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowLeft, ArrowUpRight, Dumbbell, FileDown, History, NotebookText } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Dumbbell, FileDown, History, NotebookText } from 'lucide-react'
 import { saTraining } from '@/data/site-navigation'
+import { getPublishedTrainingNotes } from '@/utils/sa-training-notes'
 
 export const metadata: Metadata = {
   title: 'SA Training | iPhoneの筋トレ記録アプリ',
@@ -42,6 +43,8 @@ const previews = [
 ]
 
 export default function SATrainingProjectPage() {
+  const notes = getPublishedTrainingNotes().slice(0, 3)
+
   return (
     <main className="min-h-screen bg-[#111111] text-white">
       <section className="relative overflow-hidden border-b border-zinc-800">
@@ -120,6 +123,28 @@ export default function SATrainingProjectPage() {
           </article>
         </div>
       </section>
+
+      {notes.length > 0 && (
+        <section id="development-notes" aria-labelledby="development-notes-title" className="site-section scroll-mt-16 border-b border-zinc-800">
+          <div className="site-container">
+            <h2 id="development-notes-title" className="site-heading">開発ノート</h2>
+            <ul className="mt-7 grid gap-4">
+              {notes.map(({ slug, title, summary, publishedAt }) => (
+                <li key={slug}>
+                  <Link href={`${saTraining.href}/notes/${slug}`} className="site-panel site-focus group flex items-center justify-between gap-5 p-6 transition-colors hover:border-red-400/60">
+                    <div>
+                      <time dateTime={publishedAt} className="text-sm text-zinc-300">{publishedAt}</time>
+                      <h3 className="mt-2 text-lg font-semibold">{title}</h3>
+                      <p className="mt-2 text-sm leading-7 text-zinc-200">{summary}</p>
+                    </div>
+                    <ArrowRight className="shrink-0 text-red-400" size={20} aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       <section className="site-section site-container">
         <h2 className="site-heading">SA Trainingを入手</h2>
