@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
+import LabSectionLinks from '@/components/LabSectionLinks'
 
 const big3Labs = [
   { id: 'benchpress', title: 'ベンチプレス研究所', desc: 'フォーム、力学的支点、肩関節インピンジメント予防、プログラミング。', href: '/lab/benchpress' },
@@ -49,7 +50,7 @@ export const metadata: Metadata = {
 
 export default function LabPage() {
   return (
-    <main className="site-paper">
+    <main className="site-paper site-paper-blue">
       <section className="border-b border-paper-line">
         <div className="site-container grid items-center gap-8 py-10 sm:py-14 md:grid-cols-[1fr_0.9fr] lg:gap-16">
           <div>
@@ -57,17 +58,7 @@ export default function LabPage() {
             <p className="mt-4 max-w-xl text-base leading-8 text-stone-700 sm:text-lg">
               トレーニングの基本から、競技のパフォーマンスや身体操作まで。気になる種目やテーマから研究所を探せます。
             </p>
-            <nav aria-label="研究所のカテゴリ" className="mt-6">
-              <ul className="flex flex-wrap gap-2">
-                {labGroups.map(({ id, title }) => (
-                  <li key={id}>
-                    <a href={`#${id}`} className="site-button site-button-outline site-focus">
-                      {title} <ArrowDown size={14} aria-hidden="true" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            <LabSectionLinks label="研究所のカテゴリ" links={labGroups.map(({ id, title }) => ({ id, title }))} className="mt-6" />
           </div>
           <div className="relative aspect-[2/1] overflow-hidden rounded-2xl bg-stone-200 md:aspect-[4/3]">
             <Image src="/coach.jpg" alt="" fill priority sizes="(min-width: 1152px) 480px, (min-width: 768px) 44vw, 94vw" className="object-cover" />
@@ -82,12 +73,12 @@ export default function LabPage() {
             <ul className="grid gap-3 sm:grid-cols-2">
               {labs.map(({ id, title, desc, href }) => (
                 <li key={id}>
-                  <Link href={href} className="site-panel site-focus group grid h-full grid-cols-[minmax(0,1fr)_auto] gap-3 p-5 transition-colors hover:border-red-700">
+                  <Link href={href} className="site-panel site-focus group grid h-full grid-cols-[minmax(0,1fr)_auto] gap-3 p-5 transition-colors hover:border-steel-blue">
                     <div>
-                      <h3 className="text-base font-semibold leading-7 group-hover:text-red-800 sm:text-lg">{title}</h3>
+                      <h3 className="text-base font-semibold leading-7 group-hover:text-steel-blue sm:text-lg">{title}</h3>
                       <p className="mt-1 text-sm leading-6 text-stone-600">{desc}</p>
                     </div>
-                    <ArrowUpRight size={18} className="mt-1 text-red-800 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
+                    <ArrowUpRight size={18} className="mt-1 text-steel-blue motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
                   </Link>
                 </li>
               ))}

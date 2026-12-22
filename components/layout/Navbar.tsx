@@ -28,7 +28,7 @@ export default function Navbar({ isLoggedIn }: { isLoggedIn: boolean }) {
 
         <div className="hidden items-center gap-4 text-sm lg:flex">
           {webMembershipsPaused ? (
-            <Link href="/project#mobile-apps" className="site-button site-button-primary site-focus">アプリを見る</Link>
+            <Link href="/project#mobile-apps" className="site-paper-blue site-button site-button-outline site-focus">アプリを見る</Link>
           ) : isLoggedIn ? (
             <>
               <Link href="/dashboard" className="site-button site-button-outline site-focus">ダッシュボード</Link>

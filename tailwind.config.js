@@ -13,6 +13,15 @@ module.exports = {
           panel: '#f3f2ef',
           line: '#c9c6bf',
         },
+        steel: {
+          canvas: '#10151d',
+          surface: '#1d2632',
+          line: '#3c4b5e',
+          silver: '#eef2f7',
+          accent: '#a9c6ed',
+          blue: '#294f7b',
+          wash: '#d8e4f1',
+        },
         lab: {
           canvas: '#1a1a1a',
           section: '#222120',

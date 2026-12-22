@@ -128,6 +128,50 @@ body {
     @apply bg-[#171717] text-white;
   }
 
+  .site-steel {
+    --site-accent: theme('colors.steel.accent');
+    --site-panel: theme('colors.steel.surface');
+    --site-line: theme('colors.steel.line');
+    --site-control: #65778e;
+    --site-hover: #25354a;
+    @apply bg-steel-canvas text-steel-silver;
+  }
+
+  .site-steel .site-panel {
+    border-radius: 0.75rem;
+    background-image: linear-gradient(150deg, rgb(179 202 231 / 0.09), transparent 58%);
+    box-shadow: inset 0 1px rgb(213 226 245 / 0.08);
+  }
+
+  .site-steel .site-button {
+    border-radius: 0.625rem;
+  }
+
+  .site-steel-photo-shade {
+    background-color: rgb(16 21 29 / 0.34);
+    background-image:
+      linear-gradient(90deg, #10151d 3%, rgb(16 21 29 / 0.94) 30%, rgb(16 21 29 / 0.5) 64%, rgb(16 21 29 / 0.12)),
+      linear-gradient(0deg, rgb(16 21 29 / 0.86), transparent 34%),
+      radial-gradient(ellipse at 82% 24%, rgb(32 94 163 / 0.5), transparent 65%);
+    @screen md {
+      background-color: transparent;
+    }
+  }
+
+  .site-steel-halo {
+    background-image: radial-gradient(ellipse at 78% 6%, rgb(41 79 123 / 0.32), transparent 64%);
+  }
+
+  .site-paper-blue {
+    --site-accent: theme('colors.steel.blue');
+    --site-control: #7c8899;
+    --site-hover: theme('colors.steel.wash');
+  }
+
+  .site-paper-blue .site-button-outline[aria-current='location'] {
+    @apply border-steel-blue bg-steel-blue text-white;
+  }
+
   .site-focus:focus-visible {
     @apply outline outline-2 outline-offset-4;
     outline-color: var(--site-accent, #f87171);

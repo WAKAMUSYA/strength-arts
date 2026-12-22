@@ -46,13 +46,13 @@ export default function SATrainingProjectPage() {
   const notes = getPublishedTrainingNotes().slice(0, 3)
 
   return (
-    <main className="min-h-screen bg-[#111111] text-white">
-      <section className="relative overflow-hidden border-b border-zinc-800">
-        <div className="absolute inset-0 bg-[url('/strength.jpg')] bg-cover bg-center opacity-25" aria-hidden="true" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#111111] via-[#111111]/95 to-[#111111]/65" aria-hidden="true" />
+    <main className="site-steel min-h-screen">
+      <section className="relative overflow-hidden border-b border-steel-line">
+        <div className="absolute inset-0 bg-[url('/strength.jpg')] bg-cover bg-center opacity-45 saturate-50" aria-hidden="true" />
+        <div className="site-steel-photo-shade absolute inset-0" aria-hidden="true" />
         <div className="site-section site-container relative grid items-center gap-8 md:grid-cols-[1fr_260px] lg:grid-cols-[1fr_300px]">
           <div>
-            <Link href="/project#mobile-apps" className="site-focus inline-flex items-center gap-2 rounded-sm text-sm text-zinc-300 transition-colors hover:text-red-300">
+            <Link href="/project#mobile-apps" className="site-focus inline-flex items-center gap-2 rounded-sm text-sm text-zinc-300 transition-colors hover:text-steel-accent">
               <ArrowLeft size={16} aria-hidden="true" /> アプリ一覧へ
             </Link>
             <div className="mt-8 flex items-center gap-4">
@@ -76,7 +76,7 @@ export default function SATrainingProjectPage() {
             height={1200}
             sizes="(min-width: 1024px) 260px, 220px"
             priority
-            className="mx-auto h-auto w-[220px] rounded-2xl border border-zinc-700 lg:w-[260px]"
+            className="mx-auto h-auto w-[220px] rounded-2xl border border-steel-line lg:w-[260px]"
           />
         </div>
       </section>
@@ -86,7 +86,7 @@ export default function SATrainingProjectPage() {
         <div className="mt-7 grid gap-4 sm:grid-cols-2">
           {features.map(({ icon: Icon, title, text }) => (
             <div key={title} className="site-panel p-6">
-              <Icon size={22} className="text-red-400" aria-hidden="true" />
+              <Icon size={22} className="text-steel-accent" aria-hidden="true" />
               <h3 className="mt-4 text-lg font-semibold">{title}</h3>
               <p className="mt-2 text-sm leading-7 text-zinc-200">{text}</p>
             </div>
@@ -103,7 +103,7 @@ export default function SATrainingProjectPage() {
         </div>
       </section>
 
-      <section className="site-section border-y border-zinc-800 bg-zinc-950">
+      <section className="site-section border-y border-steel-line bg-steel-surface/45">
         <div className="site-container grid gap-8 md:grid-cols-2">
           <div>
             <h2 className="site-heading">開発のきっかけ</h2>
@@ -117,7 +117,7 @@ export default function SATrainingProjectPage() {
             <p className="mt-3 text-sm leading-7 text-zinc-200">
               同じ種目でも、メーカーなどの違いを記録してマシン別に前回の重量を確認できるようになりました。休憩タイマーも改善しています。
             </p>
-            <a href={saTraining.appStoreHref} className="site-focus mt-3 inline-flex items-center gap-2 rounded-sm py-2 text-sm font-semibold text-red-300 hover:text-white">
+            <a href={saTraining.appStoreHref} className="site-focus mt-3 inline-flex items-center gap-2 rounded-sm py-2 text-sm font-semibold text-steel-accent hover:text-white">
               App Storeで更新履歴を見る <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </article>
@@ -125,19 +125,19 @@ export default function SATrainingProjectPage() {
       </section>
 
       {notes.length > 0 && (
-        <section id="development-notes" aria-labelledby="development-notes-title" className="site-section scroll-mt-16 border-b border-zinc-800">
+        <section id="development-notes" aria-labelledby="development-notes-title" className="site-section scroll-mt-16 border-b border-steel-line">
           <div className="site-container">
             <h2 id="development-notes-title" className="site-heading">開発ノート</h2>
             <ul className="mt-7 grid gap-4">
               {notes.map(({ slug, title, summary, publishedAt }) => (
                 <li key={slug}>
-                  <Link href={`${saTraining.href}/notes/${slug}`} className="site-panel site-focus group flex items-center justify-between gap-5 p-6 transition-colors hover:border-red-400/60">
+                  <Link href={`${saTraining.href}/notes/${slug}`} className="site-panel site-focus group flex items-center justify-between gap-5 p-6 transition-colors hover:border-steel-accent">
                     <div>
                       <time dateTime={publishedAt} className="text-sm text-zinc-300">{publishedAt}</time>
                       <h3 className="mt-2 text-lg font-semibold">{title}</h3>
                       <p className="mt-2 text-sm leading-7 text-zinc-200">{summary}</p>
                     </div>
-                    <ArrowRight className="shrink-0 text-red-400" size={20} aria-hidden="true" />
+                    <ArrowRight className="shrink-0 text-steel-accent" size={20} aria-hidden="true" />
                   </Link>
                 </li>
               ))}
