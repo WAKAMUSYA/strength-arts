@@ -11,8 +11,8 @@ const nextSteps = [
 
 export default function Home() {
   return (
-    <main className="bg-[#111111] text-white">
-      <section className="relative flex overflow-hidden border-b border-zinc-800 py-20 sm:min-h-[640px] sm:items-center sm:py-28">
+    <main className="site-paper">
+      <section className="site-photo-hero relative flex overflow-hidden border-b border-zinc-800 py-20 sm:min-h-[640px] sm:items-center sm:py-28">
         <div className="hero-background absolute inset-0 bg-[url('/athlete.jpg')] bg-cover bg-[position:65%_center] opacity-50" aria-hidden="true" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#111111] via-[#111111]/85 to-[#111111]/35" aria-hidden="true" />
 
@@ -35,14 +35,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="featured-app" className="site-section border-b border-zinc-800 bg-zinc-950">
+      <section aria-labelledby="featured-app" className="site-section border-b border-paper-line bg-paper-muted">
         <div className="site-container">
           <div className="scroll-enter site-panel grid gap-7 p-6 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-8 sm:p-10">
             <Image src="/sa-training/icon.jpg" alt="" width={128} height={128} className="w-20 rounded-2xl sm:w-32" />
             <div>
               <p className="site-kicker">iPhone向け・買い切り</p>
               <h2 id="featured-app" className="site-heading mt-3">{saTraining.label}</h2>
-              <p className="mt-3 max-w-2xl leading-8 text-zinc-200">{saTraining.description}</p>
+              <p className="mt-3 max-w-2xl leading-8 text-stone-700">{saTraining.description}</p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link href={saTraining.href} className="site-button site-button-primary site-focus">
                   アプリの詳細 <ArrowRight size={16} aria-hidden="true" />
@@ -56,17 +56,17 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="site-section border-b border-zinc-800 bg-zinc-950">
+      <section className="site-section border-b border-paper-line bg-paper-muted">
         <div className="site-container grid gap-6 md:grid-cols-2 md:items-center">
           <div className="scroll-enter">
             <p className="site-kicker">身体実験</p>
             <h2 className="site-heading mt-3">身体に、ひとつ問いを置く。</h2>
           </div>
           <div className="scroll-enter">
-            <p className="text-base leading-8 text-zinc-300">
+            <p className="text-base leading-8 text-stone-700">
               普段どおり右手を挙げる。次は「足までが右手」だと考えて挙げる。肩の感覚はどうでしょうか。
             </p>
-            <Link href="/experience/hand-raise" className="site-focus mt-4 inline-flex items-center gap-2 rounded-sm py-2 font-semibold text-red-400 hover:text-red-300">
+            <Link href="/experience/hand-raise" className="site-focus mt-4 inline-flex items-center gap-2 rounded-sm py-2 font-semibold text-red-800 underline-offset-4 hover:underline">
               実験 001　右手を挙げる <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
@@ -75,7 +75,7 @@ export default function Home() {
 
       <section className="site-section site-container">
         <h2 className="site-heading">気になったことから、深める。</h2>
-        <p className="mt-4 max-w-2xl leading-8 text-zinc-300">
+        <p className="mt-4 max-w-2xl leading-8 text-stone-700">
           答えを急がず、試したことを手がかりに。研究所や記事、実践の道具にもつながっていきます。
         </p>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
@@ -83,24 +83,24 @@ export default function Home() {
             <Link key={href} href={href} className="scroll-enter site-panel site-focus group flex flex-col p-6 transition-colors hover:border-red-400/60">
               <p className="site-kicker">{label}</p>
               <h3 className="mt-3 text-xl font-semibold">{title}</h3>
-              <p className="mb-5 mt-3 leading-7 text-zinc-300">{text}</p>
-              <ArrowRight className="mt-auto text-red-400 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" size={20} aria-hidden="true" />
+              <p className="mb-5 mt-3 leading-7 text-stone-700">{text}</p>
+              <ArrowRight className="mt-auto text-red-800 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" size={20} aria-hidden="true" />
             </Link>
           ))}
         </div>
-        <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-1 text-sm text-zinc-300">
+        <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-1 text-sm text-stone-700">
           {resourceLinks.filter(({ href }) => href !== '/athlete').map(({ href, label }) => (
             <li key={href}>
-              <Link href={href} className="site-focus inline-block rounded-sm py-2 hover:text-red-300">{label}</Link>
+              <Link href={href} className="site-focus inline-block rounded-sm py-2 hover:text-red-800">{label}</Link>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="site-section site-container border-t border-zinc-800">
+      <section className="site-section site-container border-t border-paper-line">
         <p className="site-kicker">SAについて</p>
         <h2 className="site-heading mt-3">一緒に、身体を考える。</h2>
-        <p className="mt-4 max-w-2xl leading-8 text-zinc-300">
+        <p className="mt-4 max-w-2xl leading-8 text-stone-700">
           知識を尊重しながら、自分の身体で試し、発見する。STRENGTH ARTSの考え方をご紹介します。指導活動の案内は準備中です。
         </p>
         <Link href="/about" className="site-button site-button-outline site-focus mt-6">

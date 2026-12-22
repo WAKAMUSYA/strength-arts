@@ -77,7 +77,8 @@ body {
   }
 
   .site-kicker {
-    @apply text-xs font-semibold uppercase tracking-[0.22em] text-red-400;
+    @apply text-xs font-semibold uppercase tracking-[0.22em];
+    color: var(--site-accent, #f87171);
   }
 
   .site-title {
@@ -89,23 +90,47 @@ body {
   }
 
   .site-panel {
-    @apply rounded-2xl border border-zinc-800 bg-[#141414];
+    @apply rounded-2xl border;
+    background-color: var(--site-panel, #141414);
+    border-color: var(--site-line, #27272a);
   }
 
   .site-button {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-transparent px-5 py-2.5 text-sm font-semibold leading-6 text-white transition-colors;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-transparent px-5 py-2.5 text-sm font-semibold leading-6 transition-colors;
   }
 
   .site-button-primary {
-    @apply bg-red-700 hover:bg-red-600;
+    @apply bg-red-700 text-white hover:bg-red-800;
   }
 
   .site-button-outline {
-    @apply border-zinc-600 hover:border-zinc-400 hover:bg-zinc-900;
+    border-color: var(--site-control, #52525b);
+  }
+
+  .site-button-outline:hover {
+    border-color: var(--site-accent, #a1a1aa);
+    background-color: var(--site-hover, #18181b);
+  }
+
+  .site-paper {
+    --site-accent: #a12424;
+    --site-panel: theme('colors.paper.panel');
+    --site-line: theme('colors.paper.line');
+    --site-control: #87847e;
+    --site-hover: theme('colors.paper.muted');
+    @apply bg-paper-base text-stone-900;
+  }
+
+  .site-photo-hero {
+    --site-accent: #f87171;
+    --site-control: #a1a1aa;
+    --site-hover: #27272a;
+    @apply bg-[#171717] text-white;
   }
 
   .site-focus:focus-visible {
-    @apply outline outline-2 outline-offset-4 outline-red-400;
+    @apply outline outline-2 outline-offset-4;
+    outline-color: var(--site-accent, #f87171);
   }
 
   .section-container {

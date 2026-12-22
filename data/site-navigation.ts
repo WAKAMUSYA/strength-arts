@@ -19,6 +19,13 @@ export const saTraining = {
   description: 'その場で種目を選び、前回の重量と回数を見ながら、今日のセットを記録できるiPhoneアプリ。',
 };
 
+export const trainerPath = {
+  href: '/project/trainer-path',
+  appStoreHref: 'https://apps.apple.com/jp/app/id6822549505',
+  label: 'トレーナーパス',
+  description: 'CPT・CSCSの資格学習と、食事指導やクライアント対応などのケース学習をまとめたiPhone・iPad向けアプリ。',
+};
+
 export const mobileApps = [
   saTraining,
   {
@@ -26,9 +33,5 @@ export const mobileApps = [
     label: 'Handball Lab',
     description: 'ハンドボールの配置とプレーをつくり、ステップ再生や動画共有ができるiPhoneアプリ。',
   },
-  {
-    href: '/project/trainer-path',
-    label: 'Trainer Path',
-    description: 'CPT・CSCSを目指す人へ。共通基礎から資格学習、現場での判断まで学ぶiOSアプリ。',
-  },
+  trainerPath,
 ];
