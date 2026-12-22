@@ -50,7 +50,7 @@ export const metadata: Metadata = {
 export default function LabPage() {
   return (
     <main className="site-paper">
-      <section className="border-b border-stone-200">
+      <section className="border-b border-paper-line">
         <div className="site-container grid items-center gap-8 py-10 sm:py-14 md:grid-cols-[1fr_0.9fr] lg:gap-16">
           <div>
             <h1 className="site-title">研究所</h1>
@@ -75,7 +75,7 @@ export default function LabPage() {
         </div>
       </section>
 
-      <div className="site-container divide-y divide-stone-200 py-4 sm:py-8">
+      <div className="site-container divide-y divide-paper-line py-4 sm:py-8">
         {labGroups.map(({ id: category, title, labs }) => (
           <section key={category} id={category} aria-labelledby={`${category}-title`} className="grid scroll-mt-20 gap-5 py-9 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-8 lg:grid-cols-[14rem_minmax(0,1fr)]">
             <h2 id={`${category}-title`} className="text-xl font-semibold tracking-tight sm:text-2xl">{title}</h2>

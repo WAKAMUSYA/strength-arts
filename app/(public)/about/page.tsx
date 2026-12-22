@@ -33,7 +33,7 @@ export default function AboutPage() {
       </div>
     </section>
 
-    <section className="site-section border-y border-stone-200 bg-[#f3efe7]">
+    <section className="site-section border-y border-paper-line bg-paper-muted">
       <div className="site-container">
         <p className="site-kicker">WORDS FROM PLAYERS</p>
         <h2 className="site-heading mt-4 max-w-3xl">動きを語る言葉は、<br />身体の部位だけではない。</h2>
@@ -62,7 +62,7 @@ export default function AboutPage() {
       </div>
     </section>
 
-    <section className="site-section border-y border-stone-200 bg-[#f3efe7]">
+    <section className="site-section border-y border-paper-line bg-paper-muted">
       <div className="mx-auto max-w-3xl px-5 text-center sm:px-8">
         <p className="site-kicker">TRY BEFORE YOU EXPLAIN</p>
         <h2 className="site-heading mt-4">わからないまま、動いてみる。</h2>

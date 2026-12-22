@@ -114,11 +114,11 @@ body {
 
   .site-paper {
     --site-accent: #a12424;
-    --site-panel: #fff;
-    --site-line: #dedad2;
-    --site-control: #a8a29e;
-    --site-hover: #ede8df;
-    @apply bg-[#faf8f3] text-stone-900;
+    --site-panel: theme('colors.paper.panel');
+    --site-line: theme('colors.paper.line');
+    --site-control: #87847e;
+    --site-hover: theme('colors.paper.muted');
+    @apply bg-paper-base text-stone-900;
   }
 
   .site-photo-hero {

@@ -72,7 +72,7 @@ export default function ProjectPage() {
         </div>
       </section>
 
-      <section id="web-resources" aria-labelledby="web-resources-title" className="site-section scroll-mt-16 border-t border-stone-200 bg-[#f3efe7]">
+      <section id="web-resources" aria-labelledby="web-resources-title" className="site-section scroll-mt-16 border-t border-paper-line bg-paper-muted">
         <div className="site-container">
           <h2 id="web-resources-title" className="site-heading">ウェブ・学習コンテンツ</h2>
           <div className="mt-7 grid gap-4 md:grid-cols-2">

@@ -46,7 +46,7 @@ export default function MobileMenu({
         id="mobile-navigation"
         hidden={!open}
         aria-label="モバイルナビゲーション"
-        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-y border-stone-200 bg-[#faf8f3]"
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-y border-paper-line bg-paper-base"
       >
         <div className="site-container space-y-5 py-6">
           <ul className="grid grid-cols-2 gap-2">
@@ -58,7 +58,7 @@ export default function MobileMenu({
               </li>
             ))}
           </ul>
-          <ul className="grid grid-cols-2 gap-2 border-t border-stone-200 pt-4">
+          <ul className="grid grid-cols-2 gap-2 border-t border-paper-line pt-4">
             {resourceLinks.map(({ href, label }) => (
               <li key={href}>
                 <Link href={href} onClick={close} className="site-focus block rounded-sm p-2 text-sm leading-6 text-stone-700 hover:text-red-800">
@@ -67,7 +67,7 @@ export default function MobileMenu({
               </li>
             ))}
           </ul>
-          <div className="flex flex-wrap items-center gap-3 border-t border-stone-200 pt-4">
+          <div className="flex flex-wrap items-center gap-3 border-t border-paper-line pt-4">
             {isLoggedIn ? (
               <>
                 <Link href="/dashboard" onClick={close} className="site-button site-button-outline site-focus">ダッシュボード</Link>

@@ -14,7 +14,7 @@ export default function Navbar({ isLoggedIn }: { isLoggedIn: boolean }) {
   };
 
   return (
-    <header className="site-paper sticky top-0 z-50 border-b border-stone-200 bg-[#faf8f3]/95 backdrop-blur">
+    <header className="site-paper sticky top-0 z-50 border-b border-paper-line bg-paper-base/95 backdrop-blur">
       <div className="site-container flex h-16 items-center justify-between gap-6">
         <SiteWordmark />
         <nav aria-label="メインナビゲーション" className="hidden items-center gap-6 lg:flex">

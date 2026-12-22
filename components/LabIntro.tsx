@@ -35,7 +35,7 @@ export default function LabIntro({
   sportsLink,
 }: Props) {
   return (
-    <header className="site-paper border-b border-stone-200">
+    <header className="site-paper border-b border-paper-line">
       <div className="site-container py-8 sm:py-12">
         <div className="grid items-center gap-7 md:grid-cols-[1fr_0.85fr] lg:gap-12">
           <div className="min-w-0">
@@ -59,7 +59,7 @@ export default function LabIntro({
             <Image src={image} alt="" fill priority sizes="(min-width: 1152px) 470px, (min-width: 768px) 44vw, 94vw" className="object-cover" />
           </div>
         </div>
-        <nav aria-label="この研究所の目次" className="mt-7 border-t border-stone-200 pt-4">
+        <nav aria-label="この研究所の目次" className="mt-7 border-t border-paper-line pt-4">
           <ul className="flex flex-wrap gap-2">
             {sections.map(id => (
               <li key={id}>

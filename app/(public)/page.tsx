@@ -35,7 +35,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="featured-app" className="site-section border-b border-stone-200 bg-[#f3efe7]">
+      <section aria-labelledby="featured-app" className="site-section border-b border-paper-line bg-paper-muted">
         <div className="site-container">
           <div className="scroll-enter site-panel grid gap-7 p-6 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-8 sm:p-10">
             <Image src="/sa-training/icon.jpg" alt="" width={128} height={128} className="w-20 rounded-2xl sm:w-32" />
@@ -56,7 +56,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="site-section border-b border-stone-200 bg-[#f3efe7]">
+      <section className="site-section border-b border-paper-line bg-paper-muted">
         <div className="site-container grid gap-6 md:grid-cols-2 md:items-center">
           <div className="scroll-enter">
             <p className="site-kicker">身体実験</p>
@@ -66,7 +66,7 @@ export default function Home() {
             <p className="text-base leading-8 text-stone-700">
               普段どおり右手を挙げる。次は「足までが右手」だと考えて挙げる。肩の感覚はどうでしょうか。
             </p>
-            <Link href="/experience/hand-raise" className="site-focus mt-4 inline-flex items-center gap-2 rounded-sm py-2 font-semibold text-red-800 hover:text-red-800">
+            <Link href="/experience/hand-raise" className="site-focus mt-4 inline-flex items-center gap-2 rounded-sm py-2 font-semibold text-red-800 underline-offset-4 hover:underline">
               実験 001　右手を挙げる <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
@@ -97,7 +97,7 @@ export default function Home() {
         </ul>
       </section>
 
-      <section className="site-section site-container border-t border-stone-200">
+      <section className="site-section site-container border-t border-paper-line">
         <p className="site-kicker">SAについて</p>
         <h2 className="site-heading mt-3">一緒に、身体を考える。</h2>
         <p className="mt-4 max-w-2xl leading-8 text-stone-700">

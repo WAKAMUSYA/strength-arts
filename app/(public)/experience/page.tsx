@@ -11,7 +11,7 @@ export default function ExperiencePage() {
       <p className="mt-7 max-w-2xl text-base leading-8 text-stone-700 sm:text-lg">知識がなくても始められる、小さな身体実験。感じたことに正解はありません。自分の動きに少しだけ目を向けてみてください。</p>
       <Link href="/experience/hand-raise" className="site-button site-button-primary site-focus mt-7">Experiment 001 を試す <span className="ml-4">↗</span></Link>
     </section>
-    <section className="site-section border-y border-stone-200 bg-[#f3efe7]">
+    <section className="site-section border-y border-paper-line bg-paper-muted">
       <div className="site-container">
         <p className="site-kicker">CURRENT EXPERIMENT</p>
         <Link href="/experience/hand-raise" className="site-panel site-focus group mt-5 block p-6 transition-colors hover:border-red-400/60 sm:p-8">

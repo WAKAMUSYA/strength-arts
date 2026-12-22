@@ -7,13 +7,19 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        paper: {
+          base: '#e7e6e2',
+          muted: '#dedcd7',
+          panel: '#f3f2ef',
+          line: '#c9c6bf',
+        },
         lab: {
-          canvas: '#202020',
-          section: '#282726',
-          panel: '#2e2c2a',
-          inset: '#343230',
-          hover: '#373431',
-          overlay: '#242322',
+          canvas: '#1a1a1a',
+          section: '#222120',
+          panel: '#282624',
+          inset: '#2e2c2a',
+          hover: '#33302e',
+          overlay: '#201f1e',
         },
         dark: {
           50: '#fafafa',
