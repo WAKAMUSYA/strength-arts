@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { Lecture } from '@/data/lectures';
 import { Lock, ChevronRight } from 'lucide-react';
 import LectureReadButton from './LectureReadButton';
+import { webMembershipsPaused } from '@/data/web-memberships';
+import { trainerPath } from '@/data/site-navigation';
 
 type Props = {
   lecture: Lecture;
@@ -59,24 +61,33 @@ export default function LectureContent({
               <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
                 <Lock className="w-5 h-5 text-white" />
               </div>
-              <h3 className="text-lg font-bold text-slate-900 mb-2">ここから先は会員限定です</h3>
-              <p className="text-sm text-slate-500 mb-6">
-                STRENGTH ARTSの全講義コンテンツやトレーニング記録アプリを利用するには、無料の会員登録が必要です。
-              </p>
-              <div className="space-y-3">
-                <Link
-                  href="/signup"
-                  className="block w-full bg-black text-white py-3 rounded-xl font-bold hover:bg-slate-800 transition-colors"
-                >
-                  無料で会員登録する
-                </Link>
-                <Link
-                  href="/login"
-                  className="block w-full text-slate-600 font-medium hover:text-slate-900 transition-colors"
-                >
-                  ログインはこちら
-                </Link>
-              </div>
+              <h3 className="text-lg font-bold text-slate-900 mb-2">
+                {webMembershipsPaused ? '公開プレビューはここまでです' : 'ここから先は会員限定です'}
+              </h3>
+              {webMembershipsPaused ? (
+                <>
+                  <p className="mb-6 text-sm text-slate-600">
+                    ウェブ会員サービスは休止中です。CPT・CSCSの学習には、トレーナーパスをご利用いただけます。
+                  </p>
+                  <Link href={trainerPath.href} className="site-focus block w-full rounded-xl bg-black px-4 py-3 font-bold text-white transition-colors hover:bg-slate-800">
+                    トレーナーパスを見る
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <p className="text-sm text-slate-500 mb-6">
+                    STRENGTH ARTSの全講義コンテンツやトレーニング記録アプリを利用するには、無料の会員登録が必要です。
+                  </p>
+                  <div className="space-y-3">
+                    <Link href="/signup" className="block w-full bg-black text-white py-3 rounded-xl font-bold hover:bg-slate-800 transition-colors">
+                      無料で会員登録する
+                    </Link>
+                    <Link href="/login" className="block w-full text-slate-600 font-medium hover:text-slate-900 transition-colors">
+                      ログインはこちら
+                    </Link>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         )}

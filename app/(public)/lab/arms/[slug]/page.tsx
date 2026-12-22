@@ -1,6 +1,7 @@
 
 import React from 'react'
 import Link from 'next/link'
+import { webMembershipsPaused } from '@/data/web-memberships'
 import { notFound } from 'next/navigation'
 import { 
   ArrowLeft, 
@@ -133,18 +134,20 @@ export default async function ArmArticleDetail({ params }: { params: { slug: str
                 SA会員向けコンテンツ
               </h2>
               <p className="text-sm text-zinc-400 max-w-md mx-auto leading-relaxed">
-                {!user 
-                  ? '閲覧権限をお持ちの方はログインしてください。月額PROプランの新規受付は終了しました。'
-                  : 'この実践プログラムには閲覧権限が必要です。月額PROプランの新規受付は終了しました。'}
+                {webMembershipsPaused
+                  ? 'ウェブ会員サービスの休止に伴い、この実践プログラムの提供を休止しています。'
+                  : !user
+                    ? '閲覧権限をお持ちの方はログインしてください。月額PROプランの新規受付は終了しました。'
+                    : 'この実践プログラムには閲覧権限が必要です。月額PROプランの新規受付は終了しました。'}
               </p>
             </div>
             <div className="pt-4 flex items-center justify-center gap-4">
               {!user ? (
                 <Link 
-                  href="/login" 
+                  href={webMembershipsPaused ? '/project#mobile-apps' : '/login'}
                   className="px-6 py-3 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold transition-all shadow-[0_0_15px_rgba(37,99,235,0.4)]"
                 >
-                  ログインする
+                  {webMembershipsPaused ? 'アプリ一覧を見る' : 'ログインする'}
                 </Link>
               ) : (
                 <Link 

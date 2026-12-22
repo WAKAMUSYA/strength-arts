@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { mainLinks, resourceLinks } from '@/data/site-navigation';
+import { webMembershipsPaused } from '@/data/web-memberships';
 
 export default function MobileMenu({
   isLoggedIn,
@@ -68,7 +69,9 @@ export default function MobileMenu({
             ))}
           </ul>
           <div className="flex flex-wrap items-center gap-3 border-t border-paper-line pt-4">
-            {isLoggedIn ? (
+            {webMembershipsPaused ? (
+              <Link href="/project#mobile-apps" onClick={close} className="site-button site-button-primary site-focus">アプリを見る</Link>
+            ) : isLoggedIn ? (
               <>
                 <Link href="/dashboard" onClick={close} className="site-button site-button-outline site-focus">ダッシュボード</Link>
                 <form action={signOutAction}>

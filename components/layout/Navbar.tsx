@@ -4,6 +4,7 @@ import { mainLinks } from '@/data/site-navigation';
 import { createClient } from '@/utils/supabase/server';
 import MobileMenu from './MobileMenu';
 import SiteWordmark from './SiteWordmark';
+import { webMembershipsPaused } from '@/data/web-memberships';
 
 export default function Navbar({ isLoggedIn }: { isLoggedIn: boolean }) {
   const signOut = async () => {
@@ -26,7 +27,9 @@ export default function Navbar({ isLoggedIn }: { isLoggedIn: boolean }) {
         </nav>
 
         <div className="hidden items-center gap-4 text-sm lg:flex">
-          {isLoggedIn ? (
+          {webMembershipsPaused ? (
+            <Link href="/project#mobile-apps" className="site-button site-button-primary site-focus">アプリを見る</Link>
+          ) : isLoggedIn ? (
             <>
               <Link href="/dashboard" className="site-button site-button-outline site-focus">ダッシュボード</Link>
               <form action={signOut}>

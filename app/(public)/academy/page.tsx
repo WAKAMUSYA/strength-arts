@@ -3,6 +3,7 @@ import { BookOpen, ChevronRight, FileQuestion } from "lucide-react";
 import { lectures } from "@/data/lectures";
 import { cptLectures, CPT_BASICS_CATEGORIES, CPT_MOCK_TEST_MAP } from "@/data/cptLectures";
 import LectureAccordion from "@/components/LectureAccordion";
+import { webMembershipsPaused } from "@/data/web-memberships";
 
 export default function AcademyPage() {
   const cptCategories = CPT_BASICS_CATEGORIES.filter((c) => cptLectures.some((l) => l.category === c));
@@ -70,8 +71,8 @@ export default function AcademyPage() {
                 lectures={categoryLectures}
                 baseHref="/academy/cpt/basics"
                 publicFullyOpenCount={2}
-                mockTestMap={cptMockTestMap}
-                mockTestBaseHref="/dashboard/academy/cpt"
+                mockTestMap={webMembershipsPaused ? {} : cptMockTestMap}
+                mockTestBaseHref={webMembershipsPaused ? "/academy/cpt" : "/dashboard/academy/cpt"}
               />
             );
           })}
@@ -92,6 +93,7 @@ export default function AcademyPage() {
                 lectures={categoryLectures}
                 baseHref="/academy/basics"
                 publicFullyOpenCount={2}
+                mockTestBaseHref={webMembershipsPaused ? "/academy/cscs" : undefined}
               />
             );
           })}

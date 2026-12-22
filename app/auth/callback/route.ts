@@ -1,7 +1,12 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/utils/supabase/server'
+import { webMembershipsPaused } from '@/data/web-memberships'
 
 export async function GET(request: Request) {
+  if (webMembershipsPaused) {
+    return NextResponse.redirect(new URL('/login', request.url))
+  }
+
   const requestUrl = new URL(request.url)
   const origin = requestUrl.origin
   const code = requestUrl.searchParams.get('code')

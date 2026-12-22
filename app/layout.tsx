@@ -4,6 +4,7 @@ import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import { createClient } from '@/utils/supabase/server'
 import NextTopLoader from 'nextjs-toploader'
+import { webMembershipsPaused } from '@/data/web-memberships'
 
 export const metadata: Metadata = {
   title: 'STRENGTH ARTS',
@@ -22,14 +23,13 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode
 }) {
-  const supabase = createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const isLoggedIn = !webMembershipsPaused && !!(await createClient().auth.getUser()).data.user;
 
   return (
     <html lang="ja">
       <body className="bg-slate-50 text-gray-900 min-h-screen flex flex-col">
         <NextTopLoader color="#f87171" showSpinner={false} />
-        <Navbar isLoggedIn={!!user} />
+        <Navbar isLoggedIn={isLoggedIn} />
         <div className="flex-1">
           {children}
         </div>
