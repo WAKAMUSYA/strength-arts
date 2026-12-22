@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
 
 const big3Labs = [
   { id: 'benchpress', title: 'ベンチプレス研究所', desc: 'フォーム、力学的支点、肩関節インピンジメント予防、プログラミング。', href: '/lab/benchpress' },
@@ -26,6 +27,7 @@ const sportsLabs = [
 
 const goalLabs = [
   { id: 'hypertrophy', title: '筋肥大研究所', desc: '筋量増加のメカニズム、筋タンパク質合成とボリューム理論。', href: '/lab/hypertrophy' },
+  { id: 'strength', title: '筋力研究所', desc: '神経系の適応、絶対筋力と相対筋力、効率よく挙上するための技術。', href: '/lab/strength' },
 ]
 
 const specialLabs = [
@@ -33,11 +35,11 @@ const specialLabs = [
 ]
 
 const labGroups = [
-  { title: 'BIG3・リフティング系', labs: big3Labs },
-  { title: '部位別トレーニング', labs: bodyLabs },
-  { title: '競技別特化', labs: sportsLabs },
-  { title: '目的別', labs: goalLabs },
-  { title: 'スペシャル・特化型', labs: specialLabs },
+  { id: 'exercises', title: '種目別', labs: big3Labs },
+  { id: 'body-parts', title: '部位別', labs: bodyLabs },
+  { id: 'goals', title: '目的別', labs: goalLabs },
+  { id: 'sports', title: '競技別', labs: sportsLabs },
+  { id: 'movement', title: '武道・身体操作', labs: specialLabs },
 ]
 
 export const metadata: Metadata = {
@@ -47,33 +49,49 @@ export const metadata: Metadata = {
 
 export default function LabPage() {
   return (
-    <main className="bg-[#111111] text-white">
-      <section className="relative overflow-hidden border-b border-zinc-800 py-16 sm:py-24">
-        <div className="hero-background absolute inset-0 bg-[url('/coach.jpg')] bg-cover bg-center opacity-35" aria-hidden="true" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#111111] via-[#111111]/90 to-[#111111]/40" aria-hidden="true" />
-        <div className="hero-copy site-container relative">
-          <h1 className="site-title">研究所</h1>
-          <p className="mt-5 max-w-xl text-base leading-8 text-zinc-200 sm:text-lg">
-            トレーニング、競技別のパフォーマンス、身体操作など、各分野に特化した研究所。
-          </p>
+    <main className="site-paper">
+      <section className="border-b border-stone-200">
+        <div className="site-container grid items-center gap-8 py-10 sm:py-14 md:grid-cols-[1fr_0.9fr] lg:gap-16">
+          <div>
+            <h1 className="site-title">研究所</h1>
+            <p className="mt-4 max-w-xl text-base leading-8 text-stone-700 sm:text-lg">
+              トレーニングの基本から、競技のパフォーマンスや身体操作まで。気になる種目やテーマから研究所を探せます。
+            </p>
+            <nav aria-label="研究所のカテゴリ" className="mt-6">
+              <ul className="flex flex-wrap gap-2">
+                {labGroups.map(({ id, title }) => (
+                  <li key={id}>
+                    <a href={`#${id}`} className="site-button site-button-outline site-focus">
+                      {title} <ArrowDown size={14} aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+          <div className="relative aspect-[2/1] overflow-hidden rounded-2xl bg-stone-200 md:aspect-[4/3]">
+            <Image src="/coach.jpg" alt="" fill priority sizes="(min-width: 1152px) 480px, (min-width: 768px) 44vw, 94vw" className="object-cover" />
+          </div>
         </div>
       </section>
 
-      <div className="site-section site-container space-y-12 sm:space-y-16">
-        {labGroups.map(({ title, labs }) => (
-          <section key={title}>
-            <h2 className="site-heading">{title}</h2>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="site-container divide-y divide-stone-200 py-4 sm:py-8">
+        {labGroups.map(({ id: category, title, labs }) => (
+          <section key={category} id={category} aria-labelledby={`${category}-title`} className="grid scroll-mt-20 gap-5 py-9 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-8 lg:grid-cols-[14rem_minmax(0,1fr)]">
+            <h2 id={`${category}-title`} className="text-xl font-semibold tracking-tight sm:text-2xl">{title}</h2>
+            <ul className="grid gap-3 sm:grid-cols-2">
               {labs.map(({ id, title, desc, href }) => (
-                <Link key={id} href={href} className="site-panel site-focus group block p-6 transition-colors hover:border-red-400/60">
-                  <h3 className="flex justify-between gap-3 text-lg font-semibold">
-                    {title}
-                    <ArrowRight size={18} className="mt-1 shrink-0 text-red-400 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" aria-hidden="true" />
-                  </h3>
-                  <p className="mt-3 text-sm leading-7 text-zinc-200">{desc}</p>
-                </Link>
+                <li key={id}>
+                  <Link href={href} className="site-panel site-focus group grid h-full grid-cols-[minmax(0,1fr)_auto] gap-3 p-5 transition-colors hover:border-red-700">
+                    <div>
+                      <h3 className="text-base font-semibold leading-7 group-hover:text-red-800 sm:text-lg">{title}</h3>
+                      <p className="mt-1 text-sm leading-6 text-stone-600">{desc}</p>
+                    </div>
+                    <ArrowUpRight size={18} className="mt-1 text-red-800 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
         ))}
       </div>

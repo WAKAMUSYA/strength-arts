@@ -10,7 +10,7 @@ const groups = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-zinc-800 bg-zinc-950 text-zinc-300">
+    <footer className="site-paper border-t border-stone-200 bg-[#f1ede5]">
       <div className="site-container">
         <div className="grid gap-10 py-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_2fr]">
           <div>
@@ -22,12 +22,12 @@ export default function Footer() {
 
           <nav aria-label="フッターナビゲーション" className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
             {groups.map(({ title, links, fullWidthOnMobile }) => (
-              <div key={title} className={fullWidthOnMobile ? 'col-span-2 border-t border-zinc-800 pt-5 sm:col-span-1 sm:border-0 sm:pt-0' : undefined}>
-                <h2 className="mb-3 text-sm font-semibold text-white">{title}</h2>
+              <div key={title} className={fullWidthOnMobile ? 'col-span-2 border-t border-stone-200 pt-5 sm:col-span-1 sm:border-0 sm:pt-0' : undefined}>
+                <h2 className="mb-3 text-sm font-semibold text-stone-900">{title}</h2>
                 <ul className={fullWidthOnMobile ? 'flex flex-wrap gap-x-5 text-sm sm:block sm:space-y-1' : 'space-y-1 text-sm'}>
                   {links.map(({ href, label }) => (
                     <li key={href}>
-                      <Link href={href} className="site-focus inline-block rounded-sm py-1.5 leading-6 transition-colors hover:text-red-300">
+                      <Link href={href} className="site-focus inline-block rounded-sm py-1.5 leading-6 transition-colors hover:text-red-800">
                         {label}
                       </Link>
                     </li>
@@ -38,8 +38,8 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="border-t border-zinc-800 py-5">
-          <p className="text-xs leading-6 text-zinc-300">
+        <div className="border-t border-stone-200 py-5">
+          <p className="text-xs leading-6 text-stone-600">
             &copy; {new Date().getFullYear()} STRENGTH ARTS
           </p>
         </div>

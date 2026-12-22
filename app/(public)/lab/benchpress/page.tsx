@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from 'react'
 import Link from 'next/link'
+import LabIntro from '@/components/LabIntro'
 import {
   ArrowRight,
   Layers,
@@ -108,94 +109,49 @@ export default function BenchPressLab() {
   }, [])
 
   return (
-    <main className="min-h-screen bg-black text-white selection:bg-blue-900 selection:text-white pb-32">
+    <main className="min-h-screen bg-lab-canvas text-white selection:bg-blue-900 selection:text-white pb-32">
 
-{/* ----------------- SECTION ①: HERO ----------------- */}
-      <section className="relative overflow-hidden border-b border-zinc-900 pt-32 pb-20 bg-zinc-950">
-        {/* Background Image */}
-        <div
-          className="absolute inset-0 bg-[url('/benchpress.jpg')] bg-cover bg-center bg-no-repeat opacity-80"
-        />
-
-        {/* Overlays for readability */}
-        <div className="absolute inset-0 bg-black/10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
-
-        <div className="max-w-3xl mx-auto px-4 relative z-10">
-          <div className="bg-black/60 backdrop-blur-md rounded-3xl border border-white/10 shadow-2xl p-6 md:p-10 text-center space-y-6">
-            <div className="flex items-center justify-center gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[9px] font-extrabold text-blue-400 bg-blue-950/40 border border-blue-900/40 px-3 py-1 rounded-full uppercase tracking-widest">
-                <Activity className="w-3.5 h-3.5 text-blue-500" /> Bench Press
-              </span>
-              <span className="text-[10px] text-zinc-400 font-mono">CODE: BP-LAB-01</span>
-            </div>
-
-            <h1 className="text-4xl md:text-6xl font-black tracking-tight text-white leading-tight">
-              ベンチプレス<span className="text-blue-500 font-extrabold relative inline-block">研究所</span>
-            </h1>
-
-            <p className="text-base md:text-lg font-bold text-zinc-300">
-              ー ベンチプレスを極める ー
-            </p>
-
-            <p className="text-xs md:text-sm text-zinc-300 leading-relaxed font-light max-w-2xl mx-auto">
-              科学的なアプローチとSA独自の研究結果を融合させ、パフォーマンスを次の次元へと引き上げます。
-            </p>
-
-            <div className="pt-6 flex justify-center">
-              <Link
-                href="/lab/benchpress/articles"
-                className="group relative inline-flex items-center justify-center gap-2 bg-blue-900 hover:bg-blue-800 text-white font-bold py-3.5 px-8 rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-blue-900/40 border border-blue-700/50"
-              >
-                <BookOpen className="w-4 h-4" />
-                全コラム一覧を見る
-                <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <LabIntro
+        title="ベンチプレス研究所"
+        description="フォーム、バーの軌道、肩への負担、プログラムの組み方を、力学と実践の両面から考えます。"
+        image="/benchpress.jpg"
+        archiveHref="/lab/benchpress/articles"
+      />
 
 {/* ----------------- SECTION ②: まず読んでほしい基礎講義 ----------------- */}
-      <section className="py-20 bg-black border-b border-zinc-900">
+      <section id="basics" className="scroll-mt-16 py-12 sm:py-16 border-b border-zinc-700">
         <div className="max-w-6xl mx-auto px-6">
 
-          <div className="text-center space-y-3 mb-12">
-            <span className="text-[10px] font-extrabold text-blue-400 tracking-wider uppercase block">
-              FACILITY DIRECTORY
-            </span>
+          <div className="space-y-2 mb-6">
             <h2 className="text-2xl md:text-3xl font-black text-white tracking-tight">
               基本理論
             </h2>
-            <p className="text-xs text-zinc-450 max-w-xl mx-auto leading-relaxed font-light">
+            <p className="max-w-2xl text-sm leading-7 text-zinc-300">
               力学的な正解フォームの基本。
             </p>
           </div>
 
           {/* Horizontal Swipe Card Container */}
-          <div className="overflow-x-auto pb-6 scrollbar-thin scrollbar-thumb-zinc-800 scrollbar-track-zinc-950 flex gap-6 -mx-6 px-6">
-            {mustReadArticles.map((art, idx) => (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {mustReadArticles.slice(0, 3).map(art => (
               <Link
                 key={art.id}
                 href={`/lab/benchpress/${art.slug}`}
-                className="w-[280px] md:w-[350px] shrink-0 bg-zinc-950/40 border border-zinc-900 hover:border-zinc-800 rounded-xl p-4 transition-all duration-300 flex flex-col justify-between group shadow-lg hover:shadow-xl hover:bg-zinc-900/10 cursor-pointer"
+                className="site-focus min-w-0 bg-lab-panel border border-zinc-700 hover:border-zinc-500 rounded-xl p-4 transition-all duration-300 flex flex-col justify-between group shadow-lg hover:shadow-xl hover:bg-lab-hover cursor-pointer"
               >
                 <div className="space-y-4">
                   {/* Card visual header */}
-                  <div className="relative aspect-[16/10] w-full rounded-lg overflow-hidden bg-zinc-900">
+                  <div className="relative aspect-[16/10] w-full rounded-lg overflow-hidden bg-lab-inset">
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent z-10" />
                     <img
                       src={art.image}
-                      alt={art.title}
-                      className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500 opacity-80"
+                      alt=""
+                      className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500 opacity-90"
                     />
-                    <span className="absolute top-2 left-2 z-20 text-[8px] font-extrabold text-blue-400 bg-zinc-950/90 border border-zinc-900 px-2 py-0.5 rounded tracking-widest uppercase">
-                      LECTURE 0{idx + 1}
-                    </span>
                   </div>
 
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between text-[9px] font-mono text-zinc-500">
+                    <div className="flex items-center justify-between text-xs text-zinc-400">
                       <span className="uppercase tracking-widest text-blue-450 font-semibold">{art.category}</span>
                       <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {art.readTime}</span>
                     </div>
@@ -204,14 +160,14 @@ export default function BenchPressLab() {
                       {art.title}
                     </h3>
 
-                    <p className="text-xs text-zinc-400 leading-relaxed font-light line-clamp-3">
+                    <p className="text-sm text-zinc-300 leading-relaxed line-clamp-3">
                       {art.desc}
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-6 pt-3 border-t border-zinc-900 flex items-center justify-between text-[10px] font-mono text-zinc-500">
-                  <span className="bg-zinc-900 text-zinc-400 border border-zinc-850 px-2.5 py-0.5 rounded text-[8px] uppercase tracking-wider font-semibold">LEVEL: {art.level}</span>
+                <div className="mt-6 pt-3 border-t border-zinc-700 flex items-center justify-between text-[10px] font-mono text-zinc-400">
+                  <span className="bg-lab-inset text-zinc-400 border border-zinc-700 px-2.5 py-0.5 rounded text-[8px] uppercase tracking-wider font-semibold">LEVEL: {art.level}</span>
                   <span className="text-zinc-400 group-hover:text-blue-400 group-hover:translate-x-1 transition-all flex items-center gap-1 font-bold">
                     探究する <ArrowRight className="w-3.5 h-3.5" />
                   </span>
@@ -220,11 +176,15 @@ export default function BenchPressLab() {
             ))}
           </div>
 
+
+          <Link href="/lab/benchpress/articles?tab=basic" className="site-button site-button-outline site-focus mt-5">
+            基本理論をすべて見る <ArrowRight size={16} aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
 {/* ----------------- SECTION ③: 基本から順番に読む「ロードマップ」 ----------------- */}
-      <section className="py-20 bg-zinc-950/20 border-b border-zinc-900">
+      <section id="roadmap" className="scroll-mt-16 py-12 sm:py-16 bg-lab-section border-b border-zinc-700">
         <div className="max-w-6xl mx-auto px-6">
 
           <div className="text-center space-y-3 mb-16">
@@ -234,7 +194,7 @@ export default function BenchPressLab() {
             <h2 className="text-2xl md:text-3xl font-black text-white tracking-tight">
               順番に学ぶ
             </h2>
-            <p className="text-xs text-zinc-450 max-w-xl mx-auto leading-relaxed font-light">
+            <p className="text-xs text-zinc-300 max-w-xl mx-auto leading-relaxed font-light">
               バイオメカニクスに基づく10段階の習得ステップ。
             </p>
           </div>
@@ -246,10 +206,10 @@ export default function BenchPressLab() {
                 <Link
                   key={st.id}
                   href={`/lab/benchpress/${st.slug}`}
-                  className="relative w-[280px] shrink-0 bg-zinc-950 border border-zinc-900 rounded-xl p-5 hover:border-blue-900 hover:bg-zinc-900/10 hover:shadow-lg transition-all duration-300 flex flex-col justify-between group cursor-pointer"
+                  className="relative w-[280px] shrink-0 bg-lab-panel border border-zinc-700 rounded-xl p-5 hover:border-blue-900 hover:bg-lab-hover hover:shadow-lg transition-all duration-300 flex flex-col justify-between group cursor-pointer"
                 >
                   {idx < roadmapSteps.length - 1 && (
-                    <div className="hidden lg:block absolute -right-3 top-1/2 -translate-y-1/2 z-20 bg-zinc-950 rounded-full p-1 border border-zinc-900 text-zinc-650 group-hover:text-blue-400 group-hover:bg-blue-950/30 transition-colors">
+                    <div className="hidden lg:block absolute -right-3 top-1/2 -translate-y-1/2 z-20 bg-lab-panel rounded-full p-1 border border-zinc-700 text-zinc-650 group-hover:text-blue-400 group-hover:bg-blue-950/30 transition-colors">
                       <ChevronRight className="w-3.5 h-3.5" />
                     </div>
                   )}
@@ -259,7 +219,7 @@ export default function BenchPressLab() {
                       <span className="text-2xl font-black text-blue-600/80 group-hover:text-blue-400 transition-colors font-mono">
                         0{st.roadmapNumber}
                       </span>
-                      <span className="text-[8px] font-mono text-zinc-550 uppercase tracking-widest">
+                      <span className="text-[8px] font-mono text-zinc-400 uppercase tracking-widest">
                         STEP {st.roadmapNumber}
                       </span>
                     </div>
@@ -271,13 +231,13 @@ export default function BenchPressLab() {
                       <h3 className="text-sm font-bold text-white group-hover:text-blue-400 transition-colors leading-tight">
                         {st.title}
                       </h3>
-                      <p className="text-[11px] text-zinc-500 leading-relaxed font-light line-clamp-3">
+                      <p className="text-[11px] text-zinc-400 leading-relaxed font-light line-clamp-3">
                         {st.desc}
                       </p>
                     </div>
                   </div>
 
-                  <div className="mt-8 pt-3 border-t border-zinc-900 flex items-center justify-between text-[9px] font-mono text-zinc-500">
+                  <div className="mt-8 pt-3 border-t border-zinc-700 flex items-center justify-between text-[9px] font-mono text-zinc-400">
                     <span>BP-STEP-{st.slug.slice(0, 6)}</span>
                     <span className="text-zinc-400 group-hover:text-blue-400 font-bold flex items-center gap-0.5">
                       READ <ArrowRight className="w-2.5 h-2.5" />
@@ -294,7 +254,7 @@ export default function BenchPressLab() {
       </section>
 
 {/* ----------------- SECTION ④: 専門探究コラム ----------------- */}
-      <section className="py-20 bg-zinc-950/10 border-b border-zinc-900">
+      <section id="applied" className="scroll-mt-16 py-12 sm:py-16 border-b border-zinc-700">
         <div className="max-w-6xl mx-auto px-6">
 
           <div className="text-center space-y-3 mb-12">
@@ -304,7 +264,7 @@ export default function BenchPressLab() {
             <h2 className="text-2xl md:text-3xl font-black text-white tracking-tight">
               応用・探究
             </h2>
-            <p className="text-xs text-zinc-450 max-w-xl mx-auto leading-relaxed font-light">
+            <p className="text-xs text-zinc-300 max-w-xl mx-auto leading-relaxed font-light">
               ストレングスアーツ独自の視点からベンチプレスを探究する。
             </p>
           </div>
@@ -315,10 +275,10 @@ export default function BenchPressLab() {
               <Link
                 key={col.id}
                 href={`/lab/benchpress/${col.slug}`}
-                className="w-[280px] md:w-[350px] shrink-0 group cursor-pointer bg-zinc-950 border border-zinc-900 hover:border-zinc-800 rounded-xl p-6 transition-all duration-300 flex flex-col justify-between hover:shadow-xl hover:bg-zinc-900/10"
+                className="w-[280px] md:w-[350px] shrink-0 group cursor-pointer bg-lab-panel border border-zinc-700 hover:border-zinc-500 rounded-xl p-6 transition-all duration-300 flex flex-col justify-between hover:shadow-xl hover:bg-lab-hover"
               >
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between text-[9px] font-mono text-zinc-500">
+                  <div className="flex items-center justify-between text-[9px] font-mono text-zinc-400">
                     <span className="uppercase tracking-widest text-blue-450 font-semibold">{col.category}</span>
                     <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> {col.readTime}</span>
                   </div>
@@ -332,10 +292,10 @@ export default function BenchPressLab() {
                   </p>
                 </div>
 
-                <div className="mt-8 pt-4 border-t border-zinc-900 flex flex-wrap items-center justify-between gap-3 text-[10px] font-mono text-zinc-500">
+                <div className="mt-8 pt-4 border-t border-zinc-700 flex flex-wrap items-center justify-between gap-3 text-[10px] font-mono text-zinc-400">
                   <div className="flex flex-wrap gap-1">
                     {col.tags.map((tag, i) => (
-                      <span key={i} className="text-[8px] bg-zinc-900 border border-zinc-850 text-zinc-450 px-2 py-0.5 rounded font-semibold">
+                      <span key={i} className="text-[8px] bg-lab-inset border border-zinc-700 text-zinc-300 px-2 py-0.5 rounded font-semibold">
                         #{tag}
                       </span>
                     ))}
@@ -364,7 +324,7 @@ export default function BenchPressLab() {
       </section>
 
 {/* ----------------- SECTION ⑤: 障害・壁から探す ----------------- */}
-      <section className="py-20 bg-black border-b border-zinc-900">
+      <section id="questions" className="scroll-mt-16 py-12 sm:py-16 bg-lab-section border-b border-zinc-700">
         <div className="max-w-4xl mx-auto px-6">
 
           <div className="text-center space-y-3 mb-12">
@@ -374,7 +334,7 @@ export default function BenchPressLab() {
             <h2 className="text-2xl md:text-3xl font-black text-white tracking-tight">
               悩み・壁から探す
             </h2>
-            <p className="text-xs text-zinc-450 max-w-md mx-auto leading-relaxed font-light">
+            <p className="text-xs text-zinc-300 max-w-md mx-auto leading-relaxed font-light">
               現在の悩みを選択すると、コラム一覧ページにて関連する解決策を絞り込んで表示します。
             </p>
           </div>
@@ -385,10 +345,10 @@ export default function BenchPressLab() {
               <Link
                 key={obs.label}
                 href={`/lab/benchpress/articles?tab=basic&obstacle=${encodeURIComponent(obs.label)}`}
-                className="p-4 rounded-xl border border-zinc-900 bg-zinc-950 text-left flex flex-col justify-between hover:border-blue-500 hover:bg-blue-950/20 hover:shadow-xl hover:shadow-blue-500/10 text-zinc-300 transition-all duration-300 group cursor-pointer"
+                className="p-4 rounded-xl border border-zinc-700 bg-lab-panel text-left flex flex-col justify-between hover:border-blue-500 hover:bg-blue-950/20 hover:shadow-xl hover:shadow-blue-500/10 text-zinc-300 transition-all duration-300 group cursor-pointer"
               >
                 <div className="space-y-2">
-                  <span className="text-[8px] font-extrabold font-mono tracking-widest uppercase block text-zinc-550 group-hover:text-blue-400">
+                  <span className="text-[8px] font-extrabold font-mono tracking-widest uppercase block text-zinc-400 group-hover:text-blue-400">
                     OBSTACLE
                   </span>
                   <h3 className="text-xs md:text-sm font-bold leading-tight group-hover:text-white">
@@ -396,7 +356,7 @@ export default function BenchPressLab() {
                   </h3>
                 </div>
 
-                <p className="text-[10px] leading-relaxed font-light mt-4 block text-zinc-550 group-hover:text-zinc-300">
+                <p className="text-[10px] leading-relaxed font-light mt-4 block text-zinc-400 group-hover:text-zinc-300">
                   {obs.desc}
                 </p>
               </Link>
@@ -417,7 +377,7 @@ export default function BenchPressLab() {
           <div className="mt-12 text-center">
             <Link
               href="/lab/benchpress/articles"
-              className="inline-flex items-center justify-center gap-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-blue-900/50 text-zinc-300 hover:text-white font-bold py-3 px-8 rounded-full transition-all duration-300 shadow-md group"
+              className="inline-flex items-center justify-center gap-2 bg-lab-inset hover:bg-zinc-800 border border-zinc-800 hover:border-blue-900/50 text-zinc-300 hover:text-white font-bold py-3 px-8 rounded-full transition-all duration-300 shadow-md group"
             >
               <BookOpen className="w-4 h-4 text-blue-500 group-hover:scale-110 transition-transform" />
               全コラム一覧を見る
@@ -426,7 +386,7 @@ export default function BenchPressLab() {
       </section>
 
 {/* ----------------- SECTION PROGRAM: 実践プログラム ----------------- */}
-      <section className="py-20 bg-zinc-950/10 border-b border-zinc-900">
+      <section id="programs" className="scroll-mt-16 py-12 sm:py-16 border-b border-zinc-700">
         <div className="max-w-6xl mx-auto px-6">
 
           <div className="text-center space-y-3 mb-12">
@@ -436,7 +396,7 @@ export default function BenchPressLab() {
             <h2 className="text-2xl md:text-3xl font-black text-white tracking-tight">
               実践プログラム
             </h2>
-            <p className="text-xs text-zinc-450 max-w-xl mx-auto leading-relaxed font-light">
+            <p className="text-xs text-zinc-300 max-w-xl mx-auto leading-relaxed font-light">
               目的に合わせて設計された、すぐにジムで使える具体的なトレーニングプログラム。
             </p>
           </div>
@@ -446,25 +406,25 @@ export default function BenchPressLab() {
               <Link
                 key={art.id}
                 href={`/lab/benchpress/${art.slug}`}
-                className="w-[280px] md:w-[350px] shrink-0 bg-zinc-950 border border-zinc-900 hover:border-blue-900/50 rounded-xl p-4 transition-all duration-300 flex flex-col justify-between group shadow-lg hover:shadow-blue-900/10 cursor-pointer relative"
+                className="w-[280px] md:w-[350px] shrink-0 bg-lab-panel border border-zinc-700 hover:border-blue-900/50 rounded-xl p-4 transition-all duration-300 flex flex-col justify-between group shadow-lg hover:shadow-blue-900/10 cursor-pointer relative"
               >
                 <div className="absolute inset-0 bg-gradient-to-b from-blue-900/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-xl pointer-events-none" />
 
                 <div className="space-y-4 relative z-10">
-                  <div className="relative aspect-[16/10] w-full rounded-lg overflow-hidden bg-zinc-900 border border-zinc-800">
+                  <div className="relative aspect-[16/10] w-full rounded-lg overflow-hidden bg-lab-inset border border-zinc-800">
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent z-10" />
                     <img
                       src={art.image}
                       alt={art.title}
                       className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500 opacity-90"
                     />
-                    <span className="absolute top-2 left-2 z-20 text-[8px] font-extrabold text-blue-400 bg-zinc-950/90 border border-blue-900/50 px-2 py-0.5 rounded tracking-widest uppercase">
+                    <span className="absolute top-2 left-2 z-20 text-[8px] font-extrabold text-blue-400 bg-lab-overlay/90 border border-blue-900/50 px-2 py-0.5 rounded tracking-widest uppercase">
                       PROGRAM 0{idx + 1}
                     </span>
                   </div>
 
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between text-[9px] font-mono text-zinc-500">
+                    <div className="flex items-center justify-between text-[9px] font-mono text-zinc-400">
                       <span className="uppercase tracking-widest text-blue-450 font-semibold">{art.category}</span>
                       <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {art.readTime}</span>
                     </div>
@@ -479,8 +439,8 @@ export default function BenchPressLab() {
                   </div>
                 </div>
 
-                <div className="mt-6 pt-3 border-t border-zinc-900 flex items-center justify-between text-[10px] font-mono text-zinc-500 relative z-10">
-                  <span className="bg-zinc-900 text-zinc-400 border border-zinc-850 px-2.5 py-0.5 rounded text-[8px] uppercase tracking-wider font-semibold">LEVEL: {art.level}</span>
+                <div className="mt-6 pt-3 border-t border-zinc-700 flex items-center justify-between text-[10px] font-mono text-zinc-400 relative z-10">
+                  <span className="bg-lab-inset text-zinc-400 border border-zinc-700 px-2.5 py-0.5 rounded text-[8px] uppercase tracking-wider font-semibold">LEVEL: {art.level}</span>
                   <span className="text-zinc-400 group-hover:text-blue-400 group-hover:translate-x-1 transition-all flex items-center gap-1 font-bold">
                     実践する <ArrowRight className="w-3.5 h-3.5" />
                   </span>
@@ -504,7 +464,7 @@ export default function BenchPressLab() {
       </section>
 
 {/* ----------------- SECTION ⑥: 学術研究レビュー ----------------- */}
-      <section className="py-20 bg-black border-b border-zinc-900">
+      <section id="research" className="scroll-mt-16 py-12 sm:py-16 bg-lab-section border-b border-zinc-700">
         <div className="max-w-6xl mx-auto px-6">
 
           <div className="text-center space-y-3 mb-16">
@@ -514,7 +474,7 @@ export default function BenchPressLab() {
             <h2 className="text-2xl md:text-3xl font-black text-white tracking-tight">
               研究データ
             </h2>
-            <p className="text-xs text-zinc-450 max-w-xl mx-auto leading-relaxed font-light">
+            <p className="text-xs text-zinc-300 max-w-xl mx-auto leading-relaxed font-light">
               世界中の科学論文から、ベンチプレスに関する重要エビデンスを要約。
             </p>
           </div>
@@ -524,17 +484,17 @@ export default function BenchPressLab() {
             {RESEARCH_PAPERS.map((paper) => (
               <div
                 key={paper.id}
-                className="w-[280px] md:w-[350px] shrink-0 bg-zinc-950 border border-zinc-900 rounded-xl p-6 hover:shadow-xl hover:bg-zinc-900/10 hover:border-zinc-800 transition-all duration-300 flex flex-col justify-between group"
+                className="w-[280px] md:w-[350px] shrink-0 bg-lab-panel border border-zinc-700 rounded-xl p-6 hover:shadow-xl hover:bg-lab-hover hover:border-zinc-500 transition-all duration-300 flex flex-col justify-between group"
               >
                 <div className="space-y-4">
 
                   {/* Paper Header */}
-                  <div className="flex items-start justify-between border-b border-zinc-900 pb-3">
+                  <div className="flex items-start justify-between border-b border-zinc-700 pb-3">
                     <div className="space-y-1">
-                      <span className="text-[8px] font-mono text-zinc-550 bg-zinc-900 px-2 py-0.5 rounded uppercase tracking-widest border border-zinc-850">
+                      <span className="text-[8px] font-mono text-zinc-400 bg-lab-inset px-2 py-0.5 rounded uppercase tracking-widest border border-zinc-700">
                         DOI SEARCHABLE
                       </span>
-                      <h4 className="text-[10px] font-mono text-zinc-500 mt-1">
+                      <h4 className="text-[10px] font-mono text-zinc-400 mt-1">
                         {paper.journal} ({paper.year})
                       </h4>
                     </div>
@@ -549,7 +509,7 @@ export default function BenchPressLab() {
                   </h3>
 
                   {/* Findings */}
-                  <div className="p-4 rounded-lg bg-black border border-zinc-900 text-xs md:text-sm text-zinc-450 leading-relaxed font-light shadow-inner">
+                  <div className="p-4 rounded-lg bg-black border border-zinc-700 text-xs md:text-sm text-zinc-300 leading-relaxed font-light shadow-inner">
                     <span className="font-bold text-zinc-300 block mb-1 text-xs">【生体力学的知見・エビデンス】</span>
                     {paper.findings}
                   </div>
@@ -557,13 +517,13 @@ export default function BenchPressLab() {
                 </div>
 
                 {/* Paper Footer */}
-                <div className="mt-6 pt-4 border-t border-zinc-900 flex items-center justify-between text-[9px] font-mono text-zinc-500">
+                <div className="mt-6 pt-4 border-t border-zinc-700 flex items-center justify-between text-[9px] font-mono text-zinc-400">
                   <span>CITATIONS: {paper.citationCount}</span>
                   <a
                     href={`https://doi.org/${paper.doi}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-zinc-450 hover:text-blue-400 transition-colors font-bold"
+                    className="flex items-center gap-1 text-zinc-300 hover:text-blue-400 transition-colors font-bold"
                   >
                     論文ページへ飛ぶ <ExternalLink className="w-3 h-3" />
                   </a>
@@ -577,7 +537,7 @@ export default function BenchPressLab() {
       </section>
 
 {/* ----------------- SECTION ⑦: 関連研究所 (Related Portals) ----------------- */}
-      <section className="py-20 bg-zinc-950/20">
+      <section id="related" className="scroll-mt-16 py-12 sm:py-16">
         <div className="max-w-4xl mx-auto px-6">
 
           <div className="text-center space-y-3 mb-12">
@@ -587,7 +547,7 @@ export default function BenchPressLab() {
             <h2 className="text-2xl font-black text-white tracking-tight">
               関連ページ
             </h2>
-            <p className="text-xs text-zinc-550 leading-relaxed font-light">
+            <p className="text-xs text-zinc-400 leading-relaxed font-light">
               他の部位や種目に特化した専門研究ページへ進みます。
             </p>
           </div>
@@ -597,9 +557,9 @@ export default function BenchPressLab() {
               <button
                 key={lab.slug}
                 onClick={() => setActivePortal(lab.title)}
-                className={`group p-5 rounded-xl border border-zinc-900 bg-zinc-950 text-center transition-all duration-300 block shadow-md hover:shadow-xl ${lab.glowColor}`}
+                className={`group p-5 rounded-xl border border-zinc-700 bg-lab-panel text-center transition-all duration-300 block shadow-md hover:shadow-xl ${lab.glowColor}`}
               >
-                <span className="text-[8px] font-mono text-zinc-550 uppercase tracking-widest block mb-1.5">
+                <span className="text-[8px] font-mono text-zinc-400 uppercase tracking-widest block mb-1.5">
                   SA PORTAL HUB
                 </span>
                 <div className="flex items-center justify-center gap-1">
@@ -608,7 +568,7 @@ export default function BenchPressLab() {
                   </h3>
                   <Lock className="w-3.5 h-3.5 text-zinc-700" />
                 </div>
-                <p className="text-[10px] text-zinc-500 leading-relaxed font-light mt-1">
+                <p className="text-[10px] text-zinc-400 leading-relaxed font-light mt-1">
                   {lab.label}
                 </p>
               </button>
@@ -618,7 +578,7 @@ export default function BenchPressLab() {
           <div className="mt-16 text-center">
             <Link
               href="/bodymake"
-              className="text-xs font-mono font-bold text-zinc-550 hover:text-blue-400 transition-colors inline-flex items-center gap-1.5"
+              className="text-xs font-mono font-bold text-zinc-400 hover:text-blue-400 transition-colors inline-flex items-center gap-1.5"
             >
               <ChevronRight className="w-3.5 h-3.5 rotate-180" /> BACK TO BODYMAKE MAIN
             </Link>
@@ -635,7 +595,7 @@ export default function BenchPressLab() {
           onClick={() => setActivePortal(null)}
         >
           <div
-            className="w-full max-w-md bg-zinc-950 border border-zinc-900 rounded-2xl p-6 md:p-8 space-y-6 shadow-2xl relative animate-scaleUp"
+            className="w-full max-w-md bg-lab-panel border border-zinc-700 rounded-2xl p-6 md:p-8 space-y-6 shadow-2xl relative animate-scaleUp"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-2 text-blue-400 text-xs font-mono">
@@ -647,13 +607,13 @@ export default function BenchPressLab() {
               <h3 className="text-xl font-black text-white leading-tight">
                 「{activePortal}」構築中
               </h3>
-              <p className="text-xs text-zinc-450 leading-relaxed font-light">
+              <p className="text-xs text-zinc-300 leading-relaxed font-light">
                 現在、STRENGTH ARTS研究チームが最新のスポーツバイオメカニクス論文と解剖データモデルを解析し、この種目の特化研究ページ（ベンチプレス研究所と同様のインタラクティブ構成）を全力で編纂しております。
               </p>
             </div>
 
             <div className="bg-zinc-900/50 border border-zinc-850/60 rounded-xl p-4 space-y-2.5">
-              <span className="text-[9px] font-extrabold uppercase tracking-widest text-zinc-550 block">
+              <span className="text-[9px] font-extrabold uppercase tracking-widest text-zinc-400 block">
                 公開予定の専門コンテンツ例
               </span>
               <ul className="text-[11px] text-zinc-400 space-y-1.5 list-disc pl-4 font-light">
@@ -666,7 +626,7 @@ export default function BenchPressLab() {
             <div className="flex gap-3 pt-2">
               <button
                 onClick={() => setActivePortal(null)}
-                className="w-full py-3 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 hover:text-white font-bold text-xs rounded-xl transition-all border border-zinc-850"
+                className="w-full py-3 bg-lab-inset hover:bg-zinc-800 text-zinc-200 hover:text-white font-bold text-xs rounded-xl transition-all border border-zinc-700"
               >
                 ライブラリに戻る
               </button>
@@ -675,7 +635,7 @@ export default function BenchPressLab() {
             {/* Absolute close button */}
             <button
               onClick={() => setActivePortal(null)}
-              className="absolute top-4 right-4 p-1.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white transition-colors"
+              className="absolute top-4 right-4 p-1.5 rounded-full bg-lab-inset hover:bg-zinc-800 text-zinc-400 hover:text-white transition-colors"
             >
               <X className="w-4 h-4" />
             </button>

@@ -37,7 +37,7 @@ export default function MobileMenu({
         aria-label={open ? 'メニューを閉じる' : 'メニューを開く'}
         aria-expanded={open}
         aria-controls="mobile-navigation"
-        className="site-focus inline-flex h-11 w-11 items-center justify-center rounded-full border border-zinc-700"
+        className="site-focus inline-flex h-11 w-11 items-center justify-center rounded-full border border-stone-300"
       >
         {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
       </button>
@@ -46,28 +46,28 @@ export default function MobileMenu({
         id="mobile-navigation"
         hidden={!open}
         aria-label="モバイルナビゲーション"
-        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-y border-zinc-800 bg-[#111111]"
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-y border-stone-200 bg-[#faf8f3]"
       >
         <div className="site-container space-y-5 py-6">
           <ul className="grid grid-cols-2 gap-2">
             {mainLinks.map(({ href, label }) => (
               <li key={href}>
-                <Link href={href} onClick={close} className="site-panel site-focus block px-3 py-3 text-sm font-semibold hover:border-zinc-500">
+                <Link href={href} onClick={close} className="site-panel site-focus block px-3 py-3 text-sm font-semibold hover:border-stone-500">
                   {label}
                 </Link>
               </li>
             ))}
           </ul>
-          <ul className="grid grid-cols-2 gap-2 border-t border-zinc-800 pt-4">
+          <ul className="grid grid-cols-2 gap-2 border-t border-stone-200 pt-4">
             {resourceLinks.map(({ href, label }) => (
               <li key={href}>
-                <Link href={href} onClick={close} className="site-focus block rounded-sm p-2 text-sm leading-6 text-zinc-300 hover:text-white">
+                <Link href={href} onClick={close} className="site-focus block rounded-sm p-2 text-sm leading-6 text-stone-700 hover:text-red-800">
                   {label}
                 </Link>
               </li>
             ))}
           </ul>
-          <div className="flex flex-wrap items-center gap-3 border-t border-zinc-800 pt-4">
+          <div className="flex flex-wrap items-center gap-3 border-t border-stone-200 pt-4">
             {isLoggedIn ? (
               <>
                 <Link href="/dashboard" onClick={close} className="site-button site-button-outline site-focus">ダッシュボード</Link>
