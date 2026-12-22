@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, BookOpen, GraduationCap, Microscope, Smartphone, Activity } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen, GraduationCap, Microscope, Activity } from 'lucide-react';
 import { mobileApps } from '@/data/site-navigation';
 
 export const metadata: Metadata = {
@@ -40,9 +41,9 @@ const resources = [
 export default function ProjectPage() {
   return (
     <main className="site-paper">
-      <section className="site-photo-hero relative overflow-hidden border-b border-zinc-800 py-16 sm:py-24">
+      <section className="site-steel relative overflow-hidden border-b border-steel-line py-16 sm:py-24">
         <div className="hero-background absolute inset-0 bg-[url('/project.png')] bg-cover bg-center opacity-35" aria-hidden="true" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#111111] via-[#111111]/90 to-[#111111]/40" aria-hidden="true" />
+        <div className="site-steel-photo-shade absolute inset-0" aria-hidden="true" />
 
         <div className="hero-copy site-container relative">
           <h1 className="site-title">プロダクト</h1>
@@ -56,23 +57,25 @@ export default function ProjectPage() {
         </div>
       </section>
 
-      <section id="mobile-apps" aria-labelledby="mobile-apps-title" className="site-section site-container scroll-mt-16">
-        <h2 id="mobile-apps-title" className="site-heading">スマホアプリ</h2>
-        <div className="mt-7 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {mobileApps.map(({ href, label, description }) => (
-            <Link key={href} href={href} className="scroll-enter site-panel site-focus group flex flex-col p-6 transition-colors hover:border-red-400/60">
-              <Smartphone size={22} className="text-red-800" aria-hidden="true" />
-              <h3 className="mt-4 text-xl font-semibold">{label}</h3>
-              <p className="mb-5 mt-3 text-sm leading-7 text-stone-700">{description}</p>
-              <span className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-red-800">
-                アプリの詳細 <ArrowRight size={16} className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1" aria-hidden="true" />
-              </span>
-            </Link>
-          ))}
+      <section id="mobile-apps" aria-labelledby="mobile-apps-title" className="site-steel site-section scroll-mt-16">
+        <div className="site-container">
+          <h2 id="mobile-apps-title" className="site-heading">スマホアプリ</h2>
+          <div className="mt-7 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {mobileApps.map(({ href, label, description, iconSrc }) => (
+              <Link key={href} href={href} className="scroll-enter site-panel site-focus group flex flex-col p-6 transition-colors hover:border-steel-accent">
+                <Image src={iconSrc} alt="" width={48} height={48} className="h-12 w-12 rounded-xl" />
+                <h3 className="mt-4 text-xl font-semibold">{label}</h3>
+                <p className="mb-5 mt-3 text-sm leading-7 text-slate-300">{description}</p>
+                <span className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-steel-accent">
+                  アプリの詳細 <ArrowRight size={16} className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1" aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section id="web-resources" aria-labelledby="web-resources-title" className="site-section scroll-mt-16 border-t border-paper-line bg-paper-muted">
+      <section id="web-resources" aria-labelledby="web-resources-title" className="site-paper-blue site-section scroll-mt-16 border-t border-paper-line bg-paper-muted">
         <div className="site-container">
           <h2 id="web-resources-title" className="site-heading">ウェブ・学習コンテンツ</h2>
           <div className="mt-7 grid gap-4 md:grid-cols-2">
@@ -82,20 +85,20 @@ export default function ProjectPage() {
                 href={href}
                 target={external ? '_blank' : undefined}
                 rel={external ? 'noopener noreferrer' : undefined}
-                className="scroll-enter site-panel site-focus group flex items-start gap-4 p-6 transition-colors hover:border-red-400/60"
+                className="scroll-enter site-panel site-focus group flex items-start gap-4 p-6 transition-colors hover:border-steel-blue"
               >
-                <Icon size={20} className="mt-1 shrink-0 text-red-800" aria-hidden="true" />
+                <Icon size={20} className="mt-1 shrink-0 text-steel-blue" aria-hidden="true" />
                 <div className="flex-1">
                   <h3 className="text-lg font-semibold">{title}</h3>
                   <p className="mt-2 text-sm leading-7 text-stone-700">{description}</p>
                 </div>
                 {external ? (
                   <>
-                    <ArrowUpRight size={18} className="mt-1 shrink-0 text-red-800" aria-hidden="true" />
+                    <ArrowUpRight size={18} className="mt-1 shrink-0 text-steel-blue" aria-hidden="true" />
                     <span className="sr-only">新しいタブで開く</span>
                   </>
                 ) : (
-                  <ArrowRight size={18} className="mt-1 shrink-0 text-red-800" aria-hidden="true" />
+                  <ArrowRight size={18} className="mt-1 shrink-0 text-steel-blue" aria-hidden="true" />
                 )}
               </Link>
             ))}

@@ -70,7 +70,7 @@ export default function MobileMenu({
           </ul>
           <div className="flex flex-wrap items-center gap-3 border-t border-paper-line pt-4">
             {webMembershipsPaused ? (
-              <Link href="/project#mobile-apps" onClick={close} className="site-button site-button-primary site-focus">アプリを見る</Link>
+              <Link href="/project#mobile-apps" onClick={close} className="site-paper-blue site-button site-button-outline site-focus">アプリを見る</Link>
             ) : isLoggedIn ? (
               <>
                 <Link href="/dashboard" onClick={close} className="site-button site-button-outline site-focus">ダッシュボード</Link>
