@@ -13,7 +13,7 @@ export default function Home() {
   return (
     <main className="site-paper">
       <section className="site-steel relative isolate flex overflow-hidden border-b border-steel-line py-20 sm:min-h-[610px] sm:items-center sm:py-28">
-        <div className="hero-background absolute inset-0 bg-[url('/athlete.jpg')] bg-cover bg-[position:54%_center] opacity-[0.85] saturate-50 md:left-[24%]" aria-hidden="true" />
+        <div className="hero-background site-steel-home-photo absolute inset-0 bg-[url('/athlete.jpg')] bg-cover bg-[position:54%_center] opacity-[0.85] saturate-50 md:left-[24%]" aria-hidden="true" />
         <div className="site-steel-photo-shade absolute inset-0" aria-hidden="true" />
 
         <div className="hero-copy site-container relative">

@@ -158,6 +158,12 @@ body {
     }
   }
 
+  @screen md {
+    .site-steel-home-photo {
+      mask-image: linear-gradient(to right, transparent, black 24%);
+    }
+  }
+
   .site-steel-halo {
     background-image: radial-gradient(ellipse at 78% 6%, rgb(41 79 123 / 0.32), transparent 64%);
   }
