@@ -4,8 +4,10 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { headers } from 'next/headers'
 import { createClient } from '@/utils/supabase/server'
+import { webMembershipsPaused } from '@/data/web-memberships'
 
 export async function login(formData: FormData) {
+  if (webMembershipsPaused) redirect('/login')
   const supabase = createClient()
 
   // type-casting here for convenience
@@ -26,6 +28,7 @@ export async function login(formData: FormData) {
 }
 
 export async function signup(formData: FormData) {
+  if (webMembershipsPaused) redirect('/login')
   const supabase = createClient()
 
   const email = formData.get('email') as string
@@ -45,6 +48,7 @@ export async function signup(formData: FormData) {
 }
 
 export async function signInWithGoogle() {
+  if (webMembershipsPaused) redirect('/login')
   const supabase = createClient()
   
   const headersList = headers()

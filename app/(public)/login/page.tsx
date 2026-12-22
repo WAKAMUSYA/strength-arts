@@ -1,12 +1,30 @@
 import Link from 'next/link'
 import { login, signInWithGoogle } from './actions'
 import { ChevronRight } from 'lucide-react'
+import { membershipSupportHref, webMembershipsPaused } from '@/data/web-memberships'
 
 export default function LoginPage({
   searchParams,
 }: {
   searchParams: { message: string }
 }) {
+  if (webMembershipsPaused) {
+    return (
+      <main className="site-paper min-h-[50vh]">
+        <section className="site-section site-container">
+          <h1 className="site-heading">ウェブ会員サービスは休止中です</h1>
+          <p className="mt-5 max-w-xl leading-8 text-stone-700">
+            サイトへのログインと新規登録、月額プランの新規受付を停止しています。アプリは引き続きApp Storeからご利用いただけます。
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href="/project#mobile-apps" className="site-button site-button-primary site-focus">アプリ一覧を見る</Link>
+            <a href={membershipSupportHref} className="site-button site-button-outline site-focus">既存契約・請求のお問い合わせ</a>
+          </div>
+        </section>
+      </main>
+    )
+  }
+
   return (
     <div className="min-h-[90vh] bg-zinc-950 flex flex-col items-center justify-center py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
       {/* Background effects */}

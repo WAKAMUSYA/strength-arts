@@ -1,12 +1,16 @@
 import Link from 'next/link'
+import { redirect } from 'next/navigation'
 import { signup, signInWithGoogle } from '../login/actions'
 import { Shield, ChevronRight } from 'lucide-react'
+import { webMembershipsPaused } from '@/data/web-memberships'
 
 export default function SignupPage({
   searchParams,
 }: {
   searchParams: { message: string }
 }) {
+  if (webMembershipsPaused) redirect('/login')
+
   return (
     <div className="min-h-screen bg-black flex flex-col items-center py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden selection:bg-blue-900 selection:text-white">
       {/* Background ambient effects */}

@@ -1,7 +1,16 @@
-import { type NextRequest } from 'next/server'
+import { NextResponse, type NextRequest } from 'next/server'
+import { webMembershipsPaused } from '@/data/web-memberships'
 import { updateSession } from '@/utils/supabase/middleware'
 
 export async function middleware(request: NextRequest) {
+  if (webMembershipsPaused) {
+    const { pathname } = request.nextUrl
+    if (pathname === '/dashboard' || pathname.startsWith('/dashboard/')) {
+      return NextResponse.redirect(new URL('/login', request.url), 303)
+    }
+    return NextResponse.next()
+  }
+
   return await updateSession(request)
 }
 

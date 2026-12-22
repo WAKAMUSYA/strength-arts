@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { mainLinks, mobileApps, resourceLinks } from '@/data/site-navigation';
 import SiteWordmark from './SiteWordmark';
+import { membershipSupportHref, webMembershipsPaused } from '@/data/web-memberships';
 
 const groups = [
   { title: 'サイト案内', links: mainLinks },
@@ -38,10 +39,15 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="border-t border-paper-line py-5">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-paper-line py-5">
           <p className="text-xs leading-6 text-stone-600">
             &copy; {new Date().getFullYear()} STRENGTH ARTS
           </p>
+          {webMembershipsPaused && (
+            <a href={membershipSupportHref} className="site-focus rounded-sm text-xs leading-6 text-stone-700 underline-offset-4 hover:underline">
+              会員・請求のお問い合わせ
+            </a>
+          )}
         </div>
       </div>
     </footer>
