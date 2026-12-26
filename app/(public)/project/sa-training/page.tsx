@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react'
 import { saTraining } from '@/data/site-navigation'
 import { getPublishedTrainingNotes } from '@/utils/sa-training-notes'
+import ScreenshotGallery from './ScreenshotGallery'
 
 const siteOrigin = 'https://www.strength-arts.com'
 const pageURL = `${siteOrigin}${saTraining.href}`
@@ -126,7 +127,7 @@ export default function SATrainingProjectPage() {
       </section>
 
       <section className="site-section site-container">
-        <div className="grid items-center gap-9 md:grid-cols-[1fr_280px] lg:gap-20">
+        <div className="grid items-center gap-9 md:grid-cols-[minmax(0,1fr)_minmax(17rem,20rem)] lg:gap-20">
           <div>
             <h2 className="site-heading text-white">前回が分かると、<br className="sm:hidden" />今日が決まる。</h2>
             <dl className="mt-7 divide-y divide-steel-line border-y border-steel-line">
@@ -139,16 +140,7 @@ export default function SATrainingProjectPage() {
             </dl>
           </div>
 
-          <figure className="mx-auto w-full max-w-[240px]">
-            <Image
-              src="/sa-training/progress.png"
-              alt="種目別履歴に表示されたベンチプレスの自己ベストと、総重量の推移グラフ"
-              width={720}
-              height={1566}
-              sizes="240px"
-              className="h-auto w-full rounded-2xl border border-steel-line"
-            />
-          </figure>
+          <ScreenshotGallery />
         </div>
       </section>
 
