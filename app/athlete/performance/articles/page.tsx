@@ -3,210 +3,329 @@
 import React, { useState, useEffect, useMemo, Suspense } from 'react'
 import Link from 'next/link'
 import { useSearchParams, useRouter } from 'next/navigation'
-import { Clock, ChevronLeft, ArrowRight, Filter, BookOpen, Layers, Activity } from 'lucide-react'
+import {
+  ArrowLeft,
+  ArrowRight,
+  Clock,
+  BookOpen,
+  Layers,
+  Activity,
+  Search,
+  X,
+  FileText,
+} from 'lucide-react'
 import { PERFORMANCE_ARTICLES } from '@/data/performanceArticles'
+
+type TabType = 'basic' | 'applied' | 'program'
+
+const GOALS = [
+  '足を速くしたい',
+  'ジャンプ力を上げたい',
+  '切り返しを速くしたい',
+  '当たり負けしない身体',
+  '柔軟性を高めたい',
+] as const
+
+function parseTab(value: string | null): TabType {
+  if (value === 'applied') return 'applied'
+  if (value === 'program') return 'program'
+  return 'basic'
+}
 
 function ArticlesList() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const goal = searchParams.get('goal')
+  const goalParam = searchParams.get('goal')
 
-  const getInitialTab = () => {
-    const tab = searchParams.get('tab')
-    if (tab === 'applied' || tab === 'program') return tab
-    return 'basic'
-  }
-  
-  const [activeTab, setActiveTab] = useState<'basic' | 'applied' | 'program'>(getInitialTab())
+  const [activeTab, setActiveTab] = useState<TabType>(parseTab(searchParams.get('tab')))
+  const [selectedGoal, setSelectedGoal] = useState<string | null>(goalParam)
+  const [query, setQuery] = useState('')
 
   useEffect(() => {
-    const tabParam = searchParams.get('tab')
-    if (tabParam === 'applied') {
-      setActiveTab('applied')
-    } else if (tabParam === 'program') {
-      setActiveTab('program')
-    } else if (tabParam === 'basic') {
-      setActiveTab('basic')
-    }
+    setActiveTab(parseTab(searchParams.get('tab')))
+    setSelectedGoal(searchParams.get('goal'))
   }, [searchParams])
 
-  const handleTabChange = (tab: 'basic' | 'applied' | 'program') => {
+  const handleTabChange = (tab: TabType) => {
     setActiveTab(tab)
     const newParams = new URLSearchParams(searchParams.toString())
     newParams.set('tab', tab)
-    router.replace("?" + newParams.toString(), { scroll: false })
+    router.replace(`?${newParams.toString()}`, { scroll: false })
   }
 
-  const filteredArticles = useMemo(() => {
-    let articles = [...PERFORMANCE_ARTICLES]
+  const handleGoalChange = (goal: string | null) => {
+    setSelectedGoal(goal)
+    const newParams = new URLSearchParams(searchParams.toString())
     if (goal) {
-      if (goal === '足を速くしたい') {
-        articles = articles.filter(a => a.type === 'sprint' || a.type === 'power')
-      } else if (goal === 'ジャンプ力を上げたい') {
-        articles = articles.filter(a => a.type === 'jump' || a.type === 'power' || a.type === 'strength')
-      } else if (goal === '切り返しを速くしたい') {
-        articles = articles.filter(a => a.type === 'agility' || a.type === 'balance')
-      } else if (goal === '当たり負けしない身体') {
-        articles = articles.filter(a => a.type === 'strength' || a.type === 'balance')
-      } else if (goal === '柔軟性を高めたい') {
-        articles = articles.filter(a => a.type === 'flexibility')
-      }
+      newParams.set('goal', goal)
+    } else {
+      newParams.delete('goal')
+    }
+    router.replace(`?${newParams.toString()}`, { scroll: false })
+  }
+
+  const goalFiltered = useMemo(() => {
+    let articles = [...PERFORMANCE_ARTICLES]
+    if (selectedGoal === '足を速くしたい') {
+      articles = articles.filter((a) => a.type === 'sprint' || a.type === 'power')
+    } else if (selectedGoal === 'ジャンプ力を上げたい') {
+      articles = articles.filter(
+        (a) => a.type === 'jump' || a.type === 'power' || a.type === 'strength',
+      )
+    } else if (selectedGoal === '切り返しを速くしたい') {
+      articles = articles.filter((a) => a.type === 'agility' || a.type === 'balance')
+    } else if (selectedGoal === '当たり負けしない身体') {
+      articles = articles.filter((a) => a.type === 'strength' || a.type === 'balance')
+    } else if (selectedGoal === '柔軟性を高めたい') {
+      articles = articles.filter((a) => a.type === 'flexibility')
     }
     return articles
-  }, [goal])
+  }, [selectedGoal])
+
+  const counts = useMemo(
+    () => ({
+      basic: goalFiltered.filter((a) => a.level === 'BASIC').length,
+      applied: goalFiltered.filter(
+        (a) => a.level === 'ADVANCED' || a.level === 'INTERMEDIATE',
+      ).length,
+      program: goalFiltered.filter((a) => a.level === 'PROGRAM').length,
+    }),
+    [goalFiltered],
+  )
 
   const currentTabArticles = useMemo(() => {
-    if (activeTab === 'basic') {
-      return filteredArticles.filter(a => a.level === 'BASIC')
-    } else if (activeTab === 'applied') {
-      return filteredArticles.filter(a => a.level === 'ADVANCED' || a.level === 'INTERMEDIATE')
-    } else {
-      return filteredArticles.filter(a => a.level === 'PROGRAM')
-    }
-  }, [activeTab, filteredArticles])
+    const q = query.trim().toLowerCase()
+    const byTab =
+      activeTab === 'basic'
+        ? goalFiltered.filter((a) => a.level === 'BASIC')
+        : activeTab === 'applied'
+          ? goalFiltered.filter(
+              (a) => a.level === 'ADVANCED' || a.level === 'INTERMEDIATE',
+            )
+          : goalFiltered.filter((a) => a.level === 'PROGRAM')
+
+    if (!q) return byTab
+    return byTab.filter((a) =>
+      [a.title, a.desc, a.category].join(' ').toLowerCase().includes(q),
+    )
+  }, [activeTab, goalFiltered, query])
+
+  const tabs: { id: TabType; label: string; count: number; icon: React.ReactNode }[] = [
+    { id: 'basic', label: '基本理論', count: counts.basic, icon: <BookOpen size={16} aria-hidden="true" /> },
+    { id: 'applied', label: '応用・探究', count: counts.applied, icon: <Layers size={16} aria-hidden="true" /> },
+    { id: 'program', label: '実践プログラム', count: counts.program, icon: <Activity size={16} aria-hidden="true" /> },
+  ]
 
   return (
-    <main className="min-h-screen bg-black text-white selection:bg-cyan-900 selection:text-white pb-32">
-      <section className="relative pt-32 pb-12 border-b border-zinc-900 bg-zinc-950">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-cyan-950/20 via-black to-black" />
-        <div className="max-w-5xl mx-auto px-6 relative z-10">
-          <div className="flex items-center gap-2 text-[10px] font-mono text-zinc-500 mb-8">
-            <Link href="/athlete" className="hover:text-cyan-400 transition-colors">ATHLETE</Link>
-            <span>/</span>
-            <Link href="/athlete/performance" className="hover:text-cyan-400 transition-colors">PERFORMANCE LAB</Link>
-            <span>/</span>
-            <span className="text-cyan-500 font-semibold">ALL ARTICLES</span>
-          </div>
-          <h1 className="text-3xl md:text-5xl font-black tracking-tight text-white mb-4">
-            研究コラム一覧
-          </h1>
-          {goal && (
-            <div className="inline-flex items-center gap-2 bg-cyan-950/40 border border-cyan-900/50 px-4 py-2 rounded-lg text-cyan-400 text-xs font-bold">
-              <Filter className="w-4 h-4" />
-              目的別フィルター: {goal}
-            </div>
+    <div className="site-container py-6 sm:py-10">
+      <div
+        role="tablist"
+        aria-label="コラムカテゴリ"
+        className="grid grid-cols-3 gap-1.5 rounded-2xl border border-paper-line bg-paper-panel p-1.5"
+      >
+        {tabs.map((tab) => {
+          const isActive = activeTab === tab.id
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => handleTabChange(tab.id)}
+              className={`site-focus flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl px-2 py-2 text-center text-xs font-semibold transition-colors sm:flex-row sm:gap-2 sm:px-4 sm:text-sm ${
+                isActive
+                  ? 'bg-steel-blue text-white shadow-sm'
+                  : 'text-stone-700 hover:bg-paper-muted hover:text-stone-900'
+              }`}
+            >
+              <span className="hidden sm:inline-flex">{tab.icon}</span>
+              <span className="leading-tight">{tab.label}</span>
+              <span
+                className={`rounded-full px-1.5 py-0.5 text-[11px] font-bold leading-none ${
+                  isActive ? 'bg-white/20 text-white' : 'bg-paper-muted text-stone-600'
+                }`}
+              >
+                {tab.count}
+              </span>
+            </button>
+          )
+        })}
+      </div>
+
+      <div className="mt-4 space-y-4">
+        <div className="relative">
+          <Search
+            size={18}
+            aria-hidden="true"
+            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-500"
+          />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="キーワードで絞り込む（例：スプリント、ジャンプ、アジリティ）"
+            aria-label="コラムをキーワード検索"
+            className="site-focus min-h-12 w-full rounded-xl border border-paper-line bg-paper-panel pl-10 pr-10 text-sm text-stone-900 placeholder:text-stone-500 sm:text-base"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery('')}
+              aria-label="検索をクリア"
+              className="site-focus absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-stone-500 hover:bg-paper-muted hover:text-stone-900"
+            >
+              <X size={16} />
+            </button>
           )}
         </div>
-      </section>
 
-      <section className="max-w-5xl mx-auto px-6 py-12">
-        {/* 🚀 TAB TRIGGER CONTROLS */}
-        <div className="flex justify-center mb-12">
-          <div className="grid grid-cols-3 gap-1 bg-zinc-950 p-1.5 rounded-2xl border border-zinc-900 shadow-inner w-full max-w-2xl">
+        <div>
+          <p className="mb-2 text-xs font-semibold text-stone-600">目的から絞り込む</p>
+          <div className="flex flex-wrap gap-2">
             <button
-              onClick={() => handleTabChange('basic')}
-              className={`flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 py-2 sm:py-3.5 px-1 sm:px-3 rounded-xl font-bold text-[10px] sm:text-xs transition-all duration-300 cursor-pointer ${
-                activeTab === 'basic'
-                  ? 'bg-gradient-to-r from-cyan-950/60 to-cyan-900/40 border border-cyan-800/40 text-white shadow-md'
-                  : 'text-zinc-550 hover:text-zinc-300'
+              type="button"
+              onClick={() => handleGoalChange(null)}
+              className={`site-focus min-h-10 rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
+                selectedGoal === null
+                  ? 'border-steel-blue bg-steel-blue text-white'
+                  : 'border-paper-line bg-paper-panel text-stone-700 hover:border-steel-blue hover:text-stone-900'
               }`}
             >
-              <BookOpen className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${activeTab === 'basic' ? 'text-cyan-400' : 'text-zinc-600'}`} />
-              <span>基本理論</span>
+              すべて
             </button>
-            <button
-              onClick={() => handleTabChange('applied')}
-              className={`flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 py-2 sm:py-3.5 px-1 sm:px-3 rounded-xl font-bold text-[10px] sm:text-xs transition-all duration-300 cursor-pointer ${
-                activeTab === 'applied'
-                  ? 'bg-gradient-to-r from-cyan-950/60 to-cyan-900/40 border border-cyan-800/40 text-white shadow-md'
-                  : 'text-zinc-550 hover:text-zinc-300'
-              }`}
-            >
-              <Layers className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${activeTab === 'applied' ? 'text-cyan-400' : 'text-zinc-600'}`} />
-              <span>応用・探究</span>
-            </button>
-            <button
-              onClick={() => handleTabChange('program')}
-              className={`flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 py-2 sm:py-3.5 px-1 sm:px-3 rounded-xl font-bold text-[10px] sm:text-xs transition-all duration-300 cursor-pointer ${
-                activeTab === 'program'
-                  ? 'bg-gradient-to-r from-cyan-950/60 to-cyan-900/40 border border-cyan-800/40 text-white shadow-md'
-                  : 'text-zinc-550 hover:text-zinc-300'
-              }`}
-            >
-              <Activity className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${activeTab === 'program' ? 'text-cyan-400' : 'text-zinc-600'}`} />
-              <span>実践プログラム</span>
-            </button>
+            {GOALS.map((g) => {
+              const isActive = selectedGoal === g
+              return (
+                <button
+                  key={g}
+                  type="button"
+                  onClick={() => handleGoalChange(isActive ? null : g)}
+                  className={`site-focus min-h-10 rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
+                    isActive
+                      ? 'border-steel-blue bg-steel-blue text-white'
+                      : 'border-paper-line bg-paper-panel text-stone-700 hover:border-steel-blue hover:text-stone-900'
+                  }`}
+                >
+                  {g}
+                </button>
+              )
+            })}
           </div>
         </div>
+      </div>
 
-        {/* ARTICLES GRID */}
-        {currentTabArticles.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 animate-fadeIn">
-            {currentTabArticles.map((art) => (
-              <Link
-                key={art.id}
-                href={`/athlete/performance/${art.slug}`}
-                className="group relative bg-zinc-950/60 border border-zinc-900 hover:border-cyan-900/60 rounded-2xl overflow-hidden transition-all duration-500 shadow-lg hover:shadow-cyan-900/20 flex flex-col h-full"
-              >
-                <div className="relative h-48 w-full overflow-hidden bg-zinc-900">
-                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent z-10" />
-                  <img
-                    src={art.image}
-                    alt={art.title}
-                    className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700 opacity-60 group-hover:opacity-80"
-                  />
-                  <span className="absolute top-4 left-4 z-20 text-[9px] font-extrabold text-cyan-300 bg-cyan-950/80 border border-cyan-800/50 px-2.5 py-1 rounded tracking-widest uppercase shadow-sm">
-                    {art.category}
-                  </span>
-                </div>
-                <div className="p-6 flex flex-col flex-grow justify-between bg-gradient-to-b from-zinc-950 to-zinc-950/80">
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500">
-                      <span className="bg-zinc-900 text-zinc-400 border border-zinc-850 px-2 py-0.5 rounded uppercase font-semibold">
-                        LEVEL: {art.level}
-                      </span>
-                      <span className="flex items-center gap-1.5 bg-zinc-900 px-2 py-0.5 rounded border border-zinc-850 text-zinc-400">
-                        <Clock className="w-3 h-3" /> {art.readTime}
-                      </span>
-                    </div>
-                    <h3 className="text-lg md:text-xl font-bold text-white group-hover:text-cyan-400 transition-colors leading-snug">
-                      {art.title}
-                    </h3>
-                    <div className="p-4 rounded-xl bg-zinc-900/50 border border-zinc-800/50">
-                      <span className="text-[10px] font-bold text-cyan-500 block mb-1">【研究テーマ】</span>
-                      <p className="text-xs text-zinc-300 leading-relaxed font-medium">
-                        {art.theme?.question || art.desc}
-                      </p>
-                    </div>
-                    <p className="text-xs text-zinc-400 leading-relaxed font-light line-clamp-2">
-                      {art.desc}
-                    </p>
-                  </div>
-                  <div className="mt-8 pt-4 border-t border-zinc-900/80 flex items-center justify-end text-[10px] font-mono text-zinc-500">
-                    <span className="text-cyan-500 font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                      講読する <ArrowRight className="w-4 h-4" />
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        ) : (
-          <div className="text-center py-20 bg-zinc-950/50 rounded-2xl border border-zinc-900 animate-fadeIn">
-            <Activity className="w-8 h-8 text-zinc-700 mx-auto mb-4" />
-            <h3 className="text-lg font-bold text-zinc-400 mb-2">準備中</h3>
-            <p className="text-sm text-zinc-500">このセクションの記事は現在作成中です。</p>
-          </div>
+      <div className="mt-6 mb-4 flex items-center justify-between border-b border-paper-line pb-3 text-sm text-stone-700">
+        <p className="font-medium">
+          <span className="font-bold text-stone-900">{currentTabArticles.length}</span> 件のコラム
+        </p>
+        {(selectedGoal || query) && (
+          <button
+            type="button"
+            onClick={() => {
+              setQuery('')
+              if (selectedGoal) handleGoalChange(null)
+            }}
+            className="site-focus text-xs font-semibold text-steel-blue hover:underline"
+          >
+            条件をリセット
+          </button>
         )}
-      </section>
+      </div>
 
-      <section className="max-w-5xl mx-auto px-6 mt-12 text-center border-t border-zinc-900 pt-12">
-        <Link 
-          href="/athlete/performance" 
-          className="inline-flex items-center justify-center gap-2 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white font-bold py-3.5 px-8 rounded-full transition-all duration-300 shadow-md group"
-        >
-          <ChevronLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-          研究所トップへ戻る
-        </Link>
-      </section>
-    </main>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {currentTabArticles.map((art) => (
+          <Link
+            key={art.id}
+            href={`/athlete/performance/${art.slug}`}
+            className="site-panel site-focus group flex flex-col justify-between p-5 transition-colors hover:border-steel-blue"
+          >
+            <div>
+              <div className="flex items-center justify-between gap-2 text-xs text-stone-600">
+                <span className="truncate font-semibold text-steel-blue">{art.category}</span>
+                <span className="inline-flex shrink-0 items-center gap-1">
+                  <Clock size={13} aria-hidden="true" />
+                  {art.readTime}
+                </span>
+              </div>
+              <h2 className="mt-2.5 text-base font-bold leading-snug text-stone-900 group-hover:text-steel-blue sm:text-lg">
+                {art.title}
+              </h2>
+              <p className="mt-2 line-clamp-2 text-sm leading-6 text-stone-700">{art.desc}</p>
+            </div>
+            <div className="mt-4 flex items-center justify-between border-t border-paper-line pt-3 text-xs font-semibold">
+              <span className="rounded-md bg-paper-muted px-2 py-0.5 text-stone-700">
+                {art.level}
+              </span>
+              <span className="inline-flex items-center gap-1 text-steel-blue">
+                読む
+                <ArrowRight
+                  size={14}
+                  aria-hidden="true"
+                  className="transition-transform group-hover:translate-x-0.5"
+                />
+              </span>
+            </div>
+          </Link>
+        ))}
+      </div>
+
+      {currentTabArticles.length === 0 && (
+        <div className="site-panel px-6 py-14 text-center">
+          <FileText size={36} className="mx-auto text-stone-400" aria-hidden="true" />
+          <p className="mt-3 text-base font-semibold text-stone-900">
+            条件に一致するコラムが見つかりませんでした
+          </p>
+          <p className="mt-1 text-sm text-stone-600">
+            別のタブや目的フィルターでお試しください。
+          </p>
+        </div>
+      )}
+    </div>
   )
 }
 
-export default function ArticlesPage() {
+export default function PerformanceArticlesPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-black text-white flex items-center justify-center">Loading...</div>}>
-      <ArticlesList />
-    </Suspense>
+    <main className="site-paper site-paper-blue min-h-screen pb-20">
+      <nav
+        aria-label="パンくずナビゲーション"
+        className="sticky top-14 z-30 border-b border-paper-line bg-paper-base/95 backdrop-blur-md"
+      >
+        <div className="site-container flex h-12 items-center justify-between gap-4">
+          <Link
+            href="/athlete/performance"
+            className="site-focus inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-stone-700 hover:text-steel-blue"
+          >
+            <ArrowLeft size={16} aria-hidden="true" />
+            アスリート能力研究所
+          </Link>
+          <span className="text-xs font-semibold text-stone-600">
+            全 {PERFORMANCE_ARTICLES.length} 本
+          </span>
+        </div>
+      </nav>
+
+      <header className="border-b border-paper-line bg-paper-panel/70">
+        <div className="site-container py-8 sm:py-10">
+          <p className="site-kicker">PERFORMANCE ARCHIVE</p>
+          <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-stone-900 sm:text-4xl">
+            アスリート能力研究所 コラム一覧
+          </h1>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-stone-700 sm:text-base">
+            基本理論・応用コラム・実践プログラムを目的やキーワード別に探せます。
+          </p>
+        </div>
+      </header>
+
+      <Suspense
+        fallback={
+          <div className="site-container py-16 text-center text-sm text-stone-600">
+            コラム一覧を読み込んでいます...
+          </div>
+        }
+      >
+        <ArticlesList />
+      </Suspense>
+    </main>
   )
 }
