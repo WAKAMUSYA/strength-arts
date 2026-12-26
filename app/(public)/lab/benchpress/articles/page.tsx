@@ -1,46 +1,60 @@
 'use client'
 
-import React, { useState, useEffect, Suspense } from 'react'
+import React, { useState, useEffect, useMemo, Suspense } from 'react'
 import Link from 'next/link'
 import { useSearchParams, useRouter } from 'next/navigation'
-import { 
-  ArrowLeft, 
-  BookOpen, 
-  Layers, 
-  Clock, 
-  Bookmark, 
-  ChevronRight,
-  Compass,
-  FileText,
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Layers,
+  Clock,
+  Bookmark,
   Activity,
-  Lock
+  CheckCircle2,
+  Search,
+  X,
+  FileText,
+  Lock,
 } from 'lucide-react'
 import { BENCHPRESS_ARTICLES } from '@/data/benchpressArticles'
 import { getBulkArticleStatus, getSAMemberStatus } from '@/app/actions/sa-member'
-import { CheckCircle2 } from 'lucide-react'
+import { webMembershipsPaused } from '@/data/web-memberships'
+
+type TabType = 'basic' | 'applied' | 'program'
 
 const OBSTACLES = [
   { label: '胸に入らない', desc: '大胸筋に刺激を集中させたい' },
   { label: '肩が痛い', desc: '挙上時に肩前面に違和感がある' },
   { label: '停滞した', desc: 'MAX重量が数ヶ月更新されていない' },
-  { label: '腰が反る', desc: 'アーチ形成で腰が痛む・浮いてしまう' }
-]
+  { label: '腰が反る', desc: 'アーチ形成で腰が痛む・浮いてしまう' },
+] as const
+
+function parseTab(value: string | null): TabType {
+  if (value === 'applied') return 'applied'
+  if (value === 'program') return 'program'
+  return 'basic'
+}
 
 function ArticlesContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const initialTab = searchParams.get('tab') === 'applied' ? 'applied' : 'basic'
-  const initialObstacle = searchParams.get('obstacle') || null
-  
-  const [activeTab, setActiveTab] = useState<'basic' | 'applied' | 'program'>(initialTab)
-  const [selectedObstacle, setSelectedObstacle] = useState<string | null>(initialObstacle)
 
-  const [statuses, setStatuses] = useState<Record<string, { isFavorite: boolean; isRead: boolean }>>({})
+  const initialObstacle = searchParams.get('obstacle') || null
+  const initialTab: TabType = initialObstacle ? 'basic' : parseTab(searchParams.get('tab'))
+
+  const [activeTab, setActiveTab] = useState<TabType>(initialTab)
+  const [selectedObstacle, setSelectedObstacle] = useState<string | null>(initialObstacle)
+  const [query, setQuery] = useState('')
+
+  const [statuses, setStatuses] = useState<
+    Record<string, { isFavorite: boolean; isRead: boolean }>
+  >({})
   const [isMember, setIsMember] = useState<boolean | null>(null)
 
   useEffect(() => {
     const fetchStatuses = async () => {
-      const ids = BENCHPRESS_ARTICLES.map(art => `benchpress/${art.slug}`)
+      const ids = BENCHPRESS_ARTICLES.map((art) => `benchpress/${art.slug}`)
       try {
         const res = await getBulkArticleStatus(ids)
         setStatuses(res)
@@ -48,7 +62,7 @@ function ArticlesContent() {
         console.error(e)
       }
     }
-    
+
     const checkAuth = async () => {
       try {
         const status = await getSAMemberStatus()
@@ -62,209 +76,326 @@ function ArticlesContent() {
     fetchStatuses()
   }, [])
 
-
-  // URLパラメータの変更があった場合に状態を同期
   useEffect(() => {
-    const tabParam = searchParams.get('tab')
-    if (tabParam === 'applied') {
-      setActiveTab('applied')
-    } else if (tabParam === 'basic') {
-      setActiveTab('basic')
-    }
-    
     const obsParam = searchParams.get('obstacle')
     if (obsParam) {
       setSelectedObstacle(obsParam)
-      setActiveTab('basic') // 悩みは基本理論に属するため
+      setActiveTab('basic')
+      return
     }
+    setSelectedObstacle(null)
+    setActiveTab(parseTab(searchParams.get('tab')))
   }, [searchParams])
 
-  const handleTabChange = (tab: 'basic' | 'applied' | 'program') => {
-    setActiveTab(tab);
-    // URLを更新してブラウザバック時にタブ状態を復元できるようにする
-    const newParams = new URLSearchParams(searchParams.toString());
-    newParams.set('tab', tab);
-    router.replace("?" + newParams.toString(), { scroll: false });
-  };
+  const counts = useMemo(
+    () => ({
+      basic: BENCHPRESS_ARTICLES.filter((a) => a.type === 'basic').length,
+      applied: BENCHPRESS_ARTICLES.filter((a) => a.type === 'applied').length,
+      program: BENCHPRESS_ARTICLES.filter((a) => a.type === 'program').length,
+    }),
+    [],
+  )
 
+  const handleTabChange = (tab: TabType) => {
+    setActiveTab(tab)
+    if (tab !== 'basic') {
+      setSelectedObstacle(null)
+    }
+    const newParams = new URLSearchParams(searchParams.toString())
+    newParams.set('tab', tab)
+    if (tab !== 'basic') {
+      newParams.delete('obstacle')
+    }
+    router.replace(`?${newParams.toString()}`, { scroll: false })
+  }
 
-  const filteredArticles = BENCHPRESS_ARTICLES.filter(art => {
-    if (art.type !== activeTab) return false;
-    if (activeTab === 'basic' && selectedObstacle && art.obstacleTag !== selectedObstacle) return false;
-    return true;
-  })
+  const handleObstacleChange = (obstacle: string | null) => {
+    setSelectedObstacle(obstacle)
+    const newParams = new URLSearchParams(searchParams.toString())
+    newParams.set('tab', 'basic')
+    if (obstacle) {
+      newParams.set('obstacle', obstacle)
+    } else {
+      newParams.delete('obstacle')
+    }
+    router.replace(`?${newParams.toString()}`, { scroll: false })
+  }
+
+  const filteredArticles = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    return BENCHPRESS_ARTICLES.filter((art) => {
+      if (art.type !== activeTab) return false
+      if (activeTab === 'basic' && selectedObstacle && art.obstacleTag !== selectedObstacle) {
+        return false
+      }
+      if (!q) return true
+      const haystack = [art.title, art.subtitle, art.desc, art.category, ...art.tags]
+        .join(' ')
+        .toLowerCase()
+      return haystack.includes(q)
+    })
+  }, [activeTab, selectedObstacle, query])
+
+  const tabs: { id: TabType; label: string; count: number; icon: React.ReactNode }[] = [
+    {
+      id: 'basic',
+      label: '基本理論',
+      count: counts.basic,
+      icon: <BookOpen size={16} aria-hidden="true" />,
+    },
+    {
+      id: 'applied',
+      label: '応用・探究',
+      count: counts.applied,
+      icon: <Layers size={16} aria-hidden="true" />,
+    },
+    {
+      id: 'program',
+      label: '実践プログラム',
+      count: counts.program,
+      icon: <Activity size={16} aria-hidden="true" />,
+    },
+  ]
 
   return (
-    <div className="max-w-6xl mx-auto px-6 mt-8">
-      {/* 🚀 TAB TRIGGER CONTROLS */}
-      <div className="flex justify-center mb-12">
-        <div className="grid grid-cols-3 gap-1 bg-zinc-950 p-1.5 rounded-2xl border border-zinc-900 shadow-inner w-full max-w-2xl">
-          <button
-            onClick={() => handleTabChange('basic')}
-            className={`flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 py-2 sm:py-3.5 px-1 sm:px-3 rounded-xl font-bold text-[10px] sm:text-xs transition-all duration-300 cursor-pointer ${
-              activeTab === 'basic'
-                ? 'bg-gradient-to-r from-blue-950/60 to-blue-900/40 border border-blue-800/40 text-white shadow-md'
-                : 'text-zinc-550 hover:text-zinc-300'
-            }`}
-          >
-            <BookOpen className={`w-4 h-4 ${activeTab === 'basic' ? 'text-blue-400' : 'text-zinc-600'}`} />
-            <span>基本理論</span>
-          </button>
-          <button
-            onClick={() => handleTabChange('applied')}
-            className={`flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 py-2 sm:py-3.5 px-1 sm:px-3 rounded-xl font-bold text-[10px] sm:text-xs transition-all duration-300 cursor-pointer ${
-              activeTab === 'applied'
-                ? 'bg-gradient-to-r from-zinc-900 to-zinc-850 border border-zinc-800 text-white shadow-md'
-                : 'text-zinc-550 hover:text-zinc-300'
-            }`}
-          >
-            <Layers className={`w-4 h-4 ${activeTab === 'applied' ? 'text-blue-400' : 'text-zinc-600'}`} />
-            <span>応用・探究コラム</span>
-          </button>
-          <button
-            onClick={() => handleTabChange('program')}
-            className={`flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 py-2 sm:py-3.5 px-1 sm:px-3 rounded-xl font-bold text-[10px] sm:text-xs transition-all duration-300 cursor-pointer ${
-              activeTab === 'program'
-                ? 'bg-gradient-to-r from-emerald-950/60 to-emerald-900/40 border border-emerald-800/40 text-white shadow-md'
-                : 'text-zinc-550 hover:text-zinc-300'
-            }`}
-          >
-            <Activity className={`w-4 h-4 ${activeTab === 'program' ? 'text-emerald-400' : 'text-zinc-600'}`} />
-            <span>実践プログラム</span>
-          </button>
-        </div>
-      </div>
-
-      {/* 🛑 OBSTACLE FILTER (基本理論タブのみ表示) */}
-      {activeTab === 'basic' && (
-        <div className="mb-10 animate-fadeIn">
-          <div className="flex items-center gap-2 mb-4">
-            <span className="text-[10px] font-extrabold text-blue-400 tracking-wider uppercase block">
-              DIAGNOSTIC FILTER
-            </span>
-            <span className="text-xs text-zinc-500 font-light">
-              ー 現在の悩み・壁から絞り込む
-            </span>
-          </div>
-          <div className="flex flex-wrap gap-2">
+    <div className="site-container py-6 sm:py-10">
+      {/* タブ切替 */}
+      <div
+        role="tablist"
+        aria-label="コラムカテゴリ"
+        className="grid grid-cols-3 gap-1.5 rounded-2xl border border-paper-line bg-paper-panel p-1.5"
+      >
+        {tabs.map((tab) => {
+          const isActive = activeTab === tab.id
+          return (
             <button
-              onClick={() => setSelectedObstacle(null)}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all duration-300 border ${
-                selectedObstacle === null
-                  ? 'bg-blue-950/40 border-blue-500 text-white shadow-md'
-                  : 'bg-zinc-950 border-zinc-900 text-zinc-500 hover:border-zinc-800 hover:text-zinc-300'
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => handleTabChange(tab.id)}
+              className={`site-focus flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl px-2 py-2 text-center text-xs font-semibold transition-colors sm:flex-row sm:gap-2 sm:px-4 sm:text-sm ${
+                isActive
+                  ? 'bg-steel-blue text-white shadow-sm'
+                  : 'text-stone-700 hover:bg-paper-muted hover:text-stone-900'
               }`}
             >
-              すべて表示
-            </button>
-            {OBSTACLES.map((obs) => {
-              const isActive = selectedObstacle === obs.label
-              return (
-                <button
-                  key={obs.label}
-                  onClick={() => setSelectedObstacle(isActive ? null : obs.label)}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all duration-300 border flex items-center gap-2 ${
-                    isActive
-                      ? 'bg-blue-950/40 border-blue-500 text-white shadow-md shadow-blue-500/10'
-                      : 'bg-zinc-950 border-zinc-900 text-zinc-400 hover:border-zinc-800 hover:text-zinc-300'
-                  }`}
-                >
-                  {obs.label}
-                </button>
-              )
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* 📖 ARTICLE LIST GRID */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        
-        {filteredArticles.map((art) => {
-          const articleId = `benchpress/${art.slug}`;
-          const isRead = statuses[articleId]?.isRead;
-          const isFavorite = statuses[articleId]?.isFavorite;
-          
-          return (
-          <Link
-            key={art.id}
-            href={`/lab/benchpress/${art.slug}`}
-            className="group cursor-pointer bg-zinc-950/40 border border-zinc-900 hover:border-blue-900/60 hover:bg-zinc-900/10 rounded-2xl p-6 transition-all duration-500 flex flex-col justify-between hover:shadow-2xl hover:shadow-blue-950/10 relative overflow-hidden"
-          >
-            {/* Hover overlay for program content (Non-PRO members) */}
-            {isMember === false && art.type === 'program' && (
-              <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-30 flex items-center justify-center rounded-2xl pointer-events-none">
-                <div className="bg-zinc-900 border border-blue-900/50 text-white text-xs font-bold px-5 py-3 rounded-full flex items-center gap-2 shadow-2xl transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
-                  <Lock className="w-4 h-4 text-blue-400" />
-                  PROプラン限定
-                </div>
-              </div>
-            )}
-
-            {/* Soft decorative accent glow */}
-            <div className="absolute top-0 right-0 w-24 h-24 bg-blue-500/5 rounded-full blur-2xl group-hover:bg-blue-500/10 transition-colors duration-500" />
-            
-            <div className="space-y-5 relative z-10">
-              {/* Top meta tags */}
-              
-              <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 border-b border-zinc-900/60 pb-3">
-                <div className="flex items-center gap-3">
-                  <span className="uppercase tracking-widest text-blue-450 font-extrabold flex items-center gap-1">
-                    <Bookmark className="w-3.5 h-3.5 text-blue-500" /> {art.category}
-                  </span>
-                  {isRead && (
-                    <span className="flex items-center gap-1 text-emerald-500 font-bold bg-emerald-950/30 px-1.5 py-0.5 rounded border border-emerald-900/50">
-                      <CheckCircle2 className="w-3 h-3" /> 既読
-                    </span>
-                  )}
-                  {isFavorite && (
-                    <span className="flex items-center gap-1 text-blue-400 font-bold bg-blue-950/30 px-1.5 py-0.5 rounded border border-blue-900/50">
-                      <Bookmark className="w-3 h-3 fill-current" /> 保存済
-                    </span>
-                  )}
-                </div>
-
-                <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> 読了目安: {art.readTime}</span>
-              </div>
-
-              {/* Title */}
-              <div className="space-y-1">
-                <h3 className="text-lg md:text-xl font-black text-white group-hover:text-blue-400 transition-colors leading-tight">
-                  {art.title}
-                </h3>
-              </div>
-
-              {/* Article description */}
-              <p className="text-xs md:text-sm text-zinc-400 leading-relaxed font-light">
-                {art.desc}
-              </p>
-            </div>
-
-            {/* Bottom metadata */}
-            <div className="mt-8 pt-4 border-t border-zinc-900 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono text-zinc-500 relative z-10">
-              <div className="flex flex-wrap gap-1.5">
-                <span className="text-[9px] bg-zinc-900 border border-zinc-850 text-zinc-400 px-2.5 py-0.5 rounded font-bold uppercase">
-                  LEVEL: {art.level}
-                </span>
-                {art.tags.map((tag, i) => (
-                  <span key={i} className="text-[9px] bg-zinc-900/40 border border-zinc-900 text-zinc-500 px-2 py-0.5 rounded">
-                    #{tag}
-                  </span>
-                ))}
-              </div>
-              <span className="text-zinc-400 group-hover:text-blue-400 group-hover:translate-x-1 transition-all flex items-center gap-1 font-bold">
-                解説を開く <ChevronRight className="w-4 h-4 text-blue-500" />
+              <span className="hidden sm:inline-flex">{tab.icon}</span>
+              <span className="leading-tight">{tab.label}</span>
+              <span
+                className={`rounded-full px-1.5 py-0.5 text-[11px] font-bold leading-none ${
+                  isActive
+                    ? 'bg-white/20 text-white'
+                    : 'bg-paper-muted text-stone-600'
+                }`}
+              >
+                {tab.count}
               </span>
+            </button>
+          )
+        })}
+      </div>
+
+      {/* キーワード検索 + 悩みフィルター */}
+      <div className="mt-4 space-y-4">
+        <div className="relative">
+          <Search
+            size={18}
+            aria-hidden="true"
+            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-500"
+          />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="キーワードで絞り込む（例：肩、手首、ブリッジ、停滞）"
+            aria-label="コラムをキーワード検索"
+            className="site-focus min-h-12 w-full rounded-xl border border-paper-line bg-paper-panel pl-10 pr-10 text-sm text-stone-900 placeholder:text-stone-500 sm:text-base"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery('')}
+              aria-label="検索をクリア"
+              className="site-focus absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-stone-500 hover:bg-paper-muted hover:text-stone-900"
+            >
+              <X size={16} />
+            </button>
+          )}
+        </div>
+
+        {activeTab === 'basic' && (
+          <div>
+            <p className="mb-2 text-xs font-semibold text-stone-600">
+              悩み・壁から絞り込む
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => handleObstacleChange(null)}
+                className={`site-focus min-h-10 rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
+                  selectedObstacle === null
+                    ? 'border-steel-blue bg-steel-blue text-white'
+                    : 'border-paper-line bg-paper-panel text-stone-700 hover:border-steel-blue hover:text-stone-900'
+                }`}
+              >
+                すべて（{counts.basic}）
+              </button>
+              {OBSTACLES.map((obs) => {
+                const isActive = selectedObstacle === obs.label
+                const obsCount = BENCHPRESS_ARTICLES.filter(
+                  (a) => a.type === 'basic' && a.obstacleTag === obs.label,
+                ).length
+                return (
+                  <button
+                    key={obs.label}
+                    type="button"
+                    onClick={() => handleObstacleChange(isActive ? null : obs.label)}
+                    className={`site-focus min-h-10 rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
+                      isActive
+                        ? 'border-steel-blue bg-steel-blue text-white'
+                        : 'border-paper-line bg-paper-panel text-stone-700 hover:border-steel-blue hover:text-stone-900'
+                    }`}
+                  >
+                    {obs.label}（{obsCount}）
+                  </button>
+                )
+              })}
             </div>
-          </Link>
+          </div>
+        )}
+      </div>
+
+      {/* 件数表示バー */}
+      <div className="mt-6 mb-4 flex items-center justify-between border-b border-paper-line pb-3 text-sm text-stone-700">
+        <p className="font-medium">
+          <span className="font-bold text-stone-900">{filteredArticles.length}</span> 件のコラム
+          {selectedObstacle && (
+            <span className="ml-2 text-xs text-steel-blue">
+              「{selectedObstacle}」で絞り込み中
+            </span>
+          )}
+        </p>
+        {(selectedObstacle || query) && (
+          <button
+            type="button"
+            onClick={() => {
+              setQuery('')
+              if (selectedObstacle) handleObstacleChange(null)
+            }}
+            className="site-focus text-xs font-semibold text-steel-blue hover:underline"
+          >
+            条件をリセット
+          </button>
+        )}
+      </div>
+
+      {/* 記事リスト */}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {filteredArticles.map((art) => {
+          const articleId = `benchpress/${art.slug}`
+          const isRead = statuses[articleId]?.isRead
+          const isFavorite = statuses[articleId]?.isFavorite
+          const isProgramLocked = art.type === 'program' && isMember === false
+
+          return (
+            <Link
+              key={art.id}
+              href={`/lab/benchpress/${art.slug}`}
+              className="site-panel site-focus group flex flex-col justify-between p-5 transition-colors hover:border-steel-blue"
+            >
+              <div>
+                {/* メタ情報 */}
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {typeof art.roadmapNumber === 'number' && (
+                      <span className="rounded-md bg-steel-wash px-2 py-0.5 font-bold text-steel-blue">
+                        STEP {String(art.roadmapNumber).padStart(2, '0')}
+                      </span>
+                    )}
+                    <span className="rounded-md bg-paper-muted px-2 py-0.5 font-semibold text-stone-700">
+                      {art.level}
+                    </span>
+                    {isRead && (
+                      <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-0.5 font-semibold text-emerald-800 border border-emerald-200">
+                        <CheckCircle2 size={12} aria-hidden="true" />
+                        既読
+                      </span>
+                    )}
+                    {isFavorite && (
+                      <span className="inline-flex items-center gap-1 rounded-md bg-steel-wash px-2 py-0.5 font-semibold text-steel-blue">
+                        <Bookmark size={12} className="fill-current" aria-hidden="true" />
+                        保存済
+                      </span>
+                    )}
+                    {isProgramLocked && (
+                      <span className="inline-flex items-center gap-1 rounded-md bg-stone-200 px-2 py-0.5 font-semibold text-stone-700">
+                        <Lock size={12} aria-hidden="true" />
+                        {webMembershipsPaused ? '会員向け・休止中' : '会員限定'}
+                      </span>
+                    )}
+                  </div>
+
+                  <span className="inline-flex items-center gap-1 text-stone-600">
+                    <Clock size={13} aria-hidden="true" />
+                    {art.readTime}
+                  </span>
+                </div>
+
+                {/* タイトルと概要 */}
+                <h2 className="mt-3 text-base font-bold leading-snug text-stone-900 group-hover:text-steel-blue sm:text-lg">
+                  {art.title}
+                </h2>
+                <p className="mt-2 line-clamp-2 text-sm leading-6 text-stone-700">
+                  {art.desc}
+                </p>
+              </div>
+
+              {/* フッター */}
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-paper-line pt-3">
+                <div className="flex flex-wrap gap-1.5">
+                  {art.tags.slice(0, 3).map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-md bg-paper-base px-2 py-0.5 text-xs text-stone-600"
+                    >
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-steel-blue">
+                  読む
+                  <ArrowRight
+                    size={14}
+                    aria-hidden="true"
+                    className="transition-transform group-hover:translate-x-0.5"
+                  />
+                </span>
+              </div>
+            </Link>
           )
         })}
       </div>
 
       {filteredArticles.length === 0 && (
-        <div className="text-center py-20 bg-zinc-950/20 border border-zinc-900 rounded-2xl">
-          <FileText className="w-12 h-12 text-zinc-700 mx-auto mb-4" />
-          <p className="text-sm text-zinc-500">現在、このカテゴリーに公開されているコラムはありません。</p>
+        <div className="site-panel py-14 px-6 text-center">
+          <FileText size={36} className="mx-auto text-stone-400" aria-hidden="true" />
+          <p className="mt-3 text-base font-semibold text-stone-900">
+            条件に一致するコラムが見つかりませんでした
+          </p>
+          <p className="mt-1 text-sm text-stone-600">
+            別のキーワードやタブでお試しください。
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setQuery('')
+              if (selectedObstacle) handleObstacleChange(null)
+            }}
+            className="site-button site-button-outline site-focus mt-5 bg-paper-base text-stone-900"
+          >
+            絞り込みをリセット
+          </button>
         </div>
       )}
     </div>
@@ -272,47 +403,49 @@ function ArticlesContent() {
 }
 
 export default function BenchpressArticlesPage() {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   return (
-    <main className="min-h-screen bg-black text-white selection:bg-blue-900 selection:text-white pb-32">
-      
-      {/* 🚀 HEADER & NAVIGATION */}
-      <nav className="border-b border-zinc-900 bg-zinc-950/40 backdrop-blur-md sticky top-16 z-30 px-6 py-4">
-        <div className="max-w-6xl mx-auto flex items-center justify-between">
-          <Link 
-            href="/lab/benchpress" 
-            className="text-xs font-mono font-bold text-zinc-500 hover:text-blue-450 transition-colors inline-flex items-center gap-1 cursor-pointer"
+    <main className="site-paper site-paper-blue min-h-screen pb-20">
+      {/* スティッキーナビ（Navbar h-14 の直下に密着） */}
+      <nav
+        aria-label="パンくずナビゲーション"
+        className="sticky top-14 z-30 border-b border-paper-line bg-paper-base/95 backdrop-blur-md"
+      >
+        <div className="site-container flex h-12 items-center justify-between gap-4">
+          <Link
+            href="/lab/benchpress"
+            className="site-focus inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-stone-700 hover:text-steel-blue"
           >
-            <ArrowLeft className="w-4 h-4" /> BACK TO LAB
+            <ArrowLeft size={16} aria-hidden="true" />
+            ベンチプレス研究所
           </Link>
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 text-[8px] font-extrabold text-blue-400 bg-blue-950/40 border border-blue-900/40 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-              <Compass className="w-3.5 h-3.5 text-blue-500" /> LECTURE INDEX
-            </span>
-            <span className="text-[10px] text-zinc-550 font-mono hidden sm:inline">SA-BP-LECTURES</span>
-          </div>
+          <span className="text-xs font-semibold text-stone-600">
+            全 {BENCHPRESS_ARTICLES.length} 本
+          </span>
         </div>
       </nav>
 
-      {/* 🚀 PAGE TITLE */}
-      <header className="max-w-6xl mx-auto px-6 pt-16 pb-8 text-center space-y-4">
-        <h1 className="text-3xl md:text-5xl font-black tracking-tight text-white">
-          ベンチプレス研究所<br className="sm:hidden" /> コラムアーカイブ
-        </h1>
+      {/* ヘッダー */}
+      <header className="border-b border-paper-line bg-paper-panel/70">
+        <div className="site-container py-8 sm:py-10">
+          <p className="site-kicker">BENCHPRESS ARCHIVE</p>
+          <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-stone-900 sm:text-4xl">
+            ベンチプレス研究所 コラム一覧
+          </h1>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-stone-700 sm:text-base">
+            基本理論・応用コラム・実践プログラムをカテゴリや悩み別に探せます。
+          </p>
+        </div>
       </header>
 
-      {/* 🚀 ARTICLES CONTENT WRAPPER */}
-      <Suspense fallback={
-        <div className="flex items-center justify-center py-20 text-zinc-550 font-mono text-xs">
-          LOADING RESEARCH DATA...
-        </div>
-      }>
+      <Suspense
+        fallback={
+          <div className="site-container py-16 text-center text-sm text-stone-600">
+            コラム一覧を読み込んでいます...
+          </div>
+        }
+      >
         <ArticlesContent />
       </Suspense>
-
     </main>
   )
 }
