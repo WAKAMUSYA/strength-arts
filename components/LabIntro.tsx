@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowLeft, BookOpen } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpen } from 'lucide-react'
 import LabSectionLinks from './LabSectionLinks'
 
 const sectionLabels = {
@@ -25,6 +25,7 @@ type Props = {
   archiveHref: string
   sections?: readonly (keyof typeof sectionLabels)[]
   sportsLink?: boolean
+  firstArticleHref?: string
 }
 
 export default function LabIntro({
@@ -34,36 +35,44 @@ export default function LabIntro({
   archiveHref,
   sections = standardSections,
   sportsLink,
+  firstArticleHref,
 }: Props) {
   return (
-    <header className="site-paper site-paper-blue border-b border-paper-line">
-      <div className="site-container py-8 sm:py-12">
+    <header className="site-steel site-steel-halo border-b border-steel-line">
+      <div className="site-container py-6 sm:py-10">
         <div className="grid items-center gap-7 md:grid-cols-[1fr_0.85fr] lg:gap-12">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-medium text-stone-700">
-              <Link href="/lab" className="site-focus inline-flex min-h-10 items-center gap-2 rounded-sm hover:text-steel-blue">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-medium text-steel-silver/85">
+              <Link href="/lab" className="site-focus inline-flex min-h-10 items-center gap-2 rounded-sm hover:text-white">
                 <ArrowLeft size={16} aria-hidden="true" /> 研究所一覧
               </Link>
               {sportsLink && (
-                <Link href="/athlete" className="site-focus inline-flex min-h-10 items-center gap-2 rounded-sm hover:text-steel-blue">
+                <Link href="/athlete" className="site-focus inline-flex min-h-10 items-center gap-2 rounded-sm hover:text-white">
                   競技別一覧
                 </Link>
               )}
             </div>
-            <h1 className="mt-3 text-[clamp(1.9rem,5vw,3.5rem)] font-semibold leading-[1.2] tracking-tight">{title}</h1>
-            <p className="mt-4 max-w-2xl text-base leading-8 text-stone-700">{description}</p>
-            <Link href={archiveHref} className="site-button site-focus mt-5 bg-steel-blue text-white hover:bg-[#1e3d60]">
-              <BookOpen size={17} aria-hidden="true" /> コラム一覧を見る
-            </Link>
+            <h1 className="mt-2 text-[clamp(1.75rem,5vw,3.5rem)] font-semibold leading-[1.2] tracking-tight">{title}</h1>
+            <p className="mt-3 max-w-2xl text-base leading-7 text-steel-silver/90">{description}</p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {firstArticleHref && (
+                <Link href={firstArticleHref} className="site-button site-focus bg-steel-silver px-3 text-steel-canvas hover:bg-steel-accent sm:px-5">
+                  最初の記事を読む <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              )}
+              <Link href={archiveHref} className={`site-button site-focus px-3 sm:px-5 ${firstArticleHref ? 'site-button-outline' : 'bg-steel-silver text-steel-canvas hover:bg-steel-accent'}`}>
+                <BookOpen size={16} aria-hidden="true" /> 記事を探す
+              </Link>
+            </div>
           </div>
-          <div className="relative aspect-[2/1] overflow-hidden rounded-2xl bg-stone-200 md:aspect-[4/3]">
-            <Image src={image} alt="" fill priority sizes="(min-width: 1152px) 470px, (min-width: 768px) 44vw, 94vw" className="object-cover" />
+          <div className="relative hidden aspect-[2/1] overflow-hidden rounded-xl bg-steel-surface md:block md:aspect-[16/10]">
+            <Image src={image} alt="" fill sizes="(min-width: 1152px) 470px, (min-width: 768px) 44vw, 94vw" className="object-cover" />
           </div>
         </div>
         <LabSectionLinks
           label="この研究所の目次"
           links={sections.map(id => ({ id, title: sectionLabels[id] }))}
-          className="mt-7 border-t border-paper-line pt-4"
+          className="mt-5 border-t border-steel-line pt-4 sm:mt-7"
         />
       </div>
     </header>

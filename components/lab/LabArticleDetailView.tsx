@@ -5,7 +5,7 @@ import {
   ArrowRight,
   Clock,
   Bookmark,
-  Compass,
+  ChevronDown,
   Info,
   CheckCircle2,
   AlertTriangle,
@@ -28,6 +28,23 @@ interface LabArticleDetailViewProps {
   tabLabels?: LabTabLabels
 }
 
+function SectionLinks({ sections }: { sections: LabArticle['sections'] }) {
+  return (
+    <ul className="divide-y divide-slate-200">
+      {sections.map((section, index) => (
+        <li key={index}>
+          <a
+            href={`#section-${index + 1}`}
+            className="site-focus flex min-h-11 items-center rounded-md px-2 py-2 text-sm leading-6 text-stone-800 hover:bg-slate-50 hover:text-steel-blue hover:underline"
+          >
+            {section.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export default function LabArticleDetailView({
   article,
   labTitle,
@@ -47,6 +64,7 @@ export default function LabArticleDetailView({
 
   const backHref = `${basePath}/articles?tab=${article.type}`
   const typeLabel = labels[article.type]
+  const hasContents = !isLocked && article.sections.length >= 2
 
   const getNoteStyle = (type: 'warning' | 'info' | 'success') => {
     switch (type) {
@@ -73,89 +91,54 @@ export default function LabArticleDetailView({
   }
 
   return (
-    <main className="site-paper site-paper-blue min-h-screen pb-24">
+    <main className="site-paper site-paper-blue site-lab min-h-screen pb-16">
       <nav
         aria-label="記事ナビゲーション"
-        className="sticky top-14 z-30 border-b border-paper-line bg-paper-base/95 backdrop-blur-md"
+        className="sticky top-[var(--lab-nav-top)] z-30 border-b border-slate-200 bg-white/95 backdrop-blur"
       >
-        <div className="mx-auto flex h-12 max-w-3xl items-center justify-between gap-3 px-4 sm:px-6">
+        <div className="site-container flex min-h-12 items-center justify-between gap-3">
           <Link
             href={backHref}
-            className="site-focus inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-stone-700 hover:text-steel-blue"
+            className="site-focus inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-steel-blue hover:underline"
           >
-            <ArrowLeft size={16} aria-hidden="true" />
-            <span>{typeLabel}一覧</span>
+            <ArrowLeft size={16} className="shrink-0" aria-hidden="true" />
+            {typeLabel}一覧
           </Link>
-
-          <div className="flex items-center gap-2 text-xs font-semibold text-stone-600">
-            {typeof article.roadmapNumber === 'number' && (
-              <span className="rounded-md bg-steel-wash px-2 py-0.5 text-steel-blue">
-                STEP {String(article.roadmapNumber).padStart(2, '0')}
-              </span>
-            )}
-            <span className="inline-flex items-center gap-1">
-              <Clock size={13} aria-hidden="true" />
-              {article.readTime}
-            </span>
-          </div>
+          <Link href={basePath} className="site-focus hidden min-h-11 items-center text-sm font-medium text-stone-700 hover:underline lg:inline-flex">
+            {labTitle}
+          </Link>
+          {hasContents && (
+            <a href="#article-toc" className="site-focus inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-semibold text-steel-blue hover:underline lg:hidden">
+              <List size={17} aria-hidden="true" /> 目次
+            </a>
+          )}
         </div>
       </nav>
 
-      <article className="mx-auto max-w-3xl px-4 pt-6 sm:px-6 sm:pt-10">
-        <header className="space-y-4">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-            <span className="rounded-full bg-steel-blue px-3 py-1 text-white">
-              {typeLabel}
-            </span>
-            <span className="rounded-full border border-paper-line bg-paper-panel px-3 py-1 text-stone-700">
-              レベル：{article.level}
-            </span>
-            {article.obstacleTag && (
-              <Link
-                href={`${basePath}/articles?tab=basic&obstacle=${encodeURIComponent(article.obstacleTag)}`}
-                className="site-focus rounded-full bg-steel-wash px-3 py-1 text-steel-blue hover:underline"
-              >
-                悩み：{article.obstacleTag}
-              </Link>
+      <article className="site-container break-words pt-6 sm:pt-10">
+        <header className="mx-auto max-w-5xl border-b border-slate-200 pb-5 sm:pb-7">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-stone-600">
+            <span className="font-semibold text-steel-blue">{typeLabel}</span>
+            {typeof article.roadmapNumber === 'number' && (
+              <span>STEP {String(article.roadmapNumber).padStart(2, '0')}</span>
             )}
+            <span>{article.level}</span>
+            <span className="inline-flex items-center gap-1"><Clock size={14} aria-hidden="true" /> {article.readTime}</span>
           </div>
 
-          <h1 className="text-2xl font-bold leading-snug tracking-tight text-stone-900 sm:text-4xl sm:leading-tight">
+          <h1 className="mt-2 max-w-4xl text-[clamp(1.65rem,4.5vw,2.75rem)] font-bold leading-tight tracking-tight text-slate-950">
             {article.title}
           </h1>
 
           {article.subtitle && (
-            <p className="text-base leading-7 text-stone-700 sm:text-lg">
+            <p className="mt-2 max-w-3xl text-base leading-7 text-stone-700 sm:text-lg">
               {article.subtitle}
             </p>
-          )}
-
-          {article.tags.length > 0 && (
-            <div className="flex flex-wrap gap-1.5 pt-1">
-              {article.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-md bg-paper-muted px-2.5 py-1 text-xs font-medium text-stone-700"
-                >
-                  #{tag}
-                </span>
-              ))}
-            </div>
-          )}
-
-          {article.image && (
-            <div className="relative mt-4 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-paper-line bg-stone-200">
-              <img
-                src={article.image}
-                alt=""
-                className="h-full w-full object-cover"
-              />
-            </div>
           )}
         </header>
 
         {isLocked ? (
-          <section className="mt-8 rounded-2xl border border-paper-line bg-paper-panel p-6 text-center sm:p-10">
+          <section className="site-panel mx-auto mt-6 max-w-3xl p-6 text-center sm:p-10">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-steel-wash text-steel-blue">
               <Lock size={26} aria-hidden="true" />
             </div>
@@ -194,144 +177,150 @@ export default function LabArticleDetailView({
             </div>
           </section>
         ) : (
-          <div className="mt-8 space-y-6">
-            <section
-              aria-labelledby="summary-heading"
-              className="rounded-2xl border border-steel-blue/25 bg-steel-wash/50 p-5 sm:p-6"
-            >
-              <h2
-                id="summary-heading"
-                className="flex items-center gap-2 text-sm font-bold text-steel-blue"
-              >
-                <Compass size={17} aria-hidden="true" />
-                この記事の要約
-              </h2>
-              <p className="mt-2.5 whitespace-pre-line text-[15px] leading-[1.85] text-stone-800 sm:text-base">
-                {article.overview}
-              </p>
-            </section>
-
-            {article.sections.length >= 2 && (
-              <nav
-                aria-label="この記事の目次"
-                className="rounded-2xl border border-paper-line bg-paper-panel p-5"
-              >
-                <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-stone-600">
-                  <List size={15} aria-hidden="true" />
-                  目次
-                </p>
-                <ol className="mt-3 space-y-2">
-                  {article.sections.map((sect, idx) => (
-                    <li key={idx}>
-                      <a
-                        href={`#section-${idx + 1}`}
-                        className="site-focus flex items-baseline gap-2 rounded-md py-1 text-sm font-medium text-stone-800 hover:text-steel-blue hover:underline"
-                      >
-                        <span className="font-mono text-xs font-bold text-steel-blue">
-                          {String(idx + 1).padStart(2, '0')}
-                        </span>
-                        <span>{sect.title}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </nav>
+          <div className={`mx-auto mt-5 max-w-5xl gap-8 sm:mt-7 ${hasContents ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-start' : ''}`}>
+            {hasContents && (
+              <aside id="article-outline" className="site-panel mb-4 scroll-mt-32 p-2 lg:sticky lg:top-32 lg:col-start-2 lg:row-start-1 lg:mb-0 lg:max-h-[calc(100dvh-8rem)] lg:overflow-auto lg:p-3">
+                <details className="group lg:hidden">
+                  <summary className="site-focus flex min-h-11 cursor-pointer list-none items-center gap-2 px-2 font-semibold text-slate-900 [&::-webkit-details-marker]:hidden">
+                    <List size={17} className="text-steel-blue" aria-hidden="true" />
+                    目次
+                    <span className="text-sm font-medium text-stone-600">{article.sections.length}項目</span>
+                    <ChevronDown size={18} className="ml-auto text-steel-blue group-open:rotate-180" aria-hidden="true" />
+                  </summary>
+                  <nav id="article-toc" aria-label="この記事の目次" className="scroll-mt-44">
+                    <SectionLinks sections={article.sections} />
+                  </nav>
+                </details>
+                <nav aria-label="この記事の目次" className="hidden lg:block">
+                  <p className="px-2 pb-2 text-sm font-bold text-steel-blue">目次</p>
+                  <SectionLinks sections={article.sections} />
+                </nav>
+              </aside>
             )}
 
-            <div className="rounded-2xl border border-paper-line bg-[#faf9f7] px-5 py-7 sm:px-9 sm:py-10">
-              <div className="space-y-12">
-                {article.sections.map((sect, idx) => {
-                  const noteStyle = sect.note ? getNoteStyle(sect.note.type) : null
-                  return (
-                    <section
-                      key={idx}
-                      id={`section-${idx + 1}`}
-                      className="scroll-mt-32 space-y-5"
-                    >
-                      <h2 className="border-l-4 border-steel-blue pl-3.5 text-lg font-bold leading-snug text-stone-900 sm:text-2xl">
-                        {sect.title}
-                      </h2>
-
-                      <div className="space-y-4">
-                        {sect.paragraphs.map((p, pIdx) => (
-                          <p
-                            key={pIdx}
-                            className="whitespace-pre-line text-[15.5px] leading-[1.9] text-stone-800 sm:text-[16.5px]"
-                          >
-                            {p}
-                          </p>
-                        ))}
-                      </div>
-
-                      {sect.note && noteStyle && (
-                        <div
-                          className={`flex gap-3 rounded-xl border p-4 sm:p-5 ${noteStyle.container}`}
-                        >
-                          {noteStyle.icon}
-                          <div className="min-w-0 space-y-1.5">
-                            <p className={`text-sm font-bold ${noteStyle.title}`}>
-                              {sect.note.title}
-                            </p>
-                            <p className="whitespace-pre-line text-sm leading-7 sm:text-[15px]">
-                              {sect.note.content}
-                            </p>
-                          </div>
-                        </div>
-                      )}
-
-                      {sect.bullets && sect.bullets.length > 0 && (
-                        <ul className="space-y-3 rounded-xl border border-paper-line bg-paper-panel/70 p-4 sm:p-5">
-                          {sect.bullets.map((bullet, bIdx) => (
-                            <li key={bIdx} className="flex items-start gap-3">
-                              <span
-                                aria-hidden="true"
-                                className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-steel-blue text-xs font-bold text-white"
-                              >
-                                ✓
-                              </span>
-                              <span className="text-[15px] leading-7 text-stone-800 sm:text-base">
-                                {bullet}
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </section>
-                  )
-                })}
-              </div>
-            </div>
-
-            {article.conclusion && (
+            <div className="mx-auto w-full max-w-3xl min-w-0 space-y-6 lg:col-start-1 lg:row-start-1">
               <section
-                aria-labelledby="conclusion-heading"
-                className="rounded-2xl bg-steel-canvas p-6 text-steel-silver sm:p-8"
+                aria-labelledby="summary-heading"
+                className="rounded-r-xl border-l-4 border-steel-blue bg-steel-wash/60 px-4 py-4 sm:px-5 sm:py-5"
               >
-                <h2
-                  id="conclusion-heading"
-                  className="flex items-center gap-2 text-sm font-bold text-steel-accent"
-                >
-                  <Bookmark size={16} aria-hidden="true" />
-                  まとめ
-                </h2>
-                <p className="mt-3 whitespace-pre-line text-[15px] leading-[1.9] text-steel-silver/95 sm:text-base">
-                  {article.conclusion}
+                <h2 id="summary-heading" className="text-sm font-bold text-steel-blue">この記事の要約</h2>
+                <p className="mt-1.5 whitespace-pre-line text-base leading-[1.9] text-stone-800">
+                  {article.overview}
                 </p>
               </section>
-            )}
 
-            {(!webMembershipsPaused || isLoggedIn) && (
-              <ArticleInteractions
-                articleId={articleId}
-                initialIsFavorite={isFavorite}
-                initialIsRead={isRead}
-                theme="paper"
-              />
-            )}
+              {article.image && (
+                <img src={article.image} alt="" className="aspect-[2/1] w-full rounded-xl object-cover" />
+              )}
+
+              <div className="rounded-xl bg-white px-3 py-5 sm:px-7 sm:py-8">
+                <div className="space-y-8 sm:space-y-10">
+                  {article.sections.map((sect, idx) => {
+                    const noteStyle = sect.note ? getNoteStyle(sect.note.type) : null
+                    return (
+                      <section
+                        key={idx}
+                        id={`section-${idx + 1}`}
+                        className="scroll-mt-32 space-y-4 border-b border-slate-200 pb-7 last:border-0 last:pb-0 sm:pb-9"
+                      >
+                        <h2 className="text-lg font-bold leading-snug text-slate-950 sm:text-[1.35rem]">
+                          {sect.title}
+                        </h2>
+
+                        <div className="space-y-4">
+                          {sect.paragraphs.map((p, pIdx) => (
+                            <p
+                              key={pIdx}
+                              className="whitespace-pre-line text-base leading-[1.95] text-slate-800 sm:text-[17px]"
+                            >
+                              {p}
+                            </p>
+                          ))}
+                        </div>
+
+                        {sect.note && noteStyle && (
+                          <div
+                            className={`flex gap-3 rounded-xl border p-4 sm:p-5 ${noteStyle.container}`}
+                          >
+                            {noteStyle.icon}
+                            <div className="min-w-0 space-y-1.5">
+                              <p className={`text-sm font-bold ${noteStyle.title}`}>
+                                {sect.note.title}
+                              </p>
+                              <p className="whitespace-pre-line text-sm leading-7 sm:text-[15px]">
+                                {sect.note.content}
+                              </p>
+                            </div>
+                          </div>
+                        )}
+
+                        {sect.bullets && sect.bullets.length > 0 && (
+                          <ul className="space-y-3 rounded-xl border border-paper-line bg-paper-panel/70 p-4 sm:p-5">
+                            {sect.bullets.map((bullet, bIdx) => (
+                              <li key={bIdx} className="flex items-start gap-3">
+                                <span
+                                  aria-hidden="true"
+                                  className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-steel-blue text-xs font-bold text-white"
+                                >
+                                  ✓
+                                </span>
+                                <span className="text-[15px] leading-7 text-stone-800 sm:text-base">
+                                  {bullet}
+                                </span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </section>
+                    )
+                  })}
+                </div>
+              </div>
+
+              {article.conclusion && (
+                <section
+                  aria-labelledby="conclusion-heading"
+                  className="rounded-2xl bg-steel-canvas p-6 text-steel-silver sm:p-8"
+                >
+                  <h2
+                    id="conclusion-heading"
+                    className="flex items-center gap-2 text-sm font-bold text-steel-accent"
+                  >
+                    <Bookmark size={16} aria-hidden="true" />
+                    まとめ
+                  </h2>
+                  <p className="mt-3 whitespace-pre-line text-[15px] leading-[1.9] text-steel-silver/95 sm:text-base">
+                    {article.conclusion}
+                  </p>
+                </section>
+              )}
+
+              {(!webMembershipsPaused || isLoggedIn) && (
+                <ArticleInteractions
+                  articleId={articleId}
+                  initialIsFavorite={isFavorite}
+                  initialIsRead={isRead}
+                  theme="paper"
+                />
+              )}
+            </div>
           </div>
         )}
 
-        <footer className="mt-10 space-y-4 border-t border-paper-line pt-8">
+        <footer className="mx-auto mt-8 max-w-5xl space-y-4 border-t border-slate-200 pt-6">
+          {!isLocked && (article.tags.length > 0 || article.obstacleTag) && (
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-stone-600">
+              {article.obstacleTag && (
+                <Link
+                  href={`${basePath}/articles?tab=basic&obstacle=${encodeURIComponent(article.obstacleTag)}`}
+                  className="site-focus inline-flex min-h-11 items-center font-semibold text-steel-blue underline underline-offset-4"
+                >
+                  {article.obstacleTag}に関する記事
+                </Link>
+              )}
+              {article.tags.map((tag) => <span key={tag}>#{tag}</span>)}
+            </div>
+          )}
           {article.nextArticle && (
             <Link
               href={`${basePath}/${article.nextArticle.slug}`}

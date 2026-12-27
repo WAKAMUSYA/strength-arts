@@ -178,6 +178,18 @@ body {
     @apply border-steel-blue bg-steel-blue text-white;
   }
 
+  .site-lab {
+    --lab-nav-top: 65px;
+    --site-panel: #fff;
+    --site-line: #d8e0e9;
+    background-color: #f4f7fb;
+    color: #171f2a;
+  }
+
+  body:has(> header.site-steel) .site-lab {
+    --lab-nav-top: 57px;
+  }
+
   .site-focus:focus-visible {
     @apply outline outline-2 outline-offset-4;
     outline-color: var(--site-accent, #f87171);

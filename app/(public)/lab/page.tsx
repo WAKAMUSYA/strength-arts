@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import LabSectionLinks from '@/components/LabSectionLinks'
 
 const big3Labs = [
@@ -50,35 +50,35 @@ export const metadata: Metadata = {
 
 export default function LabPage() {
   return (
-    <main className="site-paper site-paper-blue">
-      <section className="border-b border-paper-line">
-        <div className="site-container grid items-center gap-8 py-10 sm:py-14 md:grid-cols-[1fr_0.9fr] lg:gap-16">
+    <main className="site-paper site-paper-blue site-lab">
+      <section className="site-steel site-steel-halo border-b border-steel-line">
+        <div className="site-container grid items-center gap-8 py-8 sm:py-12 md:grid-cols-[1fr_0.75fr] lg:gap-16">
           <div>
             <h1 className="site-title">研究所</h1>
-            <p className="mt-4 max-w-xl text-base leading-8 text-stone-700 sm:text-lg">
+            <p className="mt-4 max-w-xl text-base leading-7 text-steel-silver/90 sm:text-lg">
               トレーニングの基本から、競技のパフォーマンスや身体操作まで。気になる種目やテーマから研究所を探せます。
             </p>
-            <LabSectionLinks label="研究所のカテゴリ" links={labGroups.map(({ id, title }) => ({ id, title }))} className="mt-6" />
+            <LabSectionLinks label="研究所のカテゴリ" links={labGroups.map(({ id, title }) => ({ id, title }))} className="mt-5" />
           </div>
-          <div className="relative aspect-[2/1] overflow-hidden rounded-2xl bg-stone-200 md:aspect-[4/3]">
-            <Image src="/coach.jpg" alt="" fill priority sizes="(min-width: 1152px) 480px, (min-width: 768px) 44vw, 94vw" className="object-cover" />
+          <div className="relative hidden aspect-[2/1] overflow-hidden rounded-2xl md:block">
+            <Image src="/coach.jpg" alt="" fill sizes="(min-width: 1152px) 480px, (min-width: 768px) 44vw, 94vw" className="object-cover" />
           </div>
         </div>
       </section>
 
-      <div className="site-container divide-y divide-paper-line py-4 sm:py-8">
+      <div className="site-container space-y-8 py-7 sm:space-y-12 sm:py-12">
         {labGroups.map(({ id: category, title, labs }) => (
-          <section key={category} id={category} aria-labelledby={`${category}-title`} className="grid scroll-mt-20 gap-5 py-9 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-8 lg:grid-cols-[14rem_minmax(0,1fr)]">
-            <h2 id={`${category}-title`} className="text-xl font-semibold tracking-tight sm:text-2xl">{title}</h2>
-            <ul className="grid gap-3 sm:grid-cols-2">
+          <section key={category} id={category} aria-labelledby={`${category}-title`} className="scroll-mt-20">
+            <h2 id={`${category}-title`} className="mb-3 text-xl font-bold tracking-tight sm:mb-4 sm:text-2xl">{title}</h2>
+            <ul className="site-panel grid overflow-hidden sm:grid-cols-2 [&>li+li]:border-t [&>li]:border-slate-200 sm:[&>li:nth-child(2)]:border-t-0 sm:[&>li:nth-child(even)]:border-l">
               {labs.map(({ id, title, desc, href }) => (
                 <li key={id}>
-                  <Link href={href} className="site-panel site-focus group grid h-full grid-cols-[minmax(0,1fr)_auto] gap-3 p-5 transition-colors hover:border-steel-blue">
+                  <Link href={href} className="site-focus group grid h-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3.5 transition-colors hover:bg-slate-50 focus-visible:outline-offset-[-3px] sm:p-5">
                     <div>
                       <h3 className="text-base font-semibold leading-7 group-hover:text-steel-blue sm:text-lg">{title}</h3>
                       <p className="mt-1 text-sm leading-6 text-stone-600">{desc}</p>
                     </div>
-                    <ArrowUpRight size={18} className="mt-1 text-steel-blue motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
+                    <ChevronRight size={18} className="mt-1 text-steel-blue motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
                   </Link>
                 </li>
               ))}
