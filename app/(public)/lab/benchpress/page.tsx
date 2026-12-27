@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight, ChevronDown } from 'lucide-react'
 import type { LabResearchPaper } from '@/components/lab/types'
@@ -52,46 +53,107 @@ const RESEARCH_PAPERS: LabResearchPaper[] = [
 
 const basePath = '/lab/benchpress'
 
+const topics = [
+  { tab: 'basic', title: '基本理論', description: 'フォーム・グリップ・バーの軌道' },
+  { tab: 'applied', title: '応用・探究', description: '肩甲骨の使い方・可動域・力の伝え方' },
+  { tab: 'program', title: '実践プログラム', description: '練習の組み方と重量アップに向けた計画' },
+] as const
+
 export default function BenchpressLabPage() {
   const firstArticle = BENCHPRESS_ARTICLES.find((article) => article.roadmapNumber === 1)
 
   return (
     <main className="site-paper site-paper-blue site-lab pb-12">
       <header className="site-steel site-steel-halo border-b border-steel-line">
-        <div className="site-container max-w-3xl pb-8 pt-4 sm:pb-12 sm:pt-6">
+        <div className="site-container pb-5 pt-3 sm:pb-8 sm:pt-5">
           <Link href="/lab" className="site-focus inline-flex min-h-11 items-center gap-2 text-sm font-medium text-steel-silver/90 hover:underline">
             <ArrowLeft size={16} aria-hidden="true" />
             研究所一覧
           </Link>
-          <h1 className="mt-2 text-[clamp(1.75rem,5vw,3rem)] font-bold leading-tight tracking-tight">
-            ベンチプレス研究所
-          </h1>
-          <p className="mt-3 max-w-md text-base leading-7 text-steel-silver/90">
-            フォームの基本から、重量を伸ばすための練習まで。
-          </p>
-          <Link href={`${basePath}/articles`} className="site-button site-focus mt-5 bg-steel-silver text-steel-canvas hover:bg-steel-accent">
-            記事一覧を見る <ArrowRight size={16} aria-hidden="true" />
-          </Link>
+          <div className="mt-2 grid items-center gap-5 md:grid-cols-[1fr_1.1fr] md:gap-9 lg:gap-14">
+            <div>
+              <h1 className="text-[clamp(1.75rem,4.5vw,3.25rem)] font-bold leading-tight tracking-tight">
+                ベンチプレス研究所
+              </h1>
+              <p className="mt-3 max-w-md text-base leading-7 text-steel-silver/90 sm:text-lg">
+                フォームの基本から、重量を伸ばすための練習まで。
+              </p>
+              <Link href={`${basePath}/articles`} className="site-button site-focus mt-4 bg-steel-silver text-steel-canvas hover:bg-steel-accent sm:mt-5">
+                記事一覧を見る <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="relative aspect-[2/1] overflow-hidden rounded-xl bg-steel-surface md:aspect-[5/3]">
+              <Image
+                src="/benchpress.jpg"
+                alt=""
+                fill
+                priority
+                sizes="(min-width: 1152px) 540px, (min-width: 768px) 50vw, 100vw"
+                className="object-cover object-[center_57%]"
+              />
+            </div>
+          </div>
         </div>
       </header>
 
-      <div className="site-container max-w-3xl space-y-5 py-6 sm:py-9">
-        {firstArticle && (
-          <section id="roadmap" aria-labelledby="first-article-title" className="scroll-mt-20">
-            <h2 id="first-article-title" className="mb-2 text-sm font-semibold text-steel-blue">
-              最初に読む
+      <div className="site-container space-y-7 py-7 sm:space-y-9 sm:py-10">
+        <div className="grid gap-7 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] md:gap-8 lg:gap-12">
+          {firstArticle && (
+            <section id="roadmap" aria-labelledby="first-article-title" className="scroll-mt-20">
+              <h2 id="first-article-title" className="mb-3 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+                最初に読む
+              </h2>
+              <Link
+                href={`${basePath}/${firstArticle.slug}`}
+                className="site-panel site-focus group grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)] overflow-hidden transition-colors hover:border-steel-blue sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+              >
+                {firstArticle.image && (
+                  <div className="relative min-h-32 bg-slate-200 sm:min-h-44">
+                    <Image
+                      src={firstArticle.image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1152px) 240px, (min-width: 768px) 24vw, 34vw"
+                      className="object-cover object-[58%_center]"
+                    />
+                  </div>
+                )}
+                <div className="flex flex-col items-start justify-center p-4 sm:p-5">
+                  <p className="text-xs font-semibold text-steel-blue">第1回・フォームの基本</p>
+                  <h3 className="mt-1.5 text-base font-bold leading-snug text-slate-900 group-hover:text-steel-blue sm:text-lg">
+                    {firstArticle.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-700">{firstArticle.desc}</p>
+                  <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-steel-blue">
+                    記事を読む <ArrowRight size={15} aria-hidden="true" />
+                  </span>
+                </div>
+              </Link>
+            </section>
+          )}
+
+          <nav aria-labelledby="topic-title">
+            <h2 id="topic-title" className="mb-3 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+              テーマから探す
             </h2>
-            <Link
-              href={`${basePath}/${firstArticle.slug}`}
-              className="site-panel site-focus group flex items-center justify-between gap-4 p-4 transition-colors hover:border-steel-blue sm:p-5"
-            >
-              <span className="text-base font-semibold leading-snug text-slate-900 group-hover:text-steel-blue sm:text-lg">
-                {firstArticle.title}
-              </span>
-              <ArrowRight size={17} className="shrink-0 text-steel-blue" aria-hidden="true" />
-            </Link>
-          </section>
-        )}
+            <ul className="site-panel divide-y divide-slate-200 px-4 sm:px-5">
+              {topics.map(({ tab, title, description }) => (
+                <li key={tab}>
+                  <Link
+                    href={`${basePath}/articles?tab=${tab}`}
+                    className="site-focus group flex min-h-14 items-center justify-between gap-4 rounded-md py-3"
+                  >
+                    <span className="min-w-0">
+                      <span className="block font-semibold leading-snug text-slate-900 group-hover:text-steel-blue">{title}</span>
+                      <span className="mt-0.5 block text-sm leading-6 text-slate-700">{description}</span>
+                    </span>
+                    <ArrowRight size={16} className="shrink-0 text-steel-blue" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
 
         <details id="research" className="group scroll-mt-20 border-y border-slate-200">
           <summary className="site-focus flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 py-2 text-sm font-semibold text-slate-700 [&::-webkit-details-marker]:hidden">
