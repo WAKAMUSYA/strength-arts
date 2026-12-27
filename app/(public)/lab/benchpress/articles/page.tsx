@@ -9,13 +9,19 @@ const OBSTACLES: LabObstacle[] = [
   { label: '腰が反る', desc: 'アーチ形成で腰が痛む・浮いてしまう' },
 ]
 
+const articles = [...BENCHPRESS_ARTICLES].sort(
+  (a, b) => (a.roadmapNumber ?? Number.MAX_SAFE_INTEGER) - (b.roadmapNumber ?? Number.MAX_SAFE_INTEGER),
+)
+
 export default function BenchpressArticlesPage() {
   return (
     <LabArticlesView
       labTitle="ベンチプレス研究所"
       basePath="/lab/benchpress"
       articleIdPrefix="benchpress"
-      articles={BENCHPRESS_ARTICLES}
+      articles={articles}
+      defaultTab="all"
+      tabLabels={{ basic: '基本', applied: '応用', program: 'プログラム' }}
       obstacles={OBSTACLES}
     />
   )

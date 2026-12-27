@@ -19,7 +19,7 @@ import { getBulkArticleStatus, getSAMemberStatus } from '@/app/actions/sa-member
 import { webMembershipsPaused } from '@/data/web-memberships'
 import type { LabArticle, LabObstacle, LabTabLabels } from './types'
 
-type TabType = 'basic' | 'applied' | 'program'
+type TabType = LabArticle['type'] | 'all'
 
 interface LabArticlesViewProps {
   labTitle: string
@@ -29,12 +29,14 @@ interface LabArticlesViewProps {
   articles: readonly LabArticle[]
   obstacles?: readonly LabObstacle[]
   tabLabels?: LabTabLabels
+  defaultTab?: 'basic' | 'all'
 }
 
-function parseTab(value: string | null): TabType {
+function parseTab(value: string | null, defaultTab: 'basic' | 'all'): TabType {
+  if (value === 'basic') return 'basic'
   if (value === 'applied') return 'applied'
   if (value === 'program') return 'program'
-  return 'basic'
+  return defaultTab
 }
 
 function ArticlesContent({
@@ -43,12 +45,13 @@ function ArticlesContent({
   articles,
   obstacles = [],
   tabLabels,
+  defaultTab = 'basic',
 }: Omit<LabArticlesViewProps, 'labTitle' | 'description'>) {
   const router = useRouter()
   const searchParams = useSearchParams()
 
   const initialObstacle = searchParams.get('obstacle') || null
-  const initialTab: TabType = initialObstacle ? 'basic' : parseTab(searchParams.get('tab'))
+  const initialTab: TabType = initialObstacle ? 'basic' : parseTab(searchParams.get('tab'), defaultTab)
 
   const [activeTab, setActiveTab] = useState<TabType>(initialTab)
   const [selectedObstacle, setSelectedObstacle] = useState<string | null>(initialObstacle)
@@ -91,8 +94,8 @@ function ArticlesContent({
       return
     }
     setSelectedObstacle(null)
-    setActiveTab(parseTab(searchParams.get('tab')))
-  }, [searchParams])
+    setActiveTab(parseTab(searchParams.get('tab'), defaultTab))
+  }, [searchParams, defaultTab])
 
   const counts = useMemo(
     () => ({
@@ -138,7 +141,7 @@ function ArticlesContent({
   const filteredArticles = useMemo(() => {
     const q = query.trim().toLowerCase()
     return articles.filter((art) => {
-      if (art.type !== activeTab) return false
+      if (activeTab !== 'all' && art.type !== activeTab) return false
       if (activeTab === 'basic' && selectedObstacle && art.obstacleTag !== selectedObstacle) {
         return false
       }
@@ -168,13 +171,17 @@ function ArticlesContent({
     },
   ]
 
+  if (defaultTab === 'all') {
+    tabs.unshift({ id: 'all', label: 'すべて', count: articles.length })
+  }
+
   return (
     <div className="site-container py-5 sm:py-8">
       {/* タブ切替 */}
       <div
         role="group"
         aria-label="コラムカテゴリ"
-        className="grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-white p-1"
+        className={`grid gap-1 rounded-xl border border-slate-200 bg-white p-1 ${defaultTab === 'all' ? 'grid-cols-4' : 'grid-cols-3'}`}
       >
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id
@@ -383,6 +390,7 @@ export default function LabArticlesView({
   articles,
   obstacles = [],
   tabLabels,
+  defaultTab = 'basic',
 }: LabArticlesViewProps) {
   return (
     <main className="site-paper site-paper-blue site-lab min-h-screen pb-16">
@@ -418,6 +426,7 @@ export default function LabArticlesView({
           articles={articles}
           obstacles={obstacles}
           tabLabels={tabLabels}
+          defaultTab={defaultTab}
         />
       </Suspense>
     </main>
