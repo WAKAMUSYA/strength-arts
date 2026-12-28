@@ -70,3 +70,11 @@ export const benchpressTopicGroups = [
     slugs: ['accessory-lifts', 'frequency-volume', 'cns-fatigue'],
   },
 ]
+
+const lectureSlugs = new Set(benchpressLessons.map(({ article }) => article.slug))
+
+export const benchpressThemeArticles = BENCHPRESS_ARTICLES.filter(
+  (article) => article.type !== 'program' && !lectureSlugs.has(article.slug),
+)
+
+export const benchpressPrograms = BENCHPRESS_ARTICLES.filter((article) => article.type === 'program')

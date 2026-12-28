@@ -19,7 +19,7 @@ import { getBulkArticleStatus, getSAMemberStatus } from '@/app/actions/sa-member
 import { webMembershipsPaused } from '@/data/web-memberships'
 import type { LabArticle, LabObstacle, LabTabLabels } from './types'
 
-type TabType = LabArticle['type'] | 'all' | 'topics'
+type TabType = 'basic' | 'applied' | 'program'
 
 interface LabArticlesViewProps {
   labTitle: string
@@ -29,16 +29,12 @@ interface LabArticlesViewProps {
   articles: readonly LabArticle[]
   obstacles?: readonly LabObstacle[]
   tabLabels?: LabTabLabels
-  defaultTab?: 'basic' | 'all'
-  topicGroups?: readonly { id: string; title: string; slugs: readonly string[] }[]
 }
 
-function parseTab(value: string | null, defaultTab: 'basic' | 'all' | 'topics'): TabType {
-  if (defaultTab === 'topics' && value !== 'program') return 'topics'
-  if (value === 'basic') return 'basic'
+function parseTab(value: string | null): TabType {
   if (value === 'applied') return 'applied'
   if (value === 'program') return 'program'
-  return defaultTab
+  return 'basic'
 }
 
 function ArticlesContent({
@@ -47,21 +43,16 @@ function ArticlesContent({
   articles,
   obstacles = [],
   tabLabels,
-  defaultTab = 'basic',
-  topicGroups,
 }: Omit<LabArticlesViewProps, 'labTitle' | 'description'>) {
   const router = useRouter()
   const searchParams = useSearchParams()
 
-  const hasTopics = Boolean(topicGroups)
   const initialObstacle = searchParams.get('obstacle') || null
-  const initialTab: TabType = initialObstacle ? (hasTopics ? 'topics' : 'basic') : parseTab(searchParams.get('tab'), hasTopics ? 'topics' : defaultTab)
+  const initialTab: TabType = initialObstacle ? 'basic' : parseTab(searchParams.get('tab'))
 
   const [activeTab, setActiveTab] = useState<TabType>(initialTab)
   const [selectedObstacle, setSelectedObstacle] = useState<string | null>(initialObstacle)
   const [query, setQuery] = useState('')
-  const topic = topicGroups?.find(({ id }) => id === searchParams.get('topic'))
-  const showObstacle = activeTab === 'basic' || (activeTab === 'topics' && Boolean(selectedObstacle))
 
   const [statuses, setStatuses] = useState<
     Record<string, { isFavorite: boolean; isRead: boolean }>
@@ -96,12 +87,12 @@ function ArticlesContent({
     const obsParam = searchParams.get('obstacle')
     if (obsParam) {
       setSelectedObstacle(obsParam)
-      setActiveTab(hasTopics ? 'topics' : 'basic')
+      setActiveTab('basic')
       return
     }
     setSelectedObstacle(null)
-    setActiveTab(parseTab(searchParams.get('tab'), hasTopics ? 'topics' : defaultTab))
-  }, [searchParams, defaultTab, hasTopics])
+    setActiveTab(parseTab(searchParams.get('tab')))
+  }, [searchParams])
 
   const counts = useMemo(
     () => ({
@@ -126,7 +117,6 @@ function ArticlesContent({
     }
     const newParams = new URLSearchParams(searchParams.toString())
     newParams.set('tab', tab)
-    if (tab !== 'topics') newParams.delete('topic')
     if (tab !== 'basic') {
       newParams.delete('obstacle')
     }
@@ -136,8 +126,7 @@ function ArticlesContent({
   const handleObstacleChange = (obstacle: string | null) => {
     setSelectedObstacle(obstacle)
     const newParams = new URLSearchParams(searchParams.toString())
-    newParams.set('tab', hasTopics ? 'topics' : 'basic')
-    newParams.delete('topic')
+    newParams.set('tab', 'basic')
     if (obstacle) {
       newParams.set('obstacle', obstacle)
     } else {
@@ -146,24 +135,20 @@ function ArticlesContent({
     router.replace(`?${newParams.toString()}`, { scroll: false })
   }
 
-  const clearFilters = () => {
-    setQuery('')
-    if (selectedObstacle || topic) handleObstacleChange(null)
-  }
-
   const filteredArticles = useMemo(() => {
     const q = query.trim().toLowerCase()
     return articles.filter((art) => {
-      if (activeTab === 'topics' ? art.type === 'program' : activeTab !== 'all' && art.type !== activeTab) return false
-      if (topic && activeTab === 'topics' && !topic.slugs.includes(art.slug)) return false
-      if (showObstacle && selectedObstacle && art.obstacleTag !== selectedObstacle) return false
+      if (art.type !== activeTab) return false
+      if (activeTab === 'basic' && selectedObstacle && art.obstacleTag !== selectedObstacle) {
+        return false
+      }
       if (!q) return true
       const haystack = [art.title, art.subtitle ?? '', art.desc, art.category, ...art.tags]
         .join(' ')
         .toLowerCase()
       return haystack.includes(q)
     })
-  }, [articles, activeTab, selectedObstacle, query, showObstacle, topic])
+  }, [articles, activeTab, selectedObstacle, query])
 
   const tabs: { id: TabType; label: string; count: number }[] = [
     {
@@ -183,19 +168,13 @@ function ArticlesContent({
     },
   ]
 
-  if (hasTopics) {
-    tabs.splice(0, 2, { id: 'topics', label: 'テーマ別記事', count: counts.basic + counts.applied })
-  } else if (defaultTab === 'all') {
-    tabs.unshift({ id: 'all', label: 'すべて', count: articles.length })
-  }
-
   return (
     <div className="site-container py-5 sm:py-8">
       {/* タブ切替 */}
       <div
         role="group"
         aria-label="コラムカテゴリ"
-        className={`grid gap-1 rounded-xl border border-slate-200 bg-white p-1 ${hasTopics ? 'grid-cols-2' : defaultTab === 'all' ? 'grid-cols-4' : 'grid-cols-3'}`}
+        className="grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-white p-1"
       >
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id
@@ -254,27 +233,7 @@ function ArticlesContent({
           )}
         </div>
 
-        {activeTab === 'topics' && topicGroups && !selectedObstacle && (
-          <div className="relative">
-            <select
-              aria-label="テーマで絞り込む"
-              value={topic?.id ?? ''}
-              onChange={(event) => {
-                const params = new URLSearchParams(searchParams.toString())
-                params.set('tab', 'topics')
-                if (event.target.value) params.set('topic', event.target.value)
-                else params.delete('topic')
-                router.replace(`?${params.toString()}`, { scroll: false })
-              }}
-              className="site-focus min-h-12 w-full appearance-none rounded-xl border border-slate-300 bg-white pl-3 pr-9 text-base font-medium text-stone-800"
-            >
-              <option value="">すべてのテーマ</option>
-              {topicGroups.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}
-            </select>
-            <ChevronDown size={17} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-stone-600" aria-hidden="true" />
-          </div>
-        )}
-        {showObstacle && hasObstacleTags && (
+        {activeTab === 'basic' && hasObstacleTags && (
           <div className="relative">
             <select
               aria-label="悩み・壁から絞り込む"
@@ -307,10 +266,13 @@ function ArticlesContent({
             </span>
           )}
         </p>
-        {(selectedObstacle || query || (activeTab === 'topics' && topic)) && (
+        {(selectedObstacle || query) && (
           <button
             type="button"
-            onClick={clearFilters}
+            onClick={() => {
+              setQuery('')
+              if (selectedObstacle) handleObstacleChange(null)
+            }}
             className="site-focus min-h-11 shrink-0 px-2 text-sm font-semibold text-steel-blue hover:underline"
           >
             条件をリセット
@@ -395,10 +357,13 @@ function ArticlesContent({
           <p className="mt-1 text-sm text-stone-600">
             別のキーワードやタブでお試しください。
           </p>
-          {(selectedObstacle || query || (activeTab === 'topics' && topic)) && (
+          {(selectedObstacle || query) && (
             <button
               type="button"
-              onClick={clearFilters}
+              onClick={() => {
+                setQuery('')
+                if (selectedObstacle) handleObstacleChange(null)
+              }}
               className="site-button site-button-outline site-focus mt-5 bg-paper-base text-stone-900"
             >
               絞り込みをリセット
@@ -418,8 +383,6 @@ export default function LabArticlesView({
   articles,
   obstacles = [],
   tabLabels,
-  defaultTab = 'basic',
-  topicGroups,
 }: LabArticlesViewProps) {
   return (
     <main className="site-paper site-paper-blue site-lab min-h-screen pb-16">
@@ -436,11 +399,6 @@ export default function LabArticlesView({
             <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">記事一覧</h1>
             <span className="text-sm text-steel-silver/80">全 {articles.length} 本</span>
           </div>
-          {topicGroups && (
-            <Link href={`${basePath}#roadmap`} className="site-focus mt-1 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-steel-accent underline underline-offset-4">
-              講義一覧へ
-            </Link>
-          )}
           <p className="mt-2 max-w-2xl text-sm leading-6 text-steel-silver/90 sm:text-base">
             {description}
           </p>
@@ -460,8 +418,6 @@ export default function LabArticlesView({
           articles={articles}
           obstacles={obstacles}
           tabLabels={tabLabels}
-          defaultTab={defaultTab}
-          topicGroups={topicGroups}
         />
       </Suspense>
     </main>

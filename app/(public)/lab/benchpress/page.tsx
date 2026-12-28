@@ -2,7 +2,12 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight, ChevronDown } from 'lucide-react'
 import type { LabResearchPaper } from '@/components/lab/types'
-import { benchpressChapters, benchpressLessons, benchpressPath } from '@/data/benchpressCourse'
+import {
+  benchpressChapters, benchpressLessons, benchpressPath, benchpressPrograms,
+  benchpressThemeArticles, benchpressTopicGroups,
+} from '@/data/benchpressCourse'
+import { webMembershipsPaused } from '@/data/web-memberships'
+import Topics from './Topics'
 
 const RESEARCH_PAPERS: LabResearchPaper[] = [
   {
@@ -51,13 +56,34 @@ const RESEARCH_PAPERS: LabResearchPaper[] = [
   },
 ]
 
-const topics = [
-  { tab: 'topics', title: 'テーマ別記事', description: 'フォームや身体の使い方を、気になるテーマから調べる。' },
-  { tab: 'program', title: '実践プログラム', description: '練習に取り入れられる計画を探す。' },
+const tabs = [
+  { id: 'lectures', title: '講義一覧' },
+  { id: 'topics', title: 'テーマ別記事' },
+  { id: 'program', title: '実践プログラム' },
 ] as const
 
-export default function BenchpressLabPage() {
+export default function BenchpressLabPage({
+  searchParams,
+}: {
+  searchParams: { tab?: string; topic?: string; obstacle?: string }
+}) {
+  const tab = searchParams.tab
+  const activeTab = tab === 'topics' || tab === 'program' ? tab : 'lectures'
+  const obstacle = searchParams.obstacle
   const firstLesson = benchpressLessons[0]
+
+  const groups = benchpressTopicGroups.map(({ id, title, slugs }) => ({
+    id,
+    title,
+    articles: benchpressThemeArticles
+      .filter((article) => slugs.includes(article.slug) && (!obstacle || article.obstacleTag === obstacle))
+      .map((article) => ({
+        href: `${benchpressPath}/${article.slug}`,
+        title: article.title,
+        readTime: article.readTime,
+        searchText: [title, article.title, article.subtitle, article.desc, article.category, ...article.tags].join(' ').toLowerCase(),
+      })),
+  }))
 
   return (
     <main className="site-paper site-paper-blue site-lab pb-12">
@@ -81,7 +107,7 @@ export default function BenchpressLabPage() {
                     第1講から始める <ArrowRight size={16} aria-hidden="true" />
                   </Link>
                 )}
-                <Link href={`${benchpressPath}/articles`} className="site-focus inline-flex min-h-11 items-center text-sm font-semibold text-steel-accent underline underline-offset-4">
+                <Link href={`${benchpressPath}?tab=topics#roadmap`} className="site-focus inline-flex min-h-11 items-center text-sm font-semibold text-steel-accent underline underline-offset-4">
                   記事・プログラムを探す
                 </Link>
               </div>
@@ -101,51 +127,91 @@ export default function BenchpressLabPage() {
       </header>
 
       <div className="site-container space-y-7 py-7 sm:space-y-9 sm:py-10">
-        <section id="roadmap" aria-labelledby="course-title" className="scroll-mt-20">
-          <h2 id="course-title" className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">講義一覧</h2>
-          <div className="mt-4 grid gap-4 lg:grid-cols-3 lg:gap-5">
-            {benchpressChapters.map((chapter) => (
-              <section key={chapter.number} aria-labelledby={`chapter-${chapter.number}`} className="site-panel self-start overflow-hidden">
-                <div className="grid grid-cols-[minmax(0,1fr)_6rem] border-b border-slate-200 sm:grid-cols-[minmax(0,1fr)_8rem]">
-                  <div className="p-4 sm:p-5">
-                    <p className="text-sm font-semibold text-steel-blue">第{chapter.number}章</p>
-                    <h3 id={`chapter-${chapter.number}`} className="mt-1 text-lg font-bold leading-snug text-slate-900">{chapter.title}</h3>
-                  </div>
-                  <div className="relative min-h-20 bg-slate-200">
-                    <Image src={chapter.image} alt="" fill sizes="128px" className="object-cover" />
-                  </div>
-                </div>
-                <ol start={chapter.lessons[0]?.number} className="divide-y divide-slate-200 px-4 sm:px-5">
-                  {chapter.lessons.map(({ number, title, article }) => (
-                    <li key={article.slug}>
-                      <Link href={`${benchpressPath}/${article.slug}`} className="site-focus group flex min-h-12 items-center gap-3 rounded-sm py-3">
-                        <span className="shrink-0 text-sm font-semibold tabular-nums text-steel-blue">第{number}講</span>
-                        <span className="min-w-0 flex-1 text-base font-semibold leading-snug text-slate-900 group-hover:text-steel-blue">{title}</span>
-                        <ArrowRight size={15} className="shrink-0 text-steel-blue" aria-hidden="true" />
-                      </Link>
-                    </li>
-                  ))}
-                </ol>
-              </section>
+        <section id="roadmap" aria-label="研究所のコンテンツ" className="scroll-mt-20">
+          <nav aria-label="コンテンツの切り替え" className="grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-white p-1">
+            {tabs.map(({ id, title }) => (
+              <Link
+                key={id}
+                href={`${benchpressPath}${id === 'lectures' ? '' : `?tab=${id}`}#roadmap`}
+                scroll={false}
+                aria-current={activeTab === id ? 'page' : undefined}
+                className={`site-focus flex min-h-11 items-center justify-center rounded-lg px-1 py-2 text-center text-[13px] font-semibold leading-tight sm:text-base ${activeTab === id ? 'bg-steel-blue text-white' : 'text-slate-700 hover:bg-slate-100'}`}
+              >
+                {title}
+              </Link>
             ))}
-          </div>
-        </section>
+          </nav>
+          {activeTab === 'lectures' && (
+            <div className="mt-4 grid gap-4 lg:grid-cols-3 lg:gap-5">
+              {benchpressChapters.map((chapter) => (
+                <section key={chapter.number} aria-labelledby={`chapter-${chapter.number}`} className="site-panel self-start overflow-hidden">
+                  <div className="grid grid-cols-[minmax(0,1fr)_6rem] border-b border-slate-200 sm:grid-cols-[minmax(0,1fr)_8rem]">
+                    <div className="p-4 sm:p-5">
+                      <p className="text-sm font-semibold text-steel-blue">第{chapter.number}章</p>
+                      <h2 id={`chapter-${chapter.number}`} className="mt-1 text-lg font-bold leading-snug text-slate-900">{chapter.title}</h2>
+                    </div>
+                    <div className="relative min-h-20 bg-slate-200">
+                      <Image src={chapter.image} alt="" fill sizes="128px" className="object-cover" />
+                    </div>
+                  </div>
+                  <ol start={chapter.lessons[0]?.number} className="divide-y divide-slate-200 px-4 sm:px-5">
+                    {chapter.lessons.map(({ number, title, article }) => (
+                      <li key={article.slug}>
+                        <Link href={`${benchpressPath}/${article.slug}`} className="site-focus group flex min-h-12 items-center gap-3 rounded-sm py-3">
+                          <span className="shrink-0 text-sm font-semibold tabular-nums text-steel-blue">第{number}講</span>
+                          <span className="min-w-0 flex-1 text-base font-semibold leading-snug text-slate-900 group-hover:text-steel-blue">{title}</span>
+                          <ArrowRight size={15} className="shrink-0 text-steel-blue" aria-hidden="true" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+              ))}
+            </div>
+          )}
 
-        <nav aria-label="テーマ別記事と実践プログラム">
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {topics.map(({ tab, title, description }) => (
-              <li key={tab}>
-                <Link href={`${benchpressPath}/articles?tab=${tab}`} className="site-panel site-focus group flex h-full items-center justify-between gap-3 p-4 hover:border-steel-blue sm:p-5">
-                  <span>
-                    <span className="block font-bold text-slate-900 group-hover:text-steel-blue">{title}</span>
-                    <span className="mt-1 block text-sm leading-6 text-slate-700">{description}</span>
-                  </span>
-                  <ArrowRight size={16} className="shrink-0 text-steel-blue" aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+          {activeTab === 'topics' && (
+            <>
+              {obstacle && (
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-slate-700">
+                  <span>「{obstacle}」に関する記事</span>
+                  <Link href={`${benchpressPath}?tab=topics#roadmap`} scroll={false} className="site-focus inline-flex min-h-11 items-center font-semibold text-steel-blue underline">
+                    絞り込みを解除
+                  </Link>
+                </div>
+              )}
+              <Topics
+                key={obstacle ?? ''}
+                groups={groups}
+                activeGroup={searchParams.topic ?? (obstacle ? groups.find(({ articles }) => articles.length > 0)?.id : undefined)}
+              />
+            </>
+          )}
+
+          {activeTab === 'program' && (
+            <>
+              {webMembershipsPaused && (
+                <p className="mt-3 text-sm leading-6 text-slate-700">実践プログラムの提供は現在休止中です。</p>
+              )}
+              <ul className="site-panel mt-4 divide-y divide-slate-200 overflow-hidden">
+                {benchpressPrograms.map((article) => (
+                  <li key={article.slug}>
+                    <Link href={`${benchpressPath}/${article.slug}`} className="site-focus group flex items-center gap-3 p-4 hover:bg-slate-50 focus-visible:outline-offset-[-3px] sm:p-5">
+                      <div className="relative aspect-[4/3] w-20 shrink-0 overflow-hidden rounded-lg bg-slate-200 sm:w-28">
+                        <Image src={article.image} alt="" fill sizes="112px" className="object-cover" />
+                      </div>
+                      <span className="min-w-0 flex-1 text-sm font-bold leading-snug text-slate-900 group-hover:text-steel-blue sm:text-base">
+                        {article.title}
+                        <span className="mt-1 block text-xs font-medium text-slate-600">{article.level} · {article.readTime}</span>
+                      </span>
+                      <ArrowRight size={16} className="shrink-0 text-steel-blue" aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </section>
 
         <details id="research" className="group scroll-mt-20 border-y border-slate-200">
           <summary className="site-focus flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 py-2 text-sm font-semibold text-slate-700 [&::-webkit-details-marker]:hidden">

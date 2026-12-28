@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import LabArticleDetailView from '@/components/lab/LabArticleDetailView'
 import { BENCHPRESS_ARTICLES } from '@/data/benchpressArticles'
-import { benchpressLessons, benchpressPath } from '@/data/benchpressCourse'
+import { benchpressLessons, benchpressPath, benchpressTopicGroups } from '@/data/benchpressCourse'
 import { getSAMemberStatus, getArticleStatus } from '@/app/actions/sa-member'
 
 export default async function ArticleDetailPage({
@@ -30,6 +30,7 @@ export default async function ArticleDetailPage({
     reflection: lesson.reflection,
     related: related ? { slug: related.slug, title: related.title } : undefined,
   }
+  const topic = benchpressTopicGroups.find(({ slugs }) => slugs.includes(slug))
   const category = article.type === 'program' ? '実践プログラム' : 'テーマ別記事'
 
   return (
@@ -45,7 +46,7 @@ export default async function ArticleDetailPage({
         label: '講義一覧',
         category: lesson.chapterTitle,
       } : {
-        href: `${benchpressPath}/articles?tab=${article.type === 'program' ? 'program' : 'topics'}`,
+        href: `${benchpressPath}?tab=${article.type === 'program' ? 'program' : 'topics'}${topic ? `&topic=${topic.id}` : ''}#roadmap`,
         label: category,
         category,
       }}
