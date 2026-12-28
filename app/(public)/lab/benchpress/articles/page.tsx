@@ -1,6 +1,8 @@
+import { redirect } from 'next/navigation'
 import LabArticlesView from '@/components/lab/LabArticlesView'
 import type { LabObstacle } from '@/components/lab/types'
 import { BENCHPRESS_ARTICLES } from '@/data/benchpressArticles'
+import { benchpressLessons, benchpressPath, benchpressTopicGroups } from '@/data/benchpressCourse'
 
 const OBSTACLES: LabObstacle[] = [
   { label: '胸に入らない', desc: '大胸筋に刺激を集中させたい' },
@@ -9,19 +11,28 @@ const OBSTACLES: LabObstacle[] = [
   { label: '腰が反る', desc: 'アーチ形成で腰が痛む・浮いてしまう' },
 ]
 
-const articles = [...BENCHPRESS_ARTICLES].sort(
-  (a, b) => (a.roadmapNumber ?? Number.MAX_SAFE_INTEGER) - (b.roadmapNumber ?? Number.MAX_SAFE_INTEGER),
-)
+const lectureSlugs = new Set(benchpressLessons.map(({ article }) => article.slug))
+const articles = BENCHPRESS_ARTICLES.filter(({ slug }) => !lectureSlugs.has(slug))
 
-export default function BenchpressArticlesPage() {
+export default function BenchpressArticlesPage({
+  searchParams,
+}: {
+  searchParams: { obstacle?: string | string[] }
+}) {
+  const obstacle = searchParams.obstacle
+  if (typeof obstacle === 'string' && !articles.some((article) => article.type !== 'program' && article.obstacleTag === obstacle)) {
+    const lesson = BENCHPRESS_ARTICLES.find((article) => lectureSlugs.has(article.slug) && article.obstacleTag === obstacle)
+    if (lesson) redirect(`${benchpressPath}/${lesson.slug}`)
+  }
+
   return (
     <LabArticlesView
       labTitle="ベンチプレス研究所"
-      basePath="/lab/benchpress"
+      basePath={benchpressPath}
       articleIdPrefix="benchpress"
+      description="気になるテーマの記事や、練習に使うプログラムを探せます。"
       articles={articles}
-      defaultTab="all"
-      tabLabels={{ basic: '基本', applied: '応用', program: 'プログラム' }}
+      topicGroups={benchpressTopicGroups}
       obstacles={OBSTACLES}
     />
   )

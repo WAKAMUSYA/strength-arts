@@ -26,6 +26,12 @@ interface LabArticleDetailViewProps {
   isRead: boolean
   isLoggedIn: boolean
   tabLabels?: LabTabLabels
+  navigation?: { href: string; label: string; category: string }
+  lecture?: {
+    position: string
+    reflection: string
+    related?: { slug: string; title: string }
+  }
 }
 
 function SectionLinks({ sections }: { sections: LabArticle['sections'] }) {
@@ -55,6 +61,8 @@ export default function LabArticleDetailView({
   isRead,
   isLoggedIn,
   tabLabels,
+  navigation,
+  lecture,
 }: LabArticleDetailViewProps) {
   const labels = {
     basic: tabLabels?.basic ?? '基本理論',
@@ -62,8 +70,9 @@ export default function LabArticleDetailView({
     program: tabLabels?.program ?? '実践プログラム',
   }
 
-  const backHref = `${basePath}/articles?tab=${article.type}`
-  const typeLabel = labels[article.type]
+  const backHref = navigation?.href ?? `${basePath}/articles?tab=${article.type}`
+  const typeLabel = navigation?.category ?? labels[article.type]
+  const backLabel = navigation?.label ?? `${typeLabel}一覧`
   const hasContents = !isLocked && article.sections.length >= 2
 
   const getNoteStyle = (type: 'warning' | 'info' | 'success') => {
@@ -102,7 +111,7 @@ export default function LabArticleDetailView({
             className="site-focus inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-steel-blue hover:underline"
           >
             <ArrowLeft size={16} className="shrink-0" aria-hidden="true" />
-            {typeLabel}一覧
+            {backLabel}
           </Link>
           <Link href={basePath} className="site-focus hidden min-h-11 items-center text-sm font-medium text-stone-700 hover:underline lg:inline-flex">
             {labTitle}
@@ -119,7 +128,8 @@ export default function LabArticleDetailView({
         <header className="mx-auto max-w-5xl border-b border-slate-200 pb-5 sm:pb-7">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-stone-600">
             <span className="font-semibold text-steel-blue">{typeLabel}</span>
-            {typeof article.roadmapNumber === 'number' && (
+            {lecture && <span>{lecture.position}</span>}
+            {!lecture && typeof article.roadmapNumber === 'number' && (
               <span>STEP {String(article.roadmapNumber).padStart(2, '0')}</span>
             )}
             <span>{article.level}</span>
@@ -308,9 +318,15 @@ export default function LabArticleDetailView({
         )}
 
         <footer className="mx-auto mt-8 max-w-5xl space-y-4 border-t border-slate-200 pt-6">
+          {!isLocked && lecture && (
+            <section className="rounded-xl border-l-4 border-steel-blue bg-steel-wash/60 px-4 py-4 sm:p-5">
+              <h2 className="font-bold text-steel-blue">次の練習で確かめること</h2>
+              <p className="mt-1.5 text-base leading-7 text-slate-800">{lecture.reflection}</p>
+            </section>
+          )}
           {!isLocked && (article.tags.length > 0 || article.obstacleTag) && (
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-stone-600">
-              {article.obstacleTag && (
+              {article.obstacleTag && !lecture && !navigation && (
                 <Link
                   href={`${basePath}/articles?tab=basic&obstacle=${encodeURIComponent(article.obstacleTag)}`}
                   className="site-focus inline-flex min-h-11 items-center font-semibold text-steel-blue underline underline-offset-4"
@@ -328,7 +344,7 @@ export default function LabArticleDetailView({
             >
               <div className="min-w-0">
                 <span className="block text-xs font-semibold text-steel-blue">
-                  次の記事を読む
+                  {lecture ? '次の講義' : '次の記事を読む'}
                 </span>
                 <span className="mt-1 block text-base font-bold leading-snug text-stone-900 group-hover:text-steel-blue sm:text-lg">
                   {article.nextArticle.title}
@@ -342,13 +358,26 @@ export default function LabArticleDetailView({
             </Link>
           )}
 
+          {!isLocked && lecture?.related && (
+            <Link
+              href={`${basePath}/${lecture.related.slug}`}
+              className="site-panel site-focus group flex items-center justify-between gap-4 p-4 hover:border-steel-blue sm:p-5"
+            >
+              <span className="min-w-0">
+                <span className="block text-xs font-semibold text-steel-blue">あわせて読む</span>
+                <span className="mt-1 block font-semibold leading-snug text-slate-900 group-hover:text-steel-blue">{lecture.related.title}</span>
+              </span>
+              <ArrowRight size={17} className="shrink-0 text-steel-blue" aria-hidden="true" />
+            </Link>
+          )}
+
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <Link
               href={backHref}
               className="site-button site-button-outline site-focus w-full justify-center bg-paper-panel text-stone-900 sm:w-auto"
             >
               <ArrowLeft size={16} aria-hidden="true" />
-              {typeLabel}一覧へ戻る
+              {backLabel}へ戻る
             </Link>
             <Link
               href={basePath}
