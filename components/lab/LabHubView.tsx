@@ -7,7 +7,6 @@ import {
   ExternalLink,
 } from 'lucide-react'
 import LabIntro from '@/components/LabIntro'
-import { webMembershipsPaused } from '@/data/web-memberships'
 import type {
   LabArticle,
   LabObstacle,
@@ -59,7 +58,6 @@ function ArticlePreviews({ articles, basePath }: { articles: readonly LabArticle
             <div className="min-w-0 flex-1">
               <p className="flex flex-wrap items-center gap-x-3 text-xs font-medium text-stone-600">
                 {art.level}
-                {art.type === 'program' && webMembershipsPaused && <span>会員向け・休止中</span>}
                 <span className="inline-flex items-center gap-1"><Clock size={13} aria-hidden="true" /> {art.readTime}</span>
               </p>
               <h3 className="mt-1 text-base font-bold leading-snug group-hover:text-steel-blue sm:text-lg">{art.title}</h3>

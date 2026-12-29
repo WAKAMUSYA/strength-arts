@@ -12,12 +12,12 @@ export default function LoginPage({
     return (
       <main className="site-paper min-h-[50vh]">
         <section className="site-section site-container">
-          <h1 className="site-heading">ウェブ会員サービスは休止中です</h1>
+          <h1 className="site-heading">サイトの閲覧に会員登録は不要です</h1>
           <p className="mt-5 max-w-xl leading-8 text-stone-700">
-            サイトへのログインと新規登録、月額プランの新規受付を停止しています。アプリは引き続きApp Storeからご利用いただけます。
+            研究所の記事や実践プログラム、アカデミーの講義はそのままお読みいただけます。
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/project#mobile-apps" className="site-button site-button-primary site-focus">アプリ一覧を見る</Link>
+            <Link href="/lab" className="site-button site-button-primary site-focus">研究所を見る</Link>
             <a href={membershipSupportHref} className="site-button site-button-outline site-focus">既存契約・請求のお問い合わせ</a>
           </div>
         </section>

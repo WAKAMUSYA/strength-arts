@@ -1,10 +1,9 @@
 import { notFound } from 'next/navigation'
 import LabArticleDetailView from '@/components/lab/LabArticleDetailView'
 import { BENCHPRESS_ARTICLES } from '@/data/benchpressArticles'
-import { benchpressEssayGroups, benchpressFeaturedEssays, benchpressLessons, benchpressPath, benchpressTopicGroups, isBenchpressEssay } from '@/data/benchpressCourse'
-import { getSAMemberStatus, getArticleStatus } from '@/app/actions/sa-member'
+import { benchpressEssayGroups, benchpressFeaturedEssays, benchpressFeaturedGuides, benchpressLessons, benchpressPath, benchpressTopicGroups, isBenchpressEssay } from '@/data/benchpressCourse'
 
-export default async function ArticleDetailPage({
+export default function ArticleDetailPage({
   params,
 }: {
   params: { slug: string }
@@ -15,11 +14,6 @@ export default async function ArticleDetailPage({
   if (!article) {
     return notFound()
   }
-
-  const { isMember, user } = await getSAMemberStatus()
-  const articleId = `benchpress/${slug}`
-  const { isFavorite, isRead } = await getArticleStatus(articleId)
-  const isLocked = !isMember && article.type === 'program'
 
   const lessonIndex = benchpressLessons.findIndex((lesson) => lesson.article.slug === slug)
   const lesson = benchpressLessons[lessonIndex]
@@ -32,13 +26,14 @@ export default async function ArticleDetailPage({
   }
   const isEssay = isBenchpressEssay(slug)
   const topicGroups = isEssay ? benchpressEssayGroups : benchpressTopicGroups
+  const featured = isEssay ? benchpressFeaturedEssays : benchpressFeaturedGuides
   const topic = topicGroups.find(({ slugs }) => slugs.includes(slug))
   const libraryTab = isEssay ? 'essays' : 'guide'
   const category = isEssay ? 'SAの考察' : '実践ガイド'
   const libraryParams = new URLSearchParams({ tab: libraryTab })
   if (article.type === 'program') {
     libraryParams.set('topic', 'programs')
-  } else if (topic && !benchpressFeaturedEssays.includes(slug)) {
+  } else if (topic && !featured.includes(slug)) {
     libraryParams.set('topic', topic.id)
   }
 
@@ -60,11 +55,6 @@ export default async function ArticleDetailPage({
         category,
       }}
       lecture={lecture}
-      articleId={articleId}
-      isLocked={isLocked}
-      isFavorite={isFavorite}
-      isRead={isRead}
-      isLoggedIn={Boolean(user)}
     />
   )
 }

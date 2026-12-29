@@ -70,7 +70,6 @@ export default function AcademyPage() {
                 category={category}
                 lectures={categoryLectures}
                 baseHref="/academy/cpt/basics"
-                publicFullyOpenCount={2}
                 mockTestMap={webMembershipsPaused ? {} : cptMockTestMap}
                 mockTestBaseHref={webMembershipsPaused ? "/academy/cpt" : "/dashboard/academy/cpt"}
               />
@@ -92,7 +91,6 @@ export default function AcademyPage() {
                 category={category}
                 lectures={categoryLectures}
                 baseHref="/academy/basics"
-                publicFullyOpenCount={2}
                 mockTestBaseHref={webMembershipsPaused ? "/academy/cscs" : undefined}
               />
             );

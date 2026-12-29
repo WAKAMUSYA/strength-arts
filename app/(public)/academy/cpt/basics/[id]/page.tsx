@@ -5,16 +5,11 @@ import Link from 'next/link';
 import { ChevronLeft } from 'lucide-react';
 
 export default function PublicCptLecturePage({ params }: { params: { id: string } }) {
-  const FULLY_PUBLIC_PER_BLOCK = 2;
   const lecture = cptLectures.find((l) => l.id === params.id);
 
   if (!lecture) {
     notFound();
   }
-
-  const blockLectures = cptLectures.filter((l) => l.category === lecture.category);
-  const indexInBlock = blockLectures.findIndex((l) => l.id === lecture.id);
-  const isFullyPublic = indexInBlock >= 0 && indexInBlock < FULLY_PUBLIC_PER_BLOCK;
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8 md:py-12">
@@ -29,11 +24,9 @@ export default function PublicCptLecturePage({ params }: { params: { id: string 
       <LectureContent
         lecture={lecture}
         isMember={false}
-        gateContent={!isFullyPublic}
+        gateContent={false}
         nextLecturePath="/academy/cpt/basics"
         showMemberActions={false}
-        publicPreviewMaxHeightPx={900}
-        publicOverlayHeightPx={380}
       />
     </div>
   );

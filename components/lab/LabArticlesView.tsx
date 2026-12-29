@@ -13,9 +13,8 @@ import {
   Search,
   X,
   FileText,
-  Lock,
 } from 'lucide-react'
-import { getBulkArticleStatus, getSAMemberStatus } from '@/app/actions/sa-member'
+import { getBulkArticleStatus } from '@/app/actions/sa-member'
 import { webMembershipsPaused } from '@/data/web-memberships'
 import type { LabArticle, LabObstacle, LabTabLabels } from './types'
 
@@ -57,9 +56,10 @@ function ArticlesContent({
   const [statuses, setStatuses] = useState<
     Record<string, { isFavorite: boolean; isRead: boolean }>
   >({})
-  const [isMember, setIsMember] = useState<boolean | null>(webMembershipsPaused ? false : null)
 
   useEffect(() => {
+    if (webMembershipsPaused) return
+
     const fetchStatuses = async () => {
       const ids = articles.map((art) => `${articleIdPrefix}/${art.slug}`)
       try {
@@ -70,16 +70,6 @@ function ArticlesContent({
       }
     }
 
-    const checkAuth = async () => {
-      try {
-        const status = await getSAMemberStatus()
-        setIsMember(status.isMember)
-      } catch (e) {
-        console.error(e)
-      }
-    }
-
-    checkAuth()
     fetchStatuses()
   }, [articles, articleIdPrefix])
 
@@ -287,7 +277,6 @@ function ArticlesContent({
             const articleId = `${articleIdPrefix}/${art.slug}`
             const isRead = statuses[articleId]?.isRead
             const isFavorite = statuses[articleId]?.isFavorite
-            const isProgramLocked = art.type === 'program' && isMember === false
 
             return (
               <li key={art.id}>
@@ -316,12 +305,6 @@ function ArticlesContent({
                           <span className="inline-flex items-center gap-1 rounded-md bg-steel-wash px-2 py-0.5 font-semibold text-steel-blue">
                             <Bookmark size={12} className="fill-current" aria-hidden="true" />
                             保存済
-                          </span>
-                        )}
-                        {isProgramLocked && (
-                          <span className="inline-flex items-center gap-1 rounded-md bg-stone-200 px-2 py-0.5 font-semibold text-stone-700">
-                            <Lock size={12} aria-hidden="true" />
-                            {webMembershipsPaused ? '会員向け・休止中' : '会員限定'}
                           </span>
                         )}
                       </div>

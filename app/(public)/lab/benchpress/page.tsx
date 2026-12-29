@@ -4,9 +4,9 @@ import { ArrowLeft, ArrowRight, ChevronDown } from 'lucide-react'
 import type { LabResearchPaper } from '@/components/lab/types'
 import {
   benchpressChapters, benchpressLessons, benchpressPath, benchpressPrograms,
-  benchpressEssayGroups, benchpressFeaturedEssays, benchpressThemeArticles, benchpressTopicGroups,
+  benchpressEssayGroups, benchpressFeaturedEssays, benchpressFeaturedGuides, benchpressThemeArticles, benchpressTopicGroups,
 } from '@/data/benchpressCourse'
-import { webMembershipsPaused } from '@/data/web-memberships'
+import ArticleRow from './ArticleRow'
 import Topics from './Topics'
 
 const RESEARCH_PAPERS: LabResearchPaper[] = [
@@ -75,7 +75,8 @@ export default function BenchpressLabPage({
   const firstLesson = benchpressLessons[0]
 
   const groupDefinitions = activeTab === 'essays' ? benchpressEssayGroups : benchpressTopicGroups
-  const featuredEssays = benchpressFeaturedEssays.flatMap((slug) =>
+  const featuredSlugs = activeTab === 'essays' ? benchpressFeaturedEssays : benchpressFeaturedGuides
+  const featuredArticles = obstacle ? [] : featuredSlugs.flatMap((slug) =>
     benchpressThemeArticles.filter((article) => article.slug === slug),
   )
   const groups = groupDefinitions.map(({ id, title, slugs }) => ({
@@ -87,10 +88,21 @@ export default function BenchpressLabPage({
         href: `${benchpressPath}/${article.slug}`,
         title: article.title,
         readTime: article.readTime,
-        featured: activeTab === 'essays' && benchpressFeaturedEssays.includes(article.slug),
+        image: article.image,
+        featured: featuredArticles.some((featured) => featured.slug === article.slug),
         searchText: [title, article.title, article.subtitle, article.desc, article.category, ...article.tags].join(' ').toLowerCase(),
       })),
   }))
+
+  const featured = featuredArticles.length > 0 && (
+    <ul className="mt-4 grid gap-3 lg:grid-cols-3">
+      {featuredArticles.map((article) => (
+        <li key={article.slug} className="site-panel">
+          <ArticleRow href={`${benchpressPath}/${article.slug}`} title={article.title} image={article.image} />
+        </li>
+      ))}
+    </ul>
+  )
 
   return (
     <main className="site-paper site-paper-blue site-lab pb-12">
@@ -191,6 +203,7 @@ export default function BenchpressLabPage({
                 key={`guide-${obstacle ?? ''}`}
                 searchLabel="ガイド記事を検索"
                 groups={groups}
+                featured={featured}
                 activeGroup={searchParams.topic ?? (obstacle ? groups.find(({ articles }) => articles.length > 0)?.id : undefined)}
               />
               <details id="programs" open={showPrograms} className="site-panel group mt-4 scroll-mt-20 overflow-hidden">
@@ -199,22 +212,15 @@ export default function BenchpressLabPage({
                   <span className="shrink-0 text-sm text-slate-600">{benchpressPrograms.length}本</span>
                   <ChevronDown size={17} className="shrink-0 text-steel-blue group-open:rotate-180" aria-hidden="true" />
                 </summary>
-                {webMembershipsPaused && (
-                  <p className="border-t border-slate-200 px-4 py-3 text-sm leading-6 text-slate-700">実践プログラムの提供は現在休止中です。</p>
-                )}
                 <ul className="divide-y divide-slate-200 border-t border-slate-200">
                   {benchpressPrograms.map((article) => (
                     <li key={article.slug}>
-                      <Link href={`${benchpressPath}/${article.slug}`} className="site-focus group flex items-center gap-3 p-4 hover:bg-slate-50 focus-visible:outline-offset-[-3px] sm:p-5">
-                        <div className="relative aspect-[4/3] w-20 shrink-0 overflow-hidden rounded-lg bg-slate-200 sm:w-28">
-                          <Image src={article.image} alt="" fill sizes="112px" className="object-cover" />
-                        </div>
-                        <span className="min-w-0 flex-1 text-sm font-bold leading-snug text-slate-900 group-hover:text-steel-blue sm:text-base">
-                          {article.title}
-                          <span className="mt-1 block text-xs font-medium text-slate-600">{article.level} · {article.readTime}</span>
-                        </span>
-                        <ArrowRight size={16} className="shrink-0 text-steel-blue" aria-hidden="true" />
-                      </Link>
+                      <ArticleRow
+                        href={`${benchpressPath}/${article.slug}`}
+                        title={article.title}
+                        image={article.image}
+                        detail={`${article.level} · ${article.readTime}`}
+                      />
                     </li>
                   ))}
                 </ul>
@@ -230,21 +236,7 @@ export default function BenchpressLabPage({
                 groups={groups}
                 activeGroup={searchParams.topic}
                 searchLabel="SAの考察を検索"
-                featured={(
-                  <ul className="mt-4 grid gap-3 lg:grid-cols-3">
-                    {featuredEssays.map((article) => (
-                      <li key={article.slug}>
-                        <Link href={`${benchpressPath}/${article.slug}`} className="site-panel site-focus group flex h-full items-center gap-3 p-3 hover:border-steel-blue sm:gap-4 sm:p-4">
-                          <div className="relative aspect-[4/3] w-20 shrink-0 overflow-hidden rounded-lg bg-slate-200">
-                            <Image src={article.image} alt="" fill sizes="80px" className="object-cover" />
-                          </div>
-                          <span className="min-w-0 flex-1 text-sm font-bold leading-snug text-slate-900 group-hover:text-steel-blue">{article.title}</span>
-                          <ArrowRight size={16} className="shrink-0 text-steel-blue" aria-hidden="true" />
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                featured={featured}
               />
             </div>
           )}

@@ -79,6 +79,8 @@ export const benchpressThemeArticles = BENCHPRESS_ARTICLES.filter(
 
 export const benchpressPrograms = BENCHPRESS_ARTICLES.filter((article) => article.type === 'program')
 
+export const benchpressFeaturedGuides = ['safety-setting', 'barpath-analysis', 'frequency-volume']
+
 export const benchpressFeaturedEssays = ['kendo-grip-philosophy', 'bench-clamping-kinetics', 'body-bar-unity']
 
 export const benchpressEssayGroups = [
