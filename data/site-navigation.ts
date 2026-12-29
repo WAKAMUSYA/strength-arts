@@ -16,6 +16,7 @@ export const saTraining = {
   href: '/project/sa-training',
   appStoreHref: 'https://apps.apple.com/jp/app/sa-training/id6809072425',
   label: 'SA Training',
+  priceLabel: '300円・買い切り',
   iconSrc: '/sa-training/icon.jpg',
   description: 'その場で種目を選び、前回の重量と回数を見ながら、今日のセットを記録できるiPhoneアプリ。',
 };
@@ -28,7 +29,13 @@ export const trainerPath = {
   description: 'CPT・CSCSの資格学習と、食事指導やクライアント対応などのケース学習をまとめたiPhone・iPad向けアプリ。',
 };
 
-export const mobileApps = [
+export const mobileApps: {
+  href: string;
+  label: string;
+  description: string;
+  iconSrc: string;
+  priceLabel?: string;
+}[] = [
   saTraining,
   {
     href: '/project/handball-lab',

@@ -61,10 +61,11 @@ export default function ProjectPage() {
         <div className="site-container">
           <h2 id="mobile-apps-title" className="site-heading">スマホアプリ</h2>
           <div className="mt-7 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {mobileApps.map(({ href, label, description, iconSrc }) => (
+            {mobileApps.map(({ href, label, description, iconSrc, priceLabel }) => (
               <Link key={href} href={href} className="scroll-enter site-panel site-focus group flex flex-col p-6 transition-colors hover:border-steel-accent">
                 <Image src={iconSrc} alt="" width={48} height={48} className="h-12 w-12 rounded-xl" />
                 <h3 className="mt-4 text-xl font-semibold">{label}</h3>
+                {priceLabel && <p className="mt-1 text-sm font-semibold text-steel-accent">{priceLabel}</p>}
                 <p className="mb-5 mt-3 text-sm leading-7 text-slate-300">{description}</p>
                 <span className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-steel-accent">
                   アプリの詳細 <ArrowRight size={16} className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1" aria-hidden="true" />

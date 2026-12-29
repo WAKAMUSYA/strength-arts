@@ -99,7 +99,10 @@ export default function SATrainingProjectPage() {
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
               <AppStoreLink />
-              <p className="text-sm text-zinc-300">iPhone向け・買い切り</p>
+              <p className="text-sm text-zinc-300">
+                <strong className="font-semibold text-white">{saTraining.priceLabel}</strong>
+                <span className="block text-xs">日本のApp Store・iPhone向け</span>
+              </p>
             </div>
           </div>
 
@@ -244,7 +247,10 @@ export default function SATrainingProjectPage() {
           <div className="site-panel p-6 sm:p-8">
             <h2 className="site-heading text-white">次の1セットから。</h2>
             <p className="mt-4 leading-8 text-zinc-200">
-              SA Trainingは買い切りです。次のトレーニングで、まずは1セット記録してみてください。
+              次のトレーニングで、まずは1セット記録してみてください。
+              <span className="mt-2 block text-sm">
+                <strong className="font-semibold text-white">{saTraining.priceLabel}</strong>（日本のApp Store）
+              </span>
             </p>
             <div className="mt-6"><AppStoreLink /></div>
             <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
