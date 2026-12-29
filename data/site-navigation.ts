@@ -1,15 +1,8 @@
 export const mainLinks = [
-  { href: '/experience', label: '体験' },
-  { href: '/lab', label: '研究・知識' },
+  { href: '/experience', label: '身体実験' },
+  { href: '/lab', label: '研究所' },
   { href: '/project', label: 'プロダクト' },
   { href: '/about', label: 'SAについて' },
-];
-
-export const resourceLinks = [
-  { href: '/athlete', label: '競技別の記事' },
-  { href: '/bodymake', label: 'トレーニング' },
-  { href: '/special', label: '身体操作' },
-  { href: '/academy', label: 'アカデミー' },
 ];
 
 export const saTraining = {

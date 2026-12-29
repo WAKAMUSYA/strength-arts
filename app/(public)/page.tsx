@@ -1,11 +1,10 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { resourceLinks, saTraining } from '@/data/site-navigation';
+import { saTraining } from '@/data/site-navigation';
 
 const nextSteps = [
-  { label: '研究', title: '動きを探究する', text: '身体操作やトレーニングを、実践と観察の両方から考える。', href: '/lab' },
-  { label: '記事', title: '知識を広げる', text: '競技、トレーニング、身体について蓄積したコンテンツ。', href: '/athlete' },
+  { label: '研究所', title: '動きを探究する', text: '身体操作やトレーニングを、実践と観察の両方から考える。', href: '/lab' },
   { label: 'プロダクト', title: '実践を支える道具', text: '記録し、考え、共有するためのアプリ。', href: '/project' },
 ];
 
@@ -29,7 +28,7 @@ export default function Home() {
               SA Trainingを見る <ArrowRight size={16} aria-hidden="true" />
             </Link>
             <Link href="/experience" className="site-button site-button-outline site-focus">
-              体験を見てみる
+              身体で試してみる
             </Link>
           </div>
         </div>
@@ -76,9 +75,9 @@ export default function Home() {
       <section className="site-paper-blue site-section site-container">
         <h2 className="site-heading">気になったことから、深める。</h2>
         <p className="mt-4 max-w-2xl leading-8 text-stone-700">
-          答えを急がず、試したことを手がかりに。研究所や記事、実践の道具にもつながっていきます。
+          答えを急がず、試したことを手がかりに。研究所や実践の道具へ、気になったところから進めます。
         </p>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
           {nextSteps.map(({ label, title, text, href }) => (
             <Link key={href} href={href} className="scroll-enter site-panel site-focus group flex flex-col p-6 transition-colors hover:border-steel-blue">
               <p className="site-kicker">{label}</p>
@@ -88,13 +87,6 @@ export default function Home() {
             </Link>
           ))}
         </div>
-        <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-1 text-sm text-stone-700">
-          {resourceLinks.filter(({ href }) => href !== '/athlete').map(({ href, label }) => (
-            <li key={href}>
-              <Link href={href} className="site-focus inline-block rounded-sm py-2 hover:text-steel-blue">{label}</Link>
-            </li>
-          ))}
-        </ul>
       </section>
 
       <section className="site-paper-blue site-section site-container border-t border-paper-line">

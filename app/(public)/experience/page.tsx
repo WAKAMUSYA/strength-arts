@@ -18,7 +18,7 @@ export default function ExperiencePage() {
           <span className="text-sm text-stone-700">001 / 認識 / 数分</span>
           <h2 className="mt-4 text-3xl font-semibold">右手を挙げる</h2>
           <p className="mt-4 text-stone-700">「足までが右手」と考えて、肩の感覚を比べてみます。道具を使う発展ステップもあります。</p>
-          <span className="mt-8 inline-block text-sm font-semibold text-red-800 group-hover:text-red-800">体験する →</span>
+          <span className="mt-8 inline-block text-sm font-semibold text-red-800 group-hover:text-red-800">実験を試す →</span>
         </Link>
       </div>
     </section>

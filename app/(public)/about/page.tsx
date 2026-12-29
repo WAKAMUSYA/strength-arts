@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 };
 
 const activities = [
-  { label: 'EXPERIENCE', title: '体験をつくる', description: '自分の身体で試し、違いに気づける小さな実験をつくる。', href: '/experience', link: '体験を見る' },
+  { label: 'EXPERIENCE', title: '身体実験をつくる', description: '自分の身体で試し、違いに気づける小さな実験をつくる。', href: '/experience', link: '身体実験を見る' },
   { label: 'RESEARCH & LIBRARY', title: '探究する', description: '科学も、伝承も、感覚論も、知恵も。すべてを手がかりに、身体と上達を探究する。', href: '/lab', link: '研究所を見る' },
   { label: 'PRODUCTS', title: '道具をつくる', description: '記録や学習、競技の実践を支えるアプリや道具をつくる。', href: '/project', link: 'プロダクトを見る' },
   { label: 'PUBLICATION', title: '公開する', description: 'プロになるのに、高いお金はいらない。知識や役に立つものを惜しみなく公開する。', href: '/free', link: '公開資料を見る' },
@@ -80,7 +80,6 @@ export default function AboutPage() {
         <div className="site-panel p-6"><p className="site-kicker">COACHING</p><h3 className="mt-4 text-xl font-semibold">個と向き合う</h3><p className="mt-4 text-sm leading-7 text-stone-700">理論をそのまま当てはめず、一人ひとりの感覚と目標から指導を組み立てる。</p></div>
         {activities.map(item => <Link key={item.label} href={item.href} className={`site-panel site-focus group p-6 transition-colors hover:border-red-400/60 ${item.label === 'PUBLICATION' ? 'md:col-span-2 lg:col-span-2' : ''}`}><p className="site-kicker">{item.label}</p><h3 className="mt-4 text-xl font-semibold">{item.title}</h3><p className="mt-4 text-sm leading-7 text-stone-700">{item.description}</p><span className="mt-7 inline-block text-sm font-semibold group-hover:text-red-800">{item.link} →</span></Link>)}
       </div>
-      <div className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-sm text-stone-700"><Link href="/athlete" className="hover:text-red-800">競技別の記事 →</Link><Link href="/bodymake" className="hover:text-red-800">トレーニング →</Link><Link href="/special" className="hover:text-red-800">身体操作 →</Link><Link href="/academy" className="hover:text-red-800">アカデミー →</Link></div>
     </section>
   </main>;
 }
