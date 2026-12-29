@@ -1,24 +1,7 @@
-import { notFound } from 'next/navigation'
-import LabArticleDetailView from '@/components/lab/LabArticleDetailView'
+import CourseArticleDetail from '@/components/lab/course/CourseArticleDetail'
 import { HYPERTROPHY_ARTICLES } from '@/data/hypertrophyArticles'
+import { course } from '../course'
 
-export default function ArticleDetailPage({
-  params,
-}: {
-  params: { slug: string }
-}) {
-  const { slug } = params
-  const article = HYPERTROPHY_ARTICLES.find((art) => art.slug === slug)
-
-  if (!article) {
-    return notFound()
-  }
-
-  return (
-    <LabArticleDetailView
-      article={article}
-      labTitle="筋肥大研究所"
-      basePath="/lab/hypertrophy"
-    />
-  )
+export default function ArticleDetailPage({ params }: { params: { slug: string } }) {
+  return <CourseArticleDetail course={course} articles={HYPERTROPHY_ARTICLES} slug={params.slug} />
 }

@@ -1,24 +1,7 @@
-import { notFound } from 'next/navigation'
-import LabArticleDetailView from '@/components/lab/LabArticleDetailView'
+import CourseArticleDetail from '@/components/lab/course/CourseArticleDetail'
 import { DEADLIFT_ARTICLES } from '@/data/deadliftArticles'
+import { course } from '../course'
 
-export default function ArticleDetailPage({
-  params,
-}: {
-  params: { slug: string }
-}) {
-  const { slug } = params
-  const article = DEADLIFT_ARTICLES.find((art) => art.slug === slug)
-
-  if (!article) {
-    return notFound()
-  }
-
-  return (
-    <LabArticleDetailView
-      article={article}
-      labTitle="デッドリフト研究所"
-      basePath="/lab/deadlift"
-    />
-  )
+export default function ArticleDetailPage({ params }: { params: { slug: string } }) {
+  return <CourseArticleDetail course={course} articles={DEADLIFT_ARTICLES} slug={params.slug} />
 }

@@ -7,7 +7,7 @@ import ArticleRow from './ArticleRow'
 export interface TopicGroup {
   id: string
   title: string
-  articles: { href: string; title: string; image: string; readTime: string; searchText: string; featured?: boolean }[]
+  articles: { href: string; title: string; image?: string; readTime: string; searchText: string; featured?: boolean }[]
 }
 
 export default function Topics({ groups, activeGroup, searchLabel, featured }: {
@@ -37,9 +37,9 @@ export default function Topics({ groups, activeGroup, searchLabel, featured }: {
         />
       </label>
       {!keyword && featured}
-      {visibleGroups.length === 0 ? (
+      {visibleGroups.length === 0 ? (!keyword && featured ? null : (
         <p role="status" className="mt-4 rounded-xl border border-slate-200 bg-white p-4 text-slate-700">該当する記事がありません。</p>
-      ) : (
+      )) : (
         <div className="mt-4 grid gap-3 md:grid-cols-2">
           {visibleGroups.map(({ id, title, articles }) => (
             <details

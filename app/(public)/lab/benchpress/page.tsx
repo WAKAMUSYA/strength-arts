@@ -6,8 +6,8 @@ import {
   benchpressChapters, benchpressLessons, benchpressPath, benchpressPrograms,
   benchpressEssayGroups, benchpressFeaturedEssays, benchpressFeaturedGuides, benchpressThemeArticles, benchpressTopicGroups,
 } from '@/data/benchpressCourse'
-import ArticleRow from './ArticleRow'
-import Topics from './Topics'
+import ArticleRow from '@/components/lab/course/ArticleRow'
+import Topics from '@/components/lab/course/Topics'
 
 const RESEARCH_PAPERS: LabResearchPaper[] = [
   {

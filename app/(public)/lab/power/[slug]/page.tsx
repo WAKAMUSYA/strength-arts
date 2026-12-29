@@ -1,24 +1,7 @@
-import { notFound } from 'next/navigation'
-import LabArticleDetailView from '@/components/lab/LabArticleDetailView'
+import CourseArticleDetail from '@/components/lab/course/CourseArticleDetail'
 import { POWER_ARTICLES } from '@/data/powerArticles'
+import { course } from '../course'
 
-export default function ArticleDetailPage({
-  params,
-}: {
-  params: { slug: string }
-}) {
-  const { slug } = params
-  const article = POWER_ARTICLES.find((art) => art.slug === slug)
-
-  if (!article) {
-    return notFound()
-  }
-
-  return (
-    <LabArticleDetailView
-      article={article}
-      labTitle="クリーン＆スナッチ研究所"
-      basePath="/lab/power"
-    />
-  )
+export default function ArticleDetailPage({ params }: { params: { slug: string } }) {
+  return <CourseArticleDetail course={course} articles={POWER_ARTICLES} slug={params.slug} />
 }

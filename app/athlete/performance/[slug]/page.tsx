@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import {
   ArrowLeft,
+  ArrowRight,
   Clock,
   FlaskConical,
   Users,
@@ -11,6 +12,8 @@ import {
   List,
 } from 'lucide-react'
 import { PERFORMANCE_ARTICLES } from '@/data/performanceArticles'
+import { courseArticleNavigation, getCourseLibrary } from '@/components/lab/course/course'
+import { course } from '../course'
 import ArticleRenderer from '@/components/ArticleRenderer'
 
 export default function PerformanceArticlePage({
@@ -25,12 +28,13 @@ export default function PerformanceArticlePage({
     return notFound()
   }
 
-  const backTab =
-    article.level === 'PROGRAM'
-      ? 'program'
-      : article.level === 'BASIC'
-        ? 'basic'
-        : 'applied'
+  const catalogArticle = course.articles.find((entry) => entry.slug === slug)
+  if (!catalogArticle) notFound()
+
+  const navigation = courseArticleNavigation(course, catalogArticle)
+  const { lectures } = getCourseLibrary(course)
+  const index = lectures.findIndex((lesson) => lesson.slug === slug)
+  const next = index >= 0 ? lectures[index + 1] : undefined
 
   return (
     <main className="site-paper site-paper-blue min-h-screen pb-24">
@@ -40,11 +44,11 @@ export default function PerformanceArticlePage({
       >
         <div className="mx-auto flex h-12 max-w-3xl items-center justify-between gap-3 px-4 sm:px-6">
           <Link
-            href={`/athlete/performance/articles?tab=${backTab}`}
+            href={navigation.href}
             className="site-focus inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-stone-700 hover:text-steel-blue"
           >
             <ArrowLeft size={16} aria-hidden="true" />
-            <span>コラム一覧</span>
+            <span>{navigation.label}</span>
           </Link>
           <span className="inline-flex items-center gap-1 text-xs font-semibold text-stone-600">
             <Clock size={13} aria-hidden="true" />
@@ -60,7 +64,7 @@ export default function PerformanceArticlePage({
               {article.category}
             </span>
             <span className="rounded-full border border-paper-line bg-paper-panel px-3 py-1 text-stone-700">
-              LEVEL: {article.level}
+              {index >= 0 ? `第${index + 1}講 / 全${lectures.length}講` : navigation.category}
             </span>
           </div>
 
@@ -213,13 +217,26 @@ export default function PerformanceArticlePage({
           </section>
         </div>
 
+        {next && (
+          <Link
+            href={`${course.basePath}/${next.slug}`}
+            className="site-panel site-focus mt-8 flex items-center justify-between gap-3 p-4 hover:border-steel-blue"
+          >
+            <span>
+              <span className="block text-sm font-semibold text-steel-blue">次の講義</span>
+              <span className="mt-1 block font-semibold">{next.title}</span>
+            </span>
+            <ArrowRight size={18} className="shrink-0 text-steel-blue" aria-hidden="true" />
+          </Link>
+        )}
+
         <footer className="mt-10 flex flex-col gap-3 border-t border-paper-line pt-8 sm:flex-row sm:items-center sm:justify-between">
           <Link
-            href={`/athlete/performance/articles?tab=${backTab}`}
+            href={navigation.href}
             className="site-button site-button-outline site-focus w-full justify-center bg-paper-panel text-stone-900 sm:w-auto"
           >
             <ArrowLeft size={16} aria-hidden="true" />
-            コラム一覧へ戻る
+            {navigation.label}へ戻る
           </Link>
           <Link
             href="/athlete/performance"

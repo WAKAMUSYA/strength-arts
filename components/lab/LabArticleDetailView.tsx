@@ -21,7 +21,7 @@ interface LabArticleDetailViewProps {
   navigation?: { href: string; label: string; category: string }
   lecture?: {
     position: string
-    reflection: string
+    reflection?: string
     related?: { slug: string; title: string }
   }
 }
@@ -255,7 +255,7 @@ export default function LabArticleDetailView({
         </div>
 
         <footer className="mx-auto mt-8 max-w-5xl space-y-4 border-t border-slate-200 pt-6">
-          {lecture && (
+          {lecture?.reflection && (
             <section className="rounded-xl border-l-4 border-steel-blue bg-steel-wash/60 px-4 py-4 sm:p-5">
               <h2 className="font-bold text-steel-blue">次の練習で確かめること</h2>
               <p className="mt-1.5 text-base leading-7 text-slate-800">{lecture.reflection}</p>
