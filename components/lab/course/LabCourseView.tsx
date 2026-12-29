@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, ChevronDown } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ChevronDown, FileText } from 'lucide-react'
 import ArticleRow from './ArticleRow'
 import Topics from './Topics'
 import { courseHref, getCourseLibrary, type CourseArticle, type CourseSearchParams, type CourseTab, type LabCourse } from './course'
@@ -155,6 +155,11 @@ export default function LabCourseView({ course, searchParams }: {
                     </ul>
                   )}
                 />
+              )}
+              {activeTab === 'guide' && !filter && course.resource && (
+                <Link href={course.resource.href} className="site-panel site-focus mt-4 flex items-center gap-2 p-4 font-semibold text-steel-blue hover:underline">
+                  <FileText size={17} className="shrink-0" aria-hidden="true" />{course.resource.title}
+                </Link>
               )}
               {activeTab === 'guide' && !filter && programs.length > 0 && (
                 <details id="programs" open={showPrograms} className="site-panel group mt-4 scroll-mt-20 overflow-hidden">

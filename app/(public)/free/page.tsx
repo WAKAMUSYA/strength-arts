@@ -1,113 +1,50 @@
-import type { Metadata } from "next";
-import Image from "next/image";
+import type { Metadata } from 'next'
+import Image from 'next/image'
+import { ArrowUpRight, Download } from 'lucide-react'
+import { pdfDirectoryPath, trainingPdfs } from '@/data/training-pdfs'
 
-const getPublicFreeHref = (fileName: string) =>
-  `/free/${encodeURIComponent(fileName)}`;
-
-type FreeItem = {
-  title: string;
-  description?: string;
-  href: string;
-  coverSrc?: string;
-  cta: string;
-};
-
-const FREE_ITEMS: FreeItem[] = [
-  {
-    title: "筋肥大の基本",
-    description:
-      "筋肥大を狙うための考え方（種目選び・回数/強度・ボリュームなど）をまとめたPDFです。",
-    href: getPublicFreeHref("筋肥大の基本.pdf"),
-    coverSrc: getPublicFreeHref("筋肥大表紙.png"),
-    cta: "PDFを見る",
-  },
-  {
-    title: "腰痛の基本（ジム編）",
-    description:
-      "トレーニング時に起こりやすい腰痛の原因と、基本的な対処の方向性を整理したPDFです。",
-    href: getPublicFreeHref("腰痛の基本ジム編.pdf"),
-    coverSrc: getPublicFreeHref("腰痛の基本ジム編表紙.png"),
-    cta: "PDFを見る",
-  },
-  {
-    title: "女性のトレーニング基本",
-    description:
-      "女性向けのトレーニングの基本（目標設定・頻度・強度・種目選びなど）をまとめたPDFです。",
-    href: getPublicFreeHref("女性のトレーニング基本.pdf"),
-    coverSrc: getPublicFreeHref("女性のトレーニング基本表紙.png"),
-    cta: "PDFを見る",
-  },
-  {
-    title: "高校ハンドボール選手のトレーニング",
-    description:
-      "高校ハンドボール選手向けに、強化の考え方やトレーニングの組み立て方をまとめたPDFです。",
-    href: getPublicFreeHref("高校ハンドボール選手のトレーニング.pdf"),
-    coverSrc: getPublicFreeHref("高校ハンドボール選手のトレーニング表紙.png"),
-    cta: "PDFを見る",
-  },
-];
+const publicFileHref = (fileName: string) => `${pdfDirectoryPath}/${encodeURIComponent(fileName)}`
 
 export const metadata: Metadata = {
-  title: "まとめコンテンツ | STRENGTH ARTS",
-  description:
-    "読めるPDFコンテンツ（筋肥大、腰痛、女性向けトレーニング、ハンドボールなど）をまとめています。",
-};
+  title: '資料・PDF | STRENGTH ARTS',
+  description: '筋肥大、腰痛、女性のトレーニング、高校ハンドボール選手のトレーニングについてのPDF資料。',
+}
 
-export default function FreeContentPage() {
+export default function PdfLibraryPage() {
   return (
-    <div className="min-h-screen bg-zinc-900 text-zinc-200 pb-32 pt-20">
-      <main className="mx-auto w-full max-w-6xl px-6">
-        <header className="space-y-4 text-center mb-16">
-          <p className="text-sm font-semibold tracking-[0.3em] text-zinc-400">
-            CONTENTS
+    <main className="site-paper site-paper-blue site-lab min-h-screen pb-12">
+      <header className="site-steel site-steel-halo border-b border-steel-line">
+        <div className="site-container py-8 sm:py-12">
+          <h1 className="site-title">資料・PDF</h1>
+          <p className="mt-3 max-w-xl text-base leading-7 text-steel-silver/90">
+            トレーニングや身体についての資料を、ブラウザで読んだり、手元に保存したりできます。
           </p>
-          <h1 className="text-3xl font-bold tracking-widest text-white md:text-4xl">
-            まとめコンテンツ
-          </h1>
-        </header>
-
-        <section className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {FREE_ITEMS.map((item) => (
-            <article
-              key={item.href}
-              className="group rounded-2xl border border-zinc-700 bg-zinc-800 p-6 shadow-sm transition duration-500 hover:-translate-y-1 hover:border-blue-500/50 flex flex-col"
-            >
-              {item.coverSrc && (
-                <div className="relative mb-6 aspect-[4/5] w-full overflow-hidden rounded-xl border border-zinc-700 bg-zinc-900">
-                  <Image
-                    src={item.coverSrc}
-                    alt={`${item.title} 表紙`}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  />
-                </div>
-              )}
-
-              <h2 className="text-center text-lg font-bold tracking-wider text-white line-clamp-2 mb-4 group-hover:text-blue-100 transition-colors">
-                {item.title}
-              </h2>
-
-              {item.description && (
-                <p className="text-sm leading-relaxed text-zinc-400 mb-8 text-center flex-grow">
-                  {item.description}
-                </p>
-              )}
-
-              <div className="mt-auto">
-                <a
-                  href={item.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex w-full items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-bold tracking-widest text-black transition-colors hover:bg-blue-50 hover:text-blue-900"
-                >
-                  {item.cta}
-                </a>
+        </div>
+      </header>
+      <ul aria-label="PDF資料一覧" className="site-container grid gap-4 py-6 sm:grid-cols-2 sm:py-9">
+        {Object.entries(trainingPdfs).map(([id, { title, description, fileName, cover }]) => {
+          const href = publicFileHref(fileName)
+          return (
+            <li key={id} id={id} className="site-panel grid scroll-mt-24 grid-cols-[minmax(0,5rem)_minmax(0,1fr)] items-start gap-3 p-3.5 sm:grid-cols-[minmax(0,6rem)_minmax(0,1fr)] sm:gap-4 sm:p-5">
+              <div className="relative aspect-[3/4] overflow-hidden rounded-md border border-slate-200 bg-slate-50">
+                <Image src={publicFileHref(cover)} alt="" fill sizes="(min-width: 640px) 96px, 80px" className="object-contain" />
               </div>
-            </article>
-          ))}
-        </section>
-      </main>
-    </div>
-  );
+              <div className="min-w-0">
+                <h2 className="text-base font-bold leading-snug text-slate-900 sm:text-lg">{title}</h2>
+                <p className="mt-1.5 text-sm leading-6 text-slate-700">{description}</p>
+                <div className="mt-2 flex flex-wrap gap-x-3">
+                  <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${title}のPDFを新しいタブで読む`} className="site-focus inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-steel-blue underline underline-offset-4">
+                    PDFを読む <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                  <a href={href} download={fileName} aria-label={`${title}のPDFを保存`} className="site-focus inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-slate-700 hover:text-steel-blue hover:underline">
+                    保存 <Download size={15} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+    </main>
+  )
 }

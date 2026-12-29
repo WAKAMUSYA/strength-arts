@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowLeft, ArrowUpRight, CirclePlay, Film, ShieldCheck, Users } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, CirclePlay, FileText, Film, ShieldCheck, Users } from 'lucide-react'
+import { pdfDetailsHref, trainingPdfs } from '@/data/training-pdfs'
 
 export const metadata: Metadata = {
   title: 'Handball Lab - STRENGTH ARTS',
@@ -57,6 +58,9 @@ export default function HandballLabPage() {
             詳しく見る <ArrowUpRight className="ml-1 h-4 w-4" />
           </Link>
         </div>
+        <Link href={pdfDetailsHref('handball')} className="site-focus inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold text-steel-accent underline underline-offset-4 hover:text-white">
+          <FileText size={17} className="shrink-0" aria-hidden="true" />資料PDF「{trainingPdfs.handball.title}」
+        </Link>
       </section>
     </main>
   )

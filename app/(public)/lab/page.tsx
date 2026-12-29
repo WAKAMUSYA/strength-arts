@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ChevronRight } from 'lucide-react'
+import { ArrowUpRight, ChevronRight, FileText } from 'lucide-react'
 import LabSectionLinks from '@/components/LabSectionLinks'
+import { pdfDetailsHref, pdfDirectoryPath, trainingPdfs } from '@/data/training-pdfs'
 
 const big3Labs = [
   { id: 'benchpress', title: 'ベンチプレス研究所', desc: 'フォーム、力学的支点、肩関節インピンジメント予防、プログラミング。', href: '/lab/benchpress' },
@@ -85,6 +86,26 @@ export default function LabPage() {
             </ul>
           </section>
         ))}
+        <section aria-labelledby="lab-resources-title" className="border-t border-slate-200 pt-6 sm:pt-8">
+          <h2 id="lab-resources-title" className="mb-3 text-xl font-bold tracking-tight sm:text-2xl">資料・関連サイト</h2>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Link href={pdfDirectoryPath} className="site-panel site-focus group flex items-start gap-3 p-4 hover:border-steel-blue">
+              <FileText size={19} className="mt-0.5 shrink-0 text-steel-blue" aria-hidden="true" />
+              <span>
+                <span className="block font-bold group-hover:text-steel-blue">資料・PDF</span>
+                <span className="mt-1 block text-sm leading-6 text-slate-700">トレーニングや身体についての資料を読む・保存する。</span>
+              </span>
+            </Link>
+            <div className="site-panel px-4 py-2">
+              <a href="https://backpain.strength-arts.com/" target="_blank" rel="noopener noreferrer" className="site-focus flex min-h-11 items-center gap-2 rounded-sm font-bold hover:text-steel-blue">
+                腰痛からの復帰 <ArrowUpRight size={16} className="text-steel-blue" aria-hidden="true" /><span className="sr-only">（新しいタブで開く）</span>
+              </a>
+              <Link href={pdfDetailsHref('backpain')} className="site-focus inline-flex min-h-11 items-center text-sm font-medium text-steel-blue underline underline-offset-4">
+                関連PDF「{trainingPdfs.backpain.title}」
+              </Link>
+            </div>
+          </div>
+        </section>
       </div>
     </main>
   )

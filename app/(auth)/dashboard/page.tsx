@@ -129,7 +129,7 @@ export default async function DashboardPage() {
               )
             ) : (
               <Link href="/free" className="w-full py-3.5 border border-slate-200 rounded-xl text-center font-bold text-slate-800 hover:bg-slate-50 transition-colors flex items-center justify-center gap-2">
-                無料資料を見る <ArrowRight className="w-4 h-4" />
+                資料・PDFを見る <ArrowRight className="w-4 h-4" />
               </Link>
             )}
           </div>

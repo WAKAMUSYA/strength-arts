@@ -1,3 +1,4 @@
+import { pdfDetailsHref, trainingPdfs } from '@/data/training-pdfs'
 import type { LabCourse } from '@/components/lab/course/course'
 import type { LabObstacle, LabRelatedLink, LabResearchPaper } from '@/components/lab/types'
 import { HYPERTROPHY_ARTICLES } from '@/data/hypertrophyArticles'
@@ -65,4 +66,5 @@ export const course = {
   obstacles: OBSTACLES,
   papers: RESEARCH_PAPERS,
   relatedLabs: RELATED_LABS,
+  resource: { href: pdfDetailsHref('hypertrophy'), title: `資料PDF「${trainingPdfs.hypertrophy.title}」` },
 } satisfies LabCourse

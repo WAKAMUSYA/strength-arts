@@ -1,36 +1,13 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, BookOpen, Microscope, Activity } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { mobileApps } from '@/data/site-navigation';
 
 export const metadata: Metadata = {
   title: 'プロダクト | STRENGTH ARTS',
-  description: 'STRENGTH ARTSのスマホアプリ、学習コンテンツ、関連サイト。',
+  description: 'STRENGTH ARTSのトレーニング・競技・学習を支えるスマホアプリ。',
 };
-
-const resources = [
-  {
-    href: '/free',
-    title: '無料コンテンツ',
-    description: 'トレーニングや身体についてのまとめ記事、PDFなどの無料配布資料。',
-    icon: BookOpen,
-  },
-  {
-    href: 'https://tamuranaoki-lab.com',
-    title: 'たむ研',
-    description: '田村直巳の研究室。筋力・神経科学・武道などの観点から、筋肥大やパワー向上に関する知見を発信。',
-    icon: Microscope,
-    external: true,
-  },
-  {
-    href: 'https://backpain.strength-arts.com/',
-    title: '腰痛からの復帰を目指す',
-    description: '腰痛からの復帰を目指すためのサイト。',
-    icon: Activity,
-    external: true,
-  },
-];
 
 export default function ProjectPage() {
   return (
@@ -42,12 +19,9 @@ export default function ProjectPage() {
         <div className="hero-copy site-container relative">
           <h1 className="site-title">プロダクト</h1>
           <p className="mt-5 max-w-xl text-base leading-8 text-zinc-200 sm:text-lg">
-            トレーニングや競技、学習を支えるアプリとウェブコンテンツ。
+            トレーニングや競技、学習を支えるスマホアプリ。
           </p>
-          <nav aria-label="プロダクトのカテゴリ" className="mt-7 flex flex-wrap gap-3">
-            <a href="#mobile-apps" className="site-button site-button-outline site-focus">スマホアプリ</a>
-            <a href="#web-resources" className="site-button site-button-outline site-focus">公開資料・関連サイト</a>
-          </nav>
+          <a href="#mobile-apps" className="site-button site-button-outline site-focus mt-7">アプリ一覧を見る</a>
         </div>
       </section>
 
@@ -70,36 +44,6 @@ export default function ProjectPage() {
         </div>
       </section>
 
-      <section id="web-resources" aria-labelledby="web-resources-title" className="site-paper-blue site-section scroll-mt-16 border-t border-paper-line bg-paper-muted">
-        <div className="site-container">
-          <h2 id="web-resources-title" className="site-heading">公開資料・関連サイト</h2>
-          <div className="mt-7 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {resources.map(({ href, title, description, icon: Icon, external }) => (
-              <Link
-                key={href}
-                href={href}
-                target={external ? '_blank' : undefined}
-                rel={external ? 'noopener noreferrer' : undefined}
-                className="scroll-enter site-panel site-focus group flex items-start gap-4 p-6 transition-colors hover:border-steel-blue"
-              >
-                <Icon size={20} className="mt-1 shrink-0 text-steel-blue" aria-hidden="true" />
-                <div className="flex-1">
-                  <h3 className="text-lg font-semibold">{title}</h3>
-                  <p className="mt-2 text-sm leading-7 text-stone-700">{description}</p>
-                </div>
-                {external ? (
-                  <>
-                    <ArrowUpRight size={18} className="mt-1 shrink-0 text-steel-blue" aria-hidden="true" />
-                    <span className="sr-only">新しいタブで開く</span>
-                  </>
-                ) : (
-                  <ArrowRight size={18} className="mt-1 shrink-0 text-steel-blue" aria-hidden="true" />
-                )}
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
     </main>
   );
 }

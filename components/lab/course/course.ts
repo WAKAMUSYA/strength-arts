@@ -16,6 +16,7 @@ export interface LabCourse {
   obstacles?: readonly LabObstacle[]
   papers?: readonly LabResearchPaper[]
   relatedLabs?: readonly LabRelatedLink[]
+  resource?: { href: string; title: string }
   chapterTitles?: readonly string[]
   chapterSize?: number
   goals?: readonly string[]

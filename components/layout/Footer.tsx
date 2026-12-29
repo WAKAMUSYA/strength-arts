@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import { mainLinks, mobileApps } from '@/data/site-navigation';
+import { pdfDirectoryPath } from '@/data/training-pdfs';
 import SiteWordmark from './SiteWordmark';
 import { membershipSupportHref, webMembershipsPaused } from '@/data/web-memberships';
 
 const groups = [
-  { title: 'サイト案内', links: mainLinks },
+  { title: 'サイト案内', links: [...mainLinks, { href: pdfDirectoryPath, label: '資料・PDF' }] },
   { title: 'スマホアプリ', links: mobileApps },
 ];
 

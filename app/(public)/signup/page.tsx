@@ -26,7 +26,7 @@ export default function SignupPage({
             無料アカウントを作ると、気になったコラムを保存したり、学んだ内容の履歴を確認したりできます。
           </p>
           <p className="text-sm leading-7 text-zinc-300">
-            公開中のPDFは、<Link href="/free" className="site-focus rounded-sm text-red-300 underline underline-offset-4">無料資料のページ</Link>から利用できます。
+            公開中のPDFは、<Link href="/free" className="site-focus rounded-sm text-red-300 underline underline-offset-4">資料・PDFのページ</Link>から利用できます。
           </p>
         </div>
 
