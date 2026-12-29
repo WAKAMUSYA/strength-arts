@@ -4,7 +4,7 @@ import SiteWordmark from './SiteWordmark';
 import { membershipSupportHref, webMembershipsPaused } from '@/data/web-memberships';
 
 const groups = [
-  { title: 'サイト案内', links: [...mainLinks, { href: '/academy', label: 'アカデミー' }] },
+  { title: 'サイト案内', links: mainLinks },
   { title: 'スマホアプリ', links: mobileApps },
 ];
 

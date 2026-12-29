@@ -14,7 +14,7 @@ export default function LoginPage({
         <section className="site-section site-container">
           <h1 className="site-heading">サイトの閲覧に会員登録は不要です</h1>
           <p className="mt-5 max-w-xl leading-8 text-stone-700">
-            研究所の記事や実践プログラム、アカデミーの講義はそのままお読みいただけます。
+            研究所の記事や実践プログラムはそのままお読みいただけます。
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/lab" className="site-button site-button-primary site-focus">研究所を見る</Link>

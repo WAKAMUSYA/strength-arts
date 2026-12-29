@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, BookOpen, GraduationCap, Microscope, Activity } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen, Microscope, Activity } from 'lucide-react';
 import { mobileApps } from '@/data/site-navigation';
 
 export const metadata: Metadata = {
@@ -10,12 +10,6 @@ export const metadata: Metadata = {
 };
 
 const resources = [
-  {
-    href: '/academy',
-    title: 'アカデミー',
-    description: 'NSCAなどの資格対策や、学術的な基礎科学を学べる場所。',
-    icon: GraduationCap,
-  },
   {
     href: '/free',
     title: '無料コンテンツ',
@@ -52,7 +46,7 @@ export default function ProjectPage() {
           </p>
           <nav aria-label="プロダクトのカテゴリ" className="mt-7 flex flex-wrap gap-3">
             <a href="#mobile-apps" className="site-button site-button-outline site-focus">スマホアプリ</a>
-            <a href="#web-resources" className="site-button site-button-outline site-focus">ウェブ・学習コンテンツ</a>
+            <a href="#web-resources" className="site-button site-button-outline site-focus">公開資料・関連サイト</a>
           </nav>
         </div>
       </section>
@@ -78,8 +72,8 @@ export default function ProjectPage() {
 
       <section id="web-resources" aria-labelledby="web-resources-title" className="site-paper-blue site-section scroll-mt-16 border-t border-paper-line bg-paper-muted">
         <div className="site-container">
-          <h2 id="web-resources-title" className="site-heading">ウェブ・学習コンテンツ</h2>
-          <div className="mt-7 grid gap-4 md:grid-cols-2">
+          <h2 id="web-resources-title" className="site-heading">公開資料・関連サイト</h2>
+          <div className="mt-7 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {resources.map(({ href, title, description, icon: Icon, external }) => (
               <Link
                 key={href}

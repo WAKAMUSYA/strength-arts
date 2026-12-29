@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { createClient } from '@/utils/supabase/server';
 import { redirect } from 'next/navigation';
-import { BookOpen, Bookmark, CheckCircle2, FlaskConical, LayoutDashboard, Crown, Zap, ArrowRight, Settings } from 'lucide-react';
+import { Bookmark, CheckCircle2, FlaskConical, LayoutDashboard, Crown, Zap, ArrowRight, Settings } from 'lucide-react';
 import { createPortalSession } from '@/app/actions/stripe';
 
 export default async function DashboardPage() {
@@ -169,26 +169,6 @@ export default async function DashboardPage() {
           </div>
         </div>
 
-        {/* Academy Dashboard Card */}
-        <div className="bg-white rounded-3xl border border-slate-200 p-6 flex flex-col h-full shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="w-12 h-12 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
-              <BookOpen className="w-6 h-6" />
-            </div>
-            <div>
-              <h2 className="text-xl font-semibold text-slate-900">Academy</h2>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">NSCA Certification</span>
-            </div>
-          </div>
-          
-          <p className="text-sm text-slate-600 mb-6 flex-grow">
-            NSCA基礎学習・模擬テスト
-          </p>
-          
-          <Link href="/dashboard/academy" className="w-full py-3.5 bg-slate-900 text-white rounded-xl text-center font-bold hover:bg-slate-800 transition-colors flex items-center justify-center gap-2 mt-auto">
-            学習を続ける
-          </Link>
-        </div>
 
       </div>
     </div>
