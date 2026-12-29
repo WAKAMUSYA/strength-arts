@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import LabArticleDetailView from '@/components/lab/LabArticleDetailView'
 import { BENCHPRESS_ARTICLES } from '@/data/benchpressArticles'
-import { benchpressLessons, benchpressPath, benchpressTopicGroups } from '@/data/benchpressCourse'
+import { benchpressEssayGroups, benchpressFeaturedEssays, benchpressLessons, benchpressPath, benchpressTopicGroups, isBenchpressEssay } from '@/data/benchpressCourse'
 import { getSAMemberStatus, getArticleStatus } from '@/app/actions/sa-member'
 
 export default async function ArticleDetailPage({
@@ -30,8 +30,17 @@ export default async function ArticleDetailPage({
     reflection: lesson.reflection,
     related: related ? { slug: related.slug, title: related.title } : undefined,
   }
-  const topic = benchpressTopicGroups.find(({ slugs }) => slugs.includes(slug))
-  const category = article.type === 'program' ? '実践プログラム' : 'テーマ別記事'
+  const isEssay = isBenchpressEssay(slug)
+  const topicGroups = isEssay ? benchpressEssayGroups : benchpressTopicGroups
+  const topic = topicGroups.find(({ slugs }) => slugs.includes(slug))
+  const libraryTab = isEssay ? 'essays' : 'guide'
+  const category = isEssay ? 'SAの考察' : '実践ガイド'
+  const libraryParams = new URLSearchParams({ tab: libraryTab })
+  if (article.type === 'program') {
+    libraryParams.set('topic', 'programs')
+  } else if (topic && !benchpressFeaturedEssays.includes(slug)) {
+    libraryParams.set('topic', topic.id)
+  }
 
   return (
     <LabArticleDetailView
@@ -43,10 +52,10 @@ export default async function ArticleDetailPage({
       basePath={benchpressPath}
       navigation={lesson ? {
         href: `${benchpressPath}#roadmap`,
-        label: '講義一覧',
+        label: '基礎講義',
         category: lesson.chapterTitle,
       } : {
-        href: `${benchpressPath}?tab=${article.type === 'program' ? 'program' : 'topics'}${topic ? `&topic=${topic.id}` : ''}#roadmap`,
+        href: `${benchpressPath}?${libraryParams}#${article.type === 'program' ? 'programs' : 'roadmap'}`,
         label: category,
         category,
       }}

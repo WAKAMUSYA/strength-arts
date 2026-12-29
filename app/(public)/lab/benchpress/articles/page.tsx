@@ -13,12 +13,14 @@ export default function BenchpressArticlesPage({
     if (lesson) redirect(`${benchpressPath}/${lesson.slug}`)
   }
 
-  const params = new URLSearchParams({ tab: tab === 'program' && !obstacle ? 'program' : 'topics' })
-  if (params.get('tab') === 'topics') {
-    if (typeof topic === 'string') params.set('topic', topic)
-    if (typeof obstacle === 'string' && benchpressThemeArticles.some((article) => article.obstacleTag === obstacle)) {
-      params.set('obstacle', obstacle)
-    }
+  const params = new URLSearchParams({ tab: tab === 'essays' ? 'essays' : 'guide' })
+  if (tab === 'program' && !obstacle) {
+    params.set('topic', 'programs')
+    redirect(`${benchpressPath}?${params}#programs`)
+  }
+  if (typeof topic === 'string') params.set('topic', topic)
+  if (typeof obstacle === 'string' && benchpressThemeArticles.some((article) => article.obstacleTag === obstacle)) {
+    params.set('obstacle', obstacle)
   }
   redirect(`${benchpressPath}?${params}#roadmap`)
 }

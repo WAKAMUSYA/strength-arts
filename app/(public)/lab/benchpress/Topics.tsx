@@ -1,36 +1,42 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import { ArrowRight, ChevronDown, Search } from 'lucide-react'
 
 export interface TopicGroup {
   id: string
   title: string
-  articles: { href: string; title: string; readTime: string; searchText: string }[]
+  articles: { href: string; title: string; readTime: string; searchText: string; featured?: boolean }[]
 }
 
-export default function Topics({ groups, activeGroup }: { groups: TopicGroup[]; activeGroup?: string }) {
+export default function Topics({ groups, activeGroup, searchLabel, featured }: {
+  groups: TopicGroup[]
+  activeGroup?: string
+  searchLabel: string
+  featured?: ReactNode
+}) {
   const [query, setQuery] = useState('')
   const keyword = query.trim().toLowerCase()
   const visibleGroups = groups.map(({ articles, ...group }) => ({
     ...group,
-    articles: articles.filter(({ searchText }) => searchText.includes(keyword)),
+    articles: articles.filter((article) => keyword ? article.searchText.includes(keyword) : !article.featured),
   })).filter(({ articles }) => articles.length > 0)
 
   return (
     <>
       <label className="relative mt-4 block max-w-md">
-        <span className="sr-only">テーマ別記事を検索</span>
+        <span className="sr-only">{searchLabel}</span>
         <Search size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" aria-hidden="true" />
         <input
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="記事をキーワードで検索"
+          placeholder={searchLabel}
           className="site-focus min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 pl-10 text-base"
         />
       </label>
+      {!keyword && featured}
       {visibleGroups.length === 0 ? (
         <p role="status" className="mt-4 rounded-xl border border-slate-200 bg-white p-4 text-slate-700">該当する記事がありません。</p>
       ) : (

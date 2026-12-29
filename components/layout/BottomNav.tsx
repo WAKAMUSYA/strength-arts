@@ -25,7 +25,7 @@ export default function BottomNav() {
 
   if (currentLabId === 'benchpress') {
     centerHref = "/lab/benchpress";
-    articlesHref = "/lab/benchpress?tab=topics#roadmap";
+    articlesHref = "/lab/benchpress?tab=guide#roadmap";
     centerImgSrc = ""; 
     CenterIcon = Dumbbell; // ベンチプレス研究所用ダミーアイコン
   } else if (currentLabId) {

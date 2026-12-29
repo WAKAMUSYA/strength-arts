@@ -52,17 +52,17 @@ export const benchpressTopicGroups = [
   {
     id: 'setup',
     title: '構え・器具',
-    slugs: ['safety-setting', 'gear-physics', 'arch-mechanics', 'kendo-grip-philosophy', 'thoracic-mobility'],
+    slugs: ['safety-setting', 'gear-physics', 'arch-mechanics', 'thoracic-mobility'],
   },
   {
     id: 'shoulders',
     title: '胸・肩の使い方',
-    slugs: ['chest-activation', 'inner-outer-chest', 'scapula-lock', 'shoulder-drift', 'pitching-scapular-rhythm'],
+    slugs: ['chest-activation', 'inner-outer-chest', 'scapula-lock', 'shoulder-drift'],
   },
   {
     id: 'movement',
     title: 'バーの動き・身体操作',
-    slugs: ['eccentric-velocity', 'barpath-analysis', 'hypertrophy-range', 'bench-clamping-kinetics', 'martial-arts-alignment', 'body-bar-unity', 'flow-state-tension', 'tanden-core-power', 'blind-bench-press', 'aikido-inertia-control', 'sensory-integration'],
+    slugs: ['eccentric-velocity', 'barpath-analysis', 'hypertrophy-range'],
   },
   {
     id: 'training',
@@ -78,3 +78,24 @@ export const benchpressThemeArticles = BENCHPRESS_ARTICLES.filter(
 )
 
 export const benchpressPrograms = BENCHPRESS_ARTICLES.filter((article) => article.type === 'program')
+
+export const benchpressFeaturedEssays = ['kendo-grip-philosophy', 'bench-clamping-kinetics', 'body-bar-unity']
+
+export const benchpressEssayGroups = [
+  {
+    id: 'connections',
+    title: '武術・競技との接点',
+    slugs: ['kendo-grip-philosophy', 'martial-arts-alignment', 'pitching-scapular-rhythm', 'aikido-inertia-control'],
+  },
+  {
+    id: 'perception',
+    title: '感覚と身体操作',
+    slugs: ['bench-clamping-kinetics', 'body-bar-unity', 'flow-state-tension', 'tanden-core-power', 'blind-bench-press', 'sensory-integration'],
+  },
+]
+
+const essaySlugs = new Set(benchpressEssayGroups.flatMap(({ slugs }) => slugs))
+
+export function isBenchpressEssay(slug: string) {
+  return essaySlugs.has(slug)
+}
