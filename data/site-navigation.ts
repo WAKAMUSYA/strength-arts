@@ -1,7 +1,11 @@
+export const siteMission = '自分の可能性を、思う存分試す。';
+export const siteTaglineLines = ['強くなることに、', '没頭しよう。'] as const;
+export const siteTagline = siteTaglineLines.join('');
+
 export const mainLinks = [
-  { href: '/experience', label: '身体実験' },
-  { href: '/lab', label: '研究所' },
   { href: '/project', label: 'プロダクト' },
+  { href: '/lab', label: 'ラボ' },
+  { href: '/journal', label: 'ジャーナル' },
   { href: '/about', label: 'SAについて' },
 ];
 

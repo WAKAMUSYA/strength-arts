@@ -45,7 +45,7 @@ const labGroups = [
 ]
 
 export const metadata: Metadata = {
-  title: '研究所 | STRENGTH ARTS',
+  title: 'ラボ | STRENGTH ARTS',
   description: 'トレーニング、競技別のパフォーマンス、身体操作など、各分野に特化した研究所。',
 }
 
@@ -55,11 +55,14 @@ export default function LabPage() {
       <section className="site-steel site-steel-halo border-b border-steel-line">
         <div className="site-container grid items-center gap-8 py-8 sm:py-12 md:grid-cols-[1fr_0.75fr] lg:gap-16">
           <div>
-            <h1 className="site-title">研究所</h1>
+            <h1 className="site-title">ラボ</h1>
             <p className="mt-4 max-w-xl text-base leading-7 text-steel-silver/90 sm:text-lg">
               トレーニングの基本から、競技のパフォーマンスや身体操作まで。気になる種目やテーマから研究所を探せます。
             </p>
             <LabSectionLinks label="研究所のカテゴリ" links={labGroups.map(({ id, title }) => ({ id, title }))} className="mt-5" />
+            <Link href="/experience" className="site-focus mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-semibold text-steel-accent underline underline-offset-4">
+              身体実験を試す <ChevronRight size={16} aria-hidden="true" />
+            </Link>
           </div>
           <div className="relative hidden aspect-[2/1] overflow-hidden rounded-2xl md:block">
             <Image src="/coach.jpg" alt="" fill sizes="(min-width: 1152px) 480px, (min-width: 768px) 44vw, 94vw" className="object-cover" />

@@ -55,6 +55,9 @@ export default function TrainingNotePage({ params }: PageProps) {
           </div>
         </header>
         <ArticleRenderer content={note.content} />
+        <Link href="/journal" className="site-focus mt-8 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold text-steel-accent underline underline-offset-4">
+          <ArrowLeft size={16} aria-hidden="true" /> ジャーナルを見る
+        </Link>
       </article>
     </main>
   )

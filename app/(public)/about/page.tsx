@@ -1,15 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { siteMission, siteTagline } from '@/data/site-navigation';
 
 export const metadata: Metadata = {
   title: 'STRENGTH ARTSについて | STRENGTH ARTS',
-  description: '一流やプロを目指す選手が、自分の動きと感覚をつかむために。STRENGTH ARTSの考え方と活動を紹介します。',
+  description: `${siteMission}STRENGTH ARTSの考え方と活動を紹介します。`,
 };
 
 const activities = [
   { label: 'EXPERIENCE', title: '身体実験をつくる', description: '自分の身体で試し、違いに気づける小さな実験をつくる。', href: '/experience', link: '身体実験を見る' },
-  { label: 'RESEARCH & LIBRARY', title: '探究する', description: '科学も、伝承も、感覚論も、知恵も。すべてを手がかりに、身体と上達を探究する。', href: '/lab', link: '研究所を見る' },
+  { label: 'LAB', title: '探究する', description: '科学も、伝承も、感覚論も、知恵も。すべてを手がかりに、身体と上達を探究する。', href: '/lab', link: 'ラボを見る' },
   { label: 'PRODUCTS', title: '道具をつくる', description: '記録や学習、競技の実践を支えるアプリや道具をつくる。', href: '/project', link: 'プロダクトを見る' },
   { label: 'PUBLICATION', title: '公開する', description: 'プロになるのに、高いお金はいらない。知識や役に立つものを惜しみなく公開する。', href: '/free', link: '資料・PDFを見る' },
 ] as const;
@@ -20,8 +21,8 @@ export default function AboutPage() {
       <div className="absolute inset-0 bg-[url('/sa-logo-maru.png')] bg-[length:440px] bg-no-repeat bg-[position:calc(100%+140px)_center] opacity-15 sm:bg-[length:600px]" aria-hidden="true" />
       <div className="site-container relative">
         <h1 className="site-title">STRENGTH ARTSについて</h1>
-        <p className="mt-8 max-w-3xl text-2xl font-medium leading-relaxed sm:text-4xl">一流を目指す人に、<br className="hidden sm:block" />感覚という手がかりを。</p>
-        <p className="mt-8 max-w-2xl text-base leading-8 text-zinc-300 sm:text-lg">STRENGTH ARTSは、一流やプロを目指す選手が、自分の身体で上達の手がかりをつかむための場所です。私たち自身も、その方法を探究し続けています。</p>
+        <p className="mt-8 max-w-3xl text-2xl font-medium leading-relaxed sm:text-4xl">{siteTagline}</p>
+        <p className="mt-8 max-w-2xl text-base leading-8 text-zinc-300 sm:text-lg">{siteMission} 身体実験で動きを試し、ラボで疑問を掘り下げ、アプリで練習を振り返る。そんな実践を支える問いと道具をつくっています。</p>
       </div>
     </section>
 

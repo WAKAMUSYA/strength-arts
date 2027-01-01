@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { mainLinks, mobileApps } from '@/data/site-navigation';
+import { mainLinks, mobileApps, siteTagline } from '@/data/site-navigation';
 import { pdfDirectoryPath } from '@/data/training-pdfs';
 import SiteWordmark from './SiteWordmark';
 import { membershipSupportHref, webMembershipsPaused } from '@/data/web-memberships';
@@ -17,7 +17,7 @@ export default function Footer() {
           <div>
             <SiteWordmark />
             <p className="mt-3 max-w-xs text-sm leading-7">
-              身体を、もっと上手く使う。
+              {siteTagline}
             </p>
           </div>
 
