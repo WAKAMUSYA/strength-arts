@@ -52,20 +52,35 @@ export const metadata: Metadata = {
 export default function LabPage() {
   return (
     <main className="site-paper site-paper-blue site-lab">
-      <section className="site-steel site-steel-halo border-b border-steel-line">
-        <div className="site-container grid items-center gap-8 py-8 sm:py-12 md:grid-cols-[1fr_0.75fr] lg:gap-16">
-          <div>
-            <h1 className="site-title">ラボ</h1>
-            <p className="mt-4 max-w-xl text-base leading-7 text-steel-silver/90 sm:text-lg">
+      <section aria-labelledby="lab-title" className="site-steel relative isolate overflow-hidden border-b border-steel-line">
+        <div className="absolute inset-x-0 top-0 h-64 md:inset-y-0 md:left-[28%] md:h-auto">
+          <Image
+            src="/home-lab.jpg"
+            alt=""
+            fill
+            priority
+            sizes="(min-width: 768px) 72vw, 100vw"
+            className="object-cover object-[40%_43%]"
+          />
+        </div>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent,#10151d_242px)] md:bg-[linear-gradient(to_right,#10151d_28%,#10151de6_41%,#10151d33_75%),linear-gradient(to_top,#10151d99,transparent_40%)]"
+        />
+        <div className="site-container relative pb-8 pt-36 sm:pb-10 md:flex md:min-h-[410px] md:items-center md:py-14">
+          <div className="max-w-xl">
+            <h1 id="lab-title" className="site-title text-white">ラボ</h1>
+            <p className="mt-4 text-base leading-7 text-steel-silver sm:text-lg">
               トレーニングの基本から、競技のパフォーマンスや身体操作まで。気になる種目やテーマから研究所を探せます。
             </p>
-            <LabSectionLinks label="研究所のカテゴリ" links={labGroups.map(({ id, title }) => ({ id, title }))} className="mt-5" />
+            <LabSectionLinks
+              label="研究所のカテゴリ"
+              links={labGroups.map(({ id, title }) => ({ id, title }))}
+              className="mt-5 [&_a]:bg-steel-canvas/85"
+            />
             <Link href="/experience" className="site-focus mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-semibold text-steel-accent underline underline-offset-4">
               身体実験を試す <ChevronRight size={16} aria-hidden="true" />
             </Link>
-          </div>
-          <div className="relative hidden aspect-[2/1] overflow-hidden rounded-2xl md:block">
-            <Image src="/coach.jpg" alt="" fill sizes="(min-width: 1152px) 480px, (min-width: 768px) 44vw, 94vw" className="object-cover" />
           </div>
         </div>
       </section>
