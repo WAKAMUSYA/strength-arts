@@ -53,18 +53,37 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="site-paper-blue site-section border-b border-paper-line bg-paper-muted">
-        <div className="site-container grid gap-6 md:grid-cols-2 md:items-center">
-          <div className="scroll-enter">
-            <p className="site-kicker">身体実験</p>
-            <h2 className="site-heading mt-3">身体に、ひとつ問いを置く。</h2>
-          </div>
-          <div className="scroll-enter">
-            <p className="text-base leading-8 text-stone-700">
-              普段どおり右手を挙げる。次は「足までが右手」だと考えて挙げる。肩の感覚はどうでしょうか。
+      <section aria-labelledby="home-lab" className="site-steel relative isolate overflow-hidden border-b border-steel-line">
+        <div className="absolute inset-x-0 top-0 h-80 md:inset-0 md:h-auto">
+          <Image
+            src="/home-lab.jpg"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover object-[32%_44%] md:object-[center_43%]"
+          />
+        </div>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_5%,#10151d_315px)] md:bg-[linear-gradient(to_right,transparent_25%,#10151dfa_72%)]"
+        />
+        <div className="site-container relative pb-12 pt-52 md:grid md:min-h-[460px] md:grid-cols-2 md:items-center md:py-16">
+          <div className="md:col-start-2 md:pl-8">
+            <h2 id="home-lab" className="site-heading text-white">ラボ</h2>
+            <p className="mt-3 max-w-sm text-base leading-7 text-steel-silver">
+              種目やテーマから、トレーニングの基礎講義、実践ガイド、SAの考察を探せます。
             </p>
-            <Link href="/experience/hand-raise" className="site-focus mt-4 inline-flex items-center gap-2 rounded-sm py-2 font-semibold text-steel-blue underline-offset-4 hover:underline">
-              実験 001　右手を挙げる <ArrowRight size={16} aria-hidden="true" />
+            <Link href="/lab" className="site-button site-focus mt-5 bg-steel-silver text-steel-canvas hover:bg-steel-accent">
+              ラボ一覧を見る <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+
+            <Link href="/experience/hand-raise" className="site-panel site-focus group mt-7 grid max-w-md grid-cols-[minmax(0,1fr)_auto] items-center gap-4 p-4 transition-colors hover:border-steel-accent sm:p-5">
+              <div>
+                <p className="text-sm font-semibold text-steel-accent">身体実験</p>
+                <h3 className="mt-1 text-lg font-semibold text-white">右手を挙げる</h3>
+                <p className="mt-1 text-sm leading-6 text-steel-silver">「足までが右手」と考えて挙げると、肩の感覚はどう変わるでしょうか。</p>
+              </div>
+              <ArrowRight size={17} className="shrink-0 text-steel-accent motion-safe:transition-transform motion-safe:group-hover:translate-x-1" aria-hidden="true" />
             </Link>
           </div>
         </div>
